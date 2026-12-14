@@ -76,7 +76,7 @@ Each stop is a real place with a scam lesson and a local fact. Stop names are pl
 | Llama 4 Scout / Maverick | Meta | Open weight fallback |
 | Pixtral Large | Mistral | Open weight fallback |
 
-DeepSeek has no image model here. Plan: test 4 to 5 sample photos per food on Nova Lite first, and move up only if it fails. Result is saved in `docs/model-test.md` and used in the article.
+DeepSeek has no image model here. Plan: test 4 to 5 sample photos per food on Nova 2 Lite (the owner's choice). Move to another model only if it fails, and only with the owner's yes. Result is saved in `docs/model-test.md` and used in the article.
 
 **Flow**
 1. The player can pick any photo their phone or computer makes, at any size. The picker accepts any image up to 30 MB. The browser shrinks it to 1024 px wide and turns it into a JPEG of about 200 KB before sending. The player does nothing. This is also cheaper for Bedrock.

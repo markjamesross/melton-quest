@@ -78,7 +78,7 @@ Nothing is built until the owner approves this file.
 | ID | Task | Reqs | Done when |
 |---|---|---|---|
 | T6.1 | Accessibility pass: keyboard, screen reader, contrast, text size | R17a | WCAG 2.2 AA check has no blockers |
-| T6.2 | Test with real people: June, and at least 2 other people aged 60+ | R7d | Findings are fixed or written down |
+| T6.2 | User test with June (one tester) | R7d | Findings are fixed or written down |
 | T6.3 | README so a stranger can run the app, and a cost section | R19, R20 | A fresh clone runs by following it |
 | T6.4 | Final proof: Agent Toolkit use, plan screenshot, app ID, budget screenshot | R23, RULE-01, RULE-02 | `docs/proof/` is complete |
 | T6.5 | Load test: signed out, from outside the UK, with the AI scorer's likely path | R1 | Every page and feature works with no sign-in |
@@ -87,7 +87,7 @@ Nothing is built until the owner approves this file.
 
 | ID | Task | Reqs | Done when |
 |---|---|---|---|
-| T7.1 | Video script in `docs/video-script.md` with June. Under 3 min. Says the competition name aloud. No brands or copyrighted music | R24, RULE-06, RULE-07 | Owner approves the script |
+| T7.1 | Video script in `docs/video-script.md` with June. The owner films it or makes it with AI. Under 3 min. Says the competition name aloud. No brands or copyrighted music | R24, RULE-06, RULE-07 | Owner approves the script |
 | T7.2 | Record and upload the video to YouTube (public). Description starts with `#AWSAmplifyCompetition` | RULE-06, RULE-08 | The link works signed out |
 | T7.3 | Write the article (500+ words) with every required part, the real cost, and links | R24, RULE-09 | Owner approves |
 | T7.4 | Publish the article on Builder Center with the `#social-good` tag | RULE-03, RULE-09 | Article live |
@@ -101,8 +101,8 @@ Nothing is built until the owner approves this file.
 - If time runs short, the owner decides what to cut last (open question in `requirements.md`). Until then the order above is the plan.
 - Phase 0 is the biggest risk. Do it first, and stop if it fails.
 
-## Open items for the owner
+## Decisions by the owner
 
-1. Who are the 2 other people aged 60+ for T6.2?
-2. Who films June for the video, and where?
-3. Is the 12 Jan submit target fine?
+1. One user test, with June.
+2. The owner films the video or makes it with AI.
+3. Submit target 12 Jan 2027 is fine.

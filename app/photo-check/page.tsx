@@ -27,7 +27,7 @@ export default function PhotoCheck() {
       setInfo((i) => `${i}. Sent: ${(small.size / 1024).toFixed(0)} KB`);
       const res = await fetch("/api/photo-check", { method: "POST", body: small });
       const data = await res.json();
-      setStatus(res.ok ? `I think this is: ${data.food} (confidence ${data.confidence})` : data.message);
+      setStatus(res.ok ? `I see: ${data.seen}. I think this is: ${data.food} (confidence ${data.confidence}). [raw: ${data.raw}]` : data.message);
     } catch {
       setStatus("Sorry, I could not read that photo. Please try another one.");
     }

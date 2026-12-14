@@ -7,7 +7,7 @@ const FOODS = ["pork-pie", "blue-stilton", "melton-hunt-cake", "red-leicester"] 
 const MAX_BYTES = 2 * 1024 * 1024;
 
 const PROMPT = `You identify British foods in photos. Reply with JSON only, no other text:
-{"food": one of ${JSON.stringify([...FOODS, "none"])}, "confidence": number from 0 to 1}
+{"seen": "a few words describing what the photo shows", "food": one of ${JSON.stringify([...FOODS, "none"])}, "confidence": number from 0 to 1 for how sure you are of your food answer}
 pork-pie = Melton Mowbray style pork pie (bow-sided, hand-raised pastry).
 blue-stilton = blue cheese with blue veins.
 melton-hunt-cake = rich fruit cake.
@@ -46,7 +46,7 @@ export async function POST(req: Request) {
     const parsed = match ? JSON.parse(match[0]) : {};
     const food = FOODS.includes(parsed.food) ? parsed.food : "none";
     const confidence = typeof parsed.confidence === "number" ? parsed.confidence : 0;
-    return Response.json({ food: confidence < 0.6 ? "none" : food, confidence });
+    return Response.json({ seen: typeof parsed.seen === "string" ? parsed.seen.slice(0, 80) : "", food: confidence < 0.6 ? "none" : food, confidence, raw: text.slice(0, 300) });
   } catch (e) {
     console.error("photo-check failed", e instanceof Error ? e.name : "error");
     return Response.json({ error: "model", message: "Sorry, the photo check is not working. Please try again." }, { status: 502 });

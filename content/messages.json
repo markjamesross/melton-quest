@@ -1,0 +1,947 @@
+[
+  {
+    "id": "parcel-fee-text",
+    "level": 1,
+    "channel": "text",
+    "from": "SwiftParcel",
+    "body": "SwiftParcel: We missed you today. Your parcel is on hold. Pay £1.45 to rebook delivery: swiftparcel-rebook.example/pay",
+    "isScam": true,
+    "redFlags": [
+      "You were not expecting a parcel",
+      "A small fee to pay by link",
+      "The link is odd, not a firm's own website",
+      "A rush to act"
+    ],
+    "impersonates": "a parcel firm",
+    "lesson": "Scammers send these texts to thousands of people at once. The small fee is bait. The link asks for your card details, and they then take much more. If you are waiting for a parcel, check with the shop you bought from.",
+    "comparison": "A card through the door from the postman. A real one names the sender and does not ask for money by text.",
+    "rule": "Not expecting a parcel? Do not tap the link.",
+    "help": [
+      "help-7726",
+      "help-take-five"
+    ],
+    "sources": [
+      {
+        "title": "NCSC: Report a scam text message",
+        "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message"
+      },
+      {
+        "title": "GOV.UK: Report suspicious emails, websites and phishing",
+        "url": "https://www.gov.uk/report-suspicious-emails-websites-phishing"
+      },
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      },
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "tax-refund-email",
+    "level": 1,
+    "channel": "email",
+    "from": "Tax Refund Office",
+    "subject": "You are owed £486.20",
+    "body": "Dear Customer, you are due a tax refund of £486.20. Click here and enter your bank details within 24 hours or the money will be lost.",
+    "isScam": true,
+    "redFlags": [
+      "'Dear Customer' with no name",
+      "A refund you were not told about",
+      "Asks for your bank details",
+      "24 hours to act or lose it"
+    ],
+    "impersonates": "the tax office (HMRC)",
+    "lesson": "The real tax office does not email or text you about a refund and ask for your bank details. The rush is there to stop you thinking.",
+    "comparison": "Someone knocking on your door, saying you have won a prize, then asking to see your purse.",
+    "rule": "The tax office will not ask for your bank details by email. Delete it.",
+    "help": [
+      "help-hmrc-calls",
+      "help-report-fraud"
+    ],
+    "sources": [
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      },
+      {
+        "title": "GOV.UK: Report suspicious emails, websites and phishing",
+        "url": "https://www.gov.uk/report-suspicious-emails-websites-phishing"
+      },
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      },
+      {
+        "title": "NCSC: Report a scam text message",
+        "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "roof-door",
+    "level": 1,
+    "channel": "door",
+    "from": "Man at the door",
+    "body": "A friendly man says: 'I was passing and saw loose tiles on your shop roof. I can fix it today for £400 cash, as I have the ladder in my van.'",
+    "isScam": true,
+    "redFlags": [
+      "A stranger turns up unasked",
+      "He says he spotted a problem",
+      "Must be done today",
+      "Wants cash"
+    ],
+    "impersonates": "a builder",
+    "lesson": "Rogue traders knock on doors, find a 'problem', and charge far too much for poor work, or none. You do not have to say yes.",
+    "comparison": "A cold caller at your door. You would not let one in, and you can say no here too.",
+    "rule": "Never agree to work at the door. Say 'No, thank you' and shut it.",
+    "help": [
+      "help-doorstep"
+    ],
+    "sources": [
+      {
+        "title": "Age UK: Doorstep scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/doorstep-scams/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "flour-delivery-email",
+    "level": 1,
+    "channel": "email",
+    "from": "Wheatfield Mill Orders",
+    "subject": "Your flour order ships Thursday",
+    "body": "Hello June, your order of 10 bags of plain flour (order WM-2231) goes out on Thursday. You paid by invoice last week. Nothing more to do. Ring us on the number on your last invoice if you need to change it.",
+    "isScam": false,
+    "redFlags": [],
+    "impersonates": null,
+    "lesson": "This is safe. You placed the order, it names what you bought, it asks for nothing, and it points you to a number you already have. Not every message is a scam.",
+    "comparison": "Your milkman telling you that Thursday's delivery is on its way.",
+    "rule": "A message you expect, that asks for nothing, is fine.",
+    "help": [
+      "help-take-five"
+    ],
+    "sources": [
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "computer-fix-call",
+    "level": 1,
+    "channel": "call",
+    "from": "BrightLine Support",
+    "body": "Caller: 'Hello, this is BrightLine Support, your phone and broadband company. Your computer is sending us errors. It has a virus. I need you to go on your computer now and let me connect to fix it.'",
+    "isScam": true,
+    "redFlags": [
+      "Unexpected call",
+      "Says your computer has a virus",
+      "Wants to take control of your computer",
+      "Sounds in a hurry"
+    ],
+    "impersonates": "your phone and broadband company",
+    "lesson": "Real broadband firms do not ring you about viruses. Once someone controls your computer, they can see your bank and take your money.",
+    "comparison": "A stranger asking to come in 'to check your boiler' without being sent for.",
+    "rule": "Hang up. Nobody rings you about a virus.",
+    "help": [
+      "help-computer-fix",
+      "help-call-back"
+    ],
+    "sources": [
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "hi-mum-text",
+    "level": 1,
+    "channel": "text",
+    "from": "Unknown number",
+    "body": "Hi Mum, I've dropped my phone down the loo. This is my new number. Can you pay a bill for me today? I'll pay you back. Please don't ring, the phone is broken.",
+    "isScam": true,
+    "redFlags": [
+      "New number from 'family'",
+      "Asks for money",
+      "Says not to ring",
+      "Needs it today"
+    ],
+    "impersonates": "your child or grandchild",
+    "lesson": "Scammers copy this message to many people. They hope someone has a child who fits. The 'don't ring' line is so you cannot check.",
+    "comparison": "Someone at the church raffle saying they are your cousin, when you have never seen them.",
+    "rule": "Ring the old number first. Ask a question only they know.",
+    "help": [
+      "help-take-five",
+      "help-7726"
+    ],
+    "sources": [
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      },
+      {
+        "title": "NCSC: Report a scam text message",
+        "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message"
+      },
+      {
+        "title": "GOV.UK: Report suspicious emails, websites and phishing",
+        "url": "https://www.gov.uk/report-suspicious-emails-websites-phishing"
+      },
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "friend-pat-text",
+    "level": 1,
+    "channel": "text",
+    "from": "Pat (in your phone)",
+    "body": "Hi June, it's Pat. Are you in at the shop tomorrow? I'll pop in for a Melton pie about 10. See you then.",
+    "isScam": false,
+    "redFlags": [],
+    "impersonates": null,
+    "lesson": "This is safe. It comes from a friend whose number is already in your phone. It asks for no money and has no link.",
+    "comparison": "Pat from the Neighbourhood Watch waving over the fence.",
+    "rule": "A friend you know, a number you know, no money asked: fine.",
+    "help": [
+      "help-take-five"
+    ],
+    "sources": [
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "bank-fraud-team-call",
+    "level": 2,
+    "channel": "call",
+    "from": "Shire Counties Bank, Fraud Team",
+    "body": "Caller: 'This is the Fraud Team at Shire Counties Bank. Someone is trying to take your money. To keep it safe, move it now to a new safe account. I will give you the number.'",
+    "isScam": true,
+    "redFlags": [
+      "Unexpected call about your money",
+      "Wants you to move money to a 'safe account'",
+      "Makes you scared and in a hurry",
+      "Gives you the details to use"
+    ],
+    "impersonates": "your bank",
+    "lesson": "Your bank will never ask you to move money to keep it safe. The 'safe account' belongs to the thief. The number on your screen can be faked.",
+    "comparison": "A bank clerk walking to your house to ask for your PIN. That would never happen.",
+    "rule": "Stop. Hang up. Ring 159.",
+    "help": [
+      "help-159",
+      "help-call-back",
+      "help-safe-account"
+    ],
+    "sources": [
+      {
+        "title": "Stop Scams UK: 159 phone number",
+        "url": "https://stopscamsuk.org.uk/159"
+      },
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      },
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "tv-licence-email",
+    "level": 2,
+    "channel": "email",
+    "from": "Licence Renewals Team",
+    "subject": "Your licence has been cancelled",
+    "body": "Your TV licence payment failed and your licence will be cancelled. You may be fined. Update your payment details now at the link below.",
+    "isScam": true,
+    "redFlags": [
+      "A threat of a fine",
+      "'Dear Customer' style greeting",
+      "A link to update payment details",
+      "Not the name on your letters"
+    ],
+    "impersonates": "TV Licensing",
+    "lesson": "Fake licence emails frighten people into 'updating' their card details. If in doubt, look at your last real letter, or type the licensing website yourself.",
+    "comparison": "A letter that says 'pay up or else' from a firm you have never heard of.",
+    "rule": "Do not use links. Look up the firm yourself.",
+    "help": [
+      "help-tv-licence",
+      "help-7726"
+    ],
+    "sources": [
+      {
+        "title": "Age UK: Spotting TV Licence scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/tv-licence-scams/"
+      },
+      {
+        "title": "NCSC: Report a scam text message",
+        "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message"
+      },
+      {
+        "title": "GOV.UK: Report suspicious emails, websites and phishing",
+        "url": "https://www.gov.uk/report-suspicious-emails-websites-phishing"
+      },
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "energy-rebate-text",
+    "level": 2,
+    "channel": "text",
+    "from": "PowerBack Rebates",
+    "body": "You are due a £150 energy bill rebate. Claim here before it ends tonight: powerback-claim.example/rebate",
+    "isScam": true,
+    "redFlags": [
+      "Money you did not ask for",
+      "A link",
+      "Ends tonight",
+      "Not the firm you pay"
+    ],
+    "impersonates": "your energy company",
+    "lesson": "Scammers use the news about energy bills to make you click. Your real energy company writes to you under your own name, and you can ring the number on your bill.",
+    "comparison": "A leaflet through the door that says 'Win a free holiday'.",
+    "rule": "Check your bill, not the link.",
+    "help": [
+      "help-7726",
+      "help-take-five"
+    ],
+    "sources": [
+      {
+        "title": "NCSC: Report a scam text message",
+        "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message"
+      },
+      {
+        "title": "GOV.UK: Report suspicious emails, websites and phishing",
+        "url": "https://www.gov.uk/report-suspicious-emails-websites-phishing"
+      },
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      },
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "charity-door",
+    "level": 2,
+    "channel": "door",
+    "from": "Collector at the door",
+    "body": "A smartly dressed person says: 'I'm collecting for the Little Paws Hospital. Can you give £20 cash today? I've no badge, but I'm a volunteer.'",
+    "isScam": true,
+    "redFlags": [
+      "No badge or ID",
+      "Wants cash",
+      "Asks you to decide there and then",
+      "Charity you cannot check"
+    ],
+    "impersonates": "a charity",
+    "lesson": "A real collector can show you ID. You can give to a charity you know, by yourself, in your own time.",
+    "comparison": "The church raffle, where you know who is running it and where the money goes.",
+    "rule": "Give to charities you pick, not ones at the door.",
+    "help": [
+      "help-doorstep"
+    ],
+    "sources": [
+      {
+        "title": "Age UK: Doorstep scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/doorstep-scams/"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "bin-letter",
+    "level": 2,
+    "channel": "letter",
+    "from": "Town council bin team",
+    "subject": "New bin day from January",
+    "body": "Dear Resident, from 4 January your grey bin will be collected on Tuesdays, not Mondays. A new calendar is on our website. No action is needed. If you have questions, ring the number printed on your last council tax bill.",
+    "isScam": false,
+    "redFlags": [],
+    "impersonates": null,
+    "lesson": "This is safe. It asks for nothing, wants no money, and points you to a number you already have. It is a normal letter from the council.",
+    "comparison": "The notice on the library door about new opening hours.",
+    "rule": "No money, no link, no rush: nothing to fear.",
+    "help": [
+      "help-take-five"
+    ],
+    "sources": [
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "bank-code-text",
+    "level": 2,
+    "channel": "text",
+    "from": "Shire Counties Bank",
+    "body": "Your one-time code is 482913. It lasts 10 minutes. Do not share it with anyone, even the bank. If you did not ask for this, ring 159.",
+    "isScam": false,
+    "redFlags": [],
+    "impersonates": null,
+    "lesson": "This is safe if you have just asked for a code, such as when you logged in. The bank tells you not to share it. A scam would ask you to read it out.",
+    "comparison": "A bus pass you keep in your own pocket.",
+    "rule": "A code is yours alone. Never read it to a caller.",
+    "help": [
+      "help-159",
+      "help-take-five"
+    ],
+    "sources": [
+      {
+        "title": "Stop Scams UK: 159 phone number",
+        "url": "https://stopscamsuk.org.uk/159"
+      },
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      },
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "fake-police-door",
+    "level": 2,
+    "channel": "door",
+    "from": "Two people at the door",
+    "body": "Two people in dark jackets say: 'We're from the police fraud squad. Someone has copied your bank card. We need your PIN and your card to stop it.'",
+    "isScam": true,
+    "redFlags": [
+      "Strangers at your door",
+      "Want your PIN and card",
+      "Say there is an emergency",
+      "Will not let you check"
+    ],
+    "impersonates": "the police or your bank",
+    "lesson": "Real police and bank staff never ask for your PIN or card at the door. Shut the door and do not hand anything over.",
+    "comparison": "A cold caller at the door, with a badge you cannot read.",
+    "rule": "Police never ask for your PIN. Shut the door.",
+    "help": [
+      "help-doorstep",
+      "help-159"
+    ],
+    "sources": [
+      {
+        "title": "Age UK: Doorstep scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/doorstep-scams/"
+      },
+      {
+        "title": "Stop Scams UK: 159 phone number",
+        "url": "https://stopscamsuk.org.uk/159"
+      },
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "grandchild-call",
+    "level": 3,
+    "channel": "call",
+    "from": "Caller, 'Jamie'",
+    "body": "Caller, in tears: 'Gran, it's me. I've been in an accident and I'm in trouble. Please don't tell Mum. A man will come for £2,000 cash. Please, I'm scared.'",
+    "isScam": true,
+    "redFlags": [
+      "Upsets you so you cannot think",
+      "Asks you to keep it secret",
+      "Wants a lot of cash fast",
+      "A stranger will collect"
+    ],
+    "impersonates": "your grandchild",
+    "lesson": "Scammers play on love. They may have found a name from social media. Hang up, and ring your grandchild or their parent on a number you know.",
+    "comparison": "A post office queue: you would check before handing over a large sum.",
+    "rule": "Ring them on a number you know before you pay.",
+    "help": [
+      "help-take-five",
+      "help-call-back"
+    ],
+    "sources": [
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      },
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "car-tax-email",
+    "level": 3,
+    "channel": "email",
+    "from": "Vehicle Tax Office",
+    "subject": "Your car tax is overdue",
+    "body": "Your vehicle tax has lapsed. Pay £34 now to avoid a £1,000 fine. Click the link and enter your card details.",
+    "isScam": true,
+    "redFlags": [
+      "A threat of a big fine",
+      "Pay by clicking a link",
+      "Asks for card details",
+      "Not the official website"
+    ],
+    "impersonates": "the vehicle licensing agency (DVLA)",
+    "lesson": "Fake car tax messages copy the real thing. If you are unsure, go to the official GOV.UK website yourself by typing it in.",
+    "comparison": "A parking ticket stuck to the wrong car.",
+    "rule": "Type the website yourself. Do not click.",
+    "help": [
+      "help-7726",
+      "help-report-fraud"
+    ],
+    "sources": [
+      {
+        "title": "NCSC: Report a scam text message",
+        "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message"
+      },
+      {
+        "title": "GOV.UK: Report suspicious emails, websites and phishing",
+        "url": "https://www.gov.uk/report-suspicious-emails-websites-phishing"
+      },
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      },
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "council-tax-letter",
+    "level": 3,
+    "channel": "letter",
+    "from": "Council Tax Review Service",
+    "subject": "You qualify for a refund",
+    "body": "Dear Householder, your home is in the wrong council tax band. Ring 0800 000 0000 to claim up to £2,400. A small fee of £79 is needed first.",
+    "isScam": true,
+    "redFlags": [
+      "Asks for a fee before paying you",
+      "Not your own council",
+      "Ring a number on the letter",
+      "Looks official but vague"
+    ],
+    "impersonates": "your council",
+    "lesson": "Councils do not charge fees to correct a band or give a rebate. This kind of call or letter is a known scam.",
+    "comparison": "A raffle where you must buy a ticket to claim your prize.",
+    "rule": "You never pay to get your own money.",
+    "help": [
+      "help-hmrc-calls"
+    ],
+    "sources": [
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      },
+      {
+        "title": "GOV.UK: Report suspicious emails, websites and phishing",
+        "url": "https://www.gov.uk/report-suspicious-emails-websites-phishing"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "oven-bargain-email",
+    "level": 3,
+    "channel": "email",
+    "from": "BigBake Deals",
+    "subject": "Pie oven, 80% off, 2 left!",
+    "body": "Our best oven, was £1,200, now £240. Only 2 left! Pay by bank transfer only. Offer ends in 1 hour.",
+    "isScam": true,
+    "redFlags": [
+      "Too good to be true",
+      "Bank transfer only",
+      "Clock ticking",
+      "A shop you do not know"
+    ],
+    "impersonates": "an online shop",
+    "lesson": "Cheap prices are the bait. Bank transfers are hard to get back. Use a firm you know, and pay by card.",
+    "comparison": "A market stall man shouting 'last one, take it today'.",
+    "rule": "Too good to be true? It is.",
+    "help": [
+      "help-take-five",
+      "help-report-fraud"
+    ],
+    "sources": [
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      },
+      {
+        "title": "NCSC: Report a scam text message",
+        "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message"
+      },
+      {
+        "title": "GOV.UK: Report suspicious emails, websites and phishing",
+        "url": "https://www.gov.uk/report-suspicious-emails-websites-phishing"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "booked-engineer-call",
+    "level": 3,
+    "channel": "call",
+    "from": "Your boiler firm",
+    "body": "Caller: 'It's Hartley Heating. You rang us on Monday about your boiler, and Tom can come tomorrow at 10. Same price as the quote in your letter. No need to pay today.'",
+    "isScam": false,
+    "redFlags": [],
+    "impersonates": null,
+    "lesson": "This is safe, because you rang them first and they ask for nothing. A call you asked for is not the same as a cold call.",
+    "comparison": "The milkman, who comes when he said he would.",
+    "rule": "You started it, they ask for nothing: fine.",
+    "help": [
+      "help-take-five"
+    ],
+    "sources": [
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "real-order-email",
+    "level": 3,
+    "channel": "email",
+    "from": "Rose & Crust Orders",
+    "subject": "Your butter is on its way",
+    "body": "Hello June, thank you for your order of 20kg butter from Valley Dairy. It will arrive Friday. We will not ask for any card details by email.",
+    "isScam": false,
+    "redFlags": [],
+    "impersonates": null,
+    "lesson": "This is safe. It names an order you made, and does not ask for money or a link.",
+    "comparison": "The Neighbourhood Watch letter you were expecting.",
+    "rule": "An order you made, nothing asked: fine.",
+    "help": [
+      "help-take-five"
+    ],
+    "sources": [
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "fake-police-call",
+    "level": 3,
+    "channel": "call",
+    "from": "Detective Hale",
+    "body": "Caller: 'I'm Detective Hale. We are working with your bank on a case. Your bank staff may be involved. Take out £5,000 and give it to my officer for safe keeping. Do not tell the bank.'",
+    "isScam": true,
+    "redFlags": [
+      "Says do not tell the bank",
+      "Asks you to take out cash",
+      "Pretends to be police",
+      "Pressure and secrecy"
+    ],
+    "impersonates": "the police",
+    "lesson": "The police do not ask the public to withdraw cash for an 'investigation'. Secrecy is a big warning sign.",
+    "comparison": "A stranger telling you to leave your handbag in a bus shelter.",
+    "rule": "Police never ask you to take out cash.",
+    "help": [
+      "help-agephone",
+      "help-call-back"
+    ],
+    "sources": [
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "pension-call",
+    "level": 4,
+    "channel": "call",
+    "from": "Stonebridge Wealth",
+    "body": "Caller: 'We can double your pension in two years. Safe, no risk. A place has come up today, you must act now. Move your pension to us and we will do the rest.'",
+    "isScam": true,
+    "redFlags": [
+      "Unexpected call about your pension",
+      "Promises of big, safe gains",
+      "'Act now' pressure",
+      "Wants you to move your savings"
+    ],
+    "impersonates": "an investment firm",
+    "lesson": "Cold calls about pensions are a known trick. A real firm gives you time and written details. Check any firm on the official register before you speak to them.",
+    "comparison": "A man at the door offering a 'special deal' on your savings.",
+    "rule": "No one can promise safe, big returns. Say no.",
+    "help": [
+      "help-take-five"
+    ],
+    "sources": [
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "romance-text",
+    "level": 4,
+    "channel": "text",
+    "from": "Daniel",
+    "body": "Hello June, I'm Daniel. We met on the walking group page. I'm working away on an oil rig and my card has been stopped. Could you lend me £800 for a flight home? I love you.",
+    "isScam": true,
+    "redFlags": [
+      "Someone you have only met online",
+      "A sad story",
+      "Asks for money",
+      "Love declared quickly"
+    ],
+    "impersonates": "a new friend or sweetheart",
+    "lesson": "Romance scammers take weeks to build trust, then ask for money. It hurts. It is not your fault. Talk to someone you trust before you send any.",
+    "comparison": "A stranger at the bus stop who has just lost their purse.",
+    "rule": "Never send money to someone you have not met.",
+    "help": [
+      "help-take-five",
+      "help-age-uk"
+    ],
+    "sources": [
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      },
+      {
+        "title": "Age UK: Scams and fraud",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "car-park-qr",
+    "level": 4,
+    "channel": "letter",
+    "from": "Car park sticker",
+    "body": "A sticker on the pay machine says: 'Scan to pay for parking. Cash not accepted today.' It has a square code and a web address you do not know.",
+    "isScam": true,
+    "redFlags": [
+      "A sticker stuck on top of the real sign",
+      "Makes you use your phone",
+      "Asks for card details",
+      "A web address you do not know"
+    ],
+    "impersonates": "a car park firm",
+    "lesson": "Crooks stick fake codes on real machines. Use the machine's own screen, or an app you already trust.",
+    "comparison": "A plain sticker stuck over the 'No cold callers' sign.",
+    "rule": "Do not scan codes you did not expect.",
+    "help": [
+      "help-take-five",
+      "help-report-fraud"
+    ],
+    "sources": [
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      },
+      {
+        "title": "NCSC: Report a scam text message",
+        "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message"
+      },
+      {
+        "title": "GOV.UK: Report suspicious emails, websites and phishing",
+        "url": "https://www.gov.uk/report-suspicious-emails-websites-phishing"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "ticket-resale",
+    "level": 4,
+    "channel": "email",
+    "from": "TicketNest Resales",
+    "subject": "Last 2 tickets to the Christmas show",
+    "body": "Two front-row seats for the Melton Christmas Show. Pay £180 by bank transfer to confirm. We will email tickets after payment. Buy now, they will go.",
+    "isScam": true,
+    "redFlags": [
+      "Wants a bank transfer",
+      "Tickets sent only after you pay",
+      "Front-row at a low price",
+      "Hurry to buy"
+    ],
+    "impersonates": "a ticket seller",
+    "lesson": "Fake tickets are a common trick before Christmas. Card payments give you more protection than bank transfers. Buy from the venue itself.",
+    "comparison": "A queue for tickets at the box office, where you pay and get a ticket in hand.",
+    "rule": "Buy from the venue, and pay by card.",
+    "help": [
+      "help-take-five",
+      "help-citizens-advice"
+    ],
+    "sources": [
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      },
+      {
+        "title": "Citizens Advice: Consumer service contact details",
+        "url": "https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/consumer-service/"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "bank-genuine-text",
+    "level": 4,
+    "channel": "text",
+    "from": "Shire Counties Bank",
+    "body": "We noticed a payment of £79.99 on your card. Was this you? Reply YES or NO. We will never ask for your PIN or full card number. If unsure, ring 159.",
+    "isScam": false,
+    "redFlags": [],
+    "impersonates": null,
+    "lesson": "This is safe. It asks only a yes or no, gives no link, and tells you to ring 159 if unsure. If you did not make the payment, reply NO and ring 159.",
+    "comparison": "The bank clerk who knows you and says 'is this you?' at the counter.",
+    "rule": "A yes or no, no link, no PIN: fine. If unsure, ring 159.",
+    "help": [
+      "help-159",
+      "help-take-five"
+    ],
+    "sources": [
+      {
+        "title": "Stop Scams UK: 159 phone number",
+        "url": "https://stopscamsuk.org.uk/159"
+      },
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      },
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "bank-genuine-call",
+    "level": 4,
+    "channel": "call",
+    "from": "Shire Counties Bank",
+    "body": "Caller: 'This is the bank. We spotted a strange payment. Please do not share any details with me. If you would like, hang up and ring 159 and we will speak safely.'",
+    "isScam": false,
+    "redFlags": [],
+    "impersonates": null,
+    "lesson": "This is safe, and a kind way to ring. A genuine caller is happy for you to hang up and check. A scammer is not.",
+    "comparison": "A shop assistant who says, 'Pop to the counter if you want to check.'",
+    "rule": "If they say 'Ring me back', that is a good sign.",
+    "help": [
+      "help-159",
+      "help-call-back"
+    ],
+    "sources": [
+      {
+        "title": "Stop Scams UK: 159 phone number",
+        "url": "https://stopscamsuk.org.uk/159"
+      },
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "watch-newsletter",
+    "level": 4,
+    "channel": "email",
+    "from": "Melton Neighbourhood Watch",
+    "subject": "December newsletter",
+    "body": "Hello, the December newsletter is attached. It has the dates of the Christmas coffee morning and tips for staying safe. You are on this list because you signed up at the library. Reply STOP to be removed.",
+    "isScam": false,
+    "redFlags": [],
+    "impersonates": null,
+    "lesson": "This is safe. You joined this list yourself, it asks for nothing, and you can leave.",
+    "comparison": "The notice board at the library.",
+    "rule": "You signed up, nothing asked: fine.",
+    "help": [
+      "help-take-five"
+    ],
+    "sources": [
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "safe-account-text",
+    "level": 4,
+    "channel": "text",
+    "from": "Shire Counties Bank Alerts",
+    "body": "Your account is at risk. Our team is on the line now. Do not tell staff in your branch. Move your savings to the new Protect Account today. Details: shirecounties-protect.example",
+    "isScam": true,
+    "redFlags": [
+      "Says do not tell the branch",
+      "Wants you to move savings",
+      "A link and an account you did not set up",
+      "Says your account is at risk"
+    ],
+    "impersonates": "your bank",
+    "lesson": "Banks do not ask you to hide things from branch staff. A 'Protect' or 'safe' account is where thieves keep your money.",
+    "comparison": "A bank manager who tells you to sneak out the back door.",
+    "rule": "No bank asks you to keep a secret. Ring 159.",
+    "help": [
+      "help-159",
+      "help-safe-account"
+    ],
+    "sources": [
+      {
+        "title": "Stop Scams UK: 159 phone number",
+        "url": "https://stopscamsuk.org.uk/159"
+      },
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      },
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      }
+    ],
+    "verified": false
+  }
+]

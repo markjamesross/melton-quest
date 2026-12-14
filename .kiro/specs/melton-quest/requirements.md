@@ -18,9 +18,9 @@ Second user: **a trail sponsor** (a local shop) who adds a stop. Out of scope fo
 |---|---|---|
 | Phish Pie Shop | Core game. Run a fake pie shop and handle scam messages. | Must |
 | Pie Trail | Map trail of stops. Each stop unlocks a scam lesson. | Must |
-| Photo Check | Photo a pie or Stilton. AI says if it matches the PGI rules. | Should |
-| Escape Room | One room, local-history clues, with scam-spotting puzzles. | Should |
-| Cattle Market guess | One clue inside the escape room only. | Could |
+| Photo Check | Photo a pie or Stilton. AI says if it matches the PGI rules. | Must |
+| Escape Room | One room, local-history clues, with scam-spotting puzzles. | Must |
+| Cattle Market guess | One clue inside the escape room. | Must |
 
 ## 4. Requirements (EARS style)
 
@@ -69,7 +69,7 @@ Second user: **a trail sponsor** (a local shop) who adds a stop. Out of scope fo
 Payments, sponsor sign-up, native apps, real scam data, multiple rooms.
 
 ## 6. Open questions for you
-1. Photo Check: keep it in the first build, or cut it if time is short?
+1. If time runs short, which part do we cut last? (All are Must.)
 2. Trail stops: do you want to pick the 6 stops, or should I draft them from public sources?
 3. Do you want the player to be Jean-style (older adults) in the video, or a family member helping her?
 4. Atos ethics check on the prize: done yet?

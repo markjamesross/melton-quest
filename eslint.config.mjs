@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated: copied from node_modules by scripts/copy-map-worker.mjs, and Amplify build output.
+    "public/maplibre/**",
+    ".amplify/**",
   ]),
 ]);
 

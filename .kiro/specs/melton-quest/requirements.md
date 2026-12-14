@@ -45,7 +45,7 @@ Every lesson, message and clue shall suit a UK person aged 60+. Plain words, fam
 - R7g. The app shall let the player choose bigger text and read aloud (browser voice), with no timers that rush the player.
 
 ### Pie Trail
-- R8. The app shall show a map of at least 6 stops in Melton Mowbray.
+- R8. The app shall show a map of 6 real Melton Mowbray landmarks, including Ye Olde Pork Pie Shoppe (Dickinson & Morris) and the place of the 1837 "paint the town red" story.
 - R9. When a player is at a stop, the app shall unlock that stop's lesson. A "I'm here" button shall work without location sharing.
 - R10. Where the player allows location, the app shall check distance. It shall not store the location.
 

@@ -10,6 +10,10 @@ Melton Quest is a web app that teaches scam safety while people walk a trail aro
 
 **Jean, 72, Melton Mowbray.** She uses a phone, is not very technical, and gets scam calls, texts and emails. She wants to spot scams without feeling silly.
 
+## 2a. Audience focus
+
+Every lesson, message and clue shall suit a UK person aged 60+. Plain words, familiar life, no jargon.
+
 ## 3. Parts
 
 | Part | Role | Priority |
@@ -32,6 +36,13 @@ Melton Quest is a web app that teaches scam safety while people walk a trail aro
 - R5. The app shall use made-up brands only. No real banks, couriers, pie makers or logos.
 - R6. The app shall never send a real scam message to anyone.
 - R7. The app shall have at least 20 messages in 4 levels, with the red flags named for each.
+- R7a. Every scam message shall copy a scam UK people 60+ really meet. Examples: a "bank fraud team" phone call, a parcel "missed delivery" text, a fake TV licence or HMRC email, a "Hi Mum" text, an energy bill refund, a fake grandchild in trouble, a fake BT or Microsoft computer fix.
+- R7b. Every lesson shall give one everyday UK comparison. Examples: a cold caller at the door, a "No cold callers" sticker, a post office queue, a pub quiz, a church raffle, the Neighbourhood Watch, a bus pass.
+- R7c. Every lesson shall end with one short rule to remember, such as "Stop. Hang up. Ring back on a number you know." Use the 159 service for bank calls, and Action Fraud 0300 123 2040 (to verify before build).
+- R7d. The app shall use plain words at a reading age of about 11, with no tech terms. Where a term is needed (phishing), it shall be explained once in everyday words.
+- R7e. The app shall use UK spelling, UK money and UK places (Melton, Leicester, the Post Office), and made-up brand names only.
+- R7f. The app shall not mock or blame the player. A wrong answer gets a kind explanation.
+- R7g. The app shall let the player choose bigger text and read aloud (browser voice), with no timers that rush the player.
 
 ### Pie Trail
 - R8. The app shall show a map of at least 6 stops in Melton Mowbray.

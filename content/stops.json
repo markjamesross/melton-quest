@@ -1,0 +1,162 @@
+{
+  "stops": [
+    {
+      "id": "swan-porch",
+      "order": 1,
+      "name": "The Swan Porch, Market Place",
+      "address": "South side of the Market Place, next to The Grapes (19 Market Place), LE13 1XD",
+      "lat": 52.76425,
+      "lon": -0.88663,
+      "radiusMetres": 60,
+      "story": "In 1837 a rowdy hunting party came to Melton late at night. The Marquess of Waterford found a pot of red paint and painted the town's carved swan sign, and other buildings, red. He was fined £100. People say this is where \"painting the town red\" began.",
+      "funFact": "When the old porch fell down in 1988, workers found traces of red paint on the back of the carved swan.",
+      "lessonId": "fee-text",
+      "lesson": {
+        "title": "The small fee text",
+        "text": "A text says a parcel is waiting and you must pay a small fee. The link goes to a copy of a real-looking page. The fee is small so you don't stop to think.",
+        "comparison": "It is like a stranger at your door saying \"the postman left a card, give me 50p to get it\". You would ask who they are first.",
+        "rule": "Never pay a fee from a text link. Check with the real company using a number you already trust."
+      },
+      "accessNote": "Outdoors in the pedestrianised Market Place. Not checked for steps or kerbs.",
+      "sources": [
+        { "title": "Melton's Royal Mile Walk (Royal Melton)", "url": "https://royalmelton.com/wp-content/uploads/2021/04/Meltons-Royal-Mile-Walk.pdf" },
+        { "title": "Henry Beresford, 3rd Marquess of Waterford (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Henry_Beresford,_3rd_Marquess_of_Waterford" },
+        { "title": "Swan Porch photo with map position (Wikimedia Commons)", "url": "https://commons.wikimedia.org/wiki/File:Melton_Mowbray_Swan_Porch_2011.JPG" }
+      ],
+      "verified": false,
+      "unverified": [
+        "Exact point is an estimate (about 10 m). It sits between The Grapes (OpenStreetMap node 3751947450, 52.76423, -0.88672) and the Wikimedia Commons photographer position (52.76434, -0.88652). The Swan is not in OpenStreetMap. Check on site.",
+        "Whether the Swan Porch of today is the same building as the 1837 Swan Inn: the Royal Mile guide and Wikipedia describe it that way, and the owner confirms it.",
+        "Access (steps, kerbs) not checked."
+      ]
+    },
+    {
+      "id": "pork-pie-shoppe",
+      "order": 2,
+      "name": "Ye Olde Pork Pie Shoppe",
+      "address": "10 Nottingham Street, Melton Mowbray, LE13 1NW",
+      "lat": 52.76529,
+      "lon": -0.88746,
+      "radiusMetres": 60,
+      "story": "Pies have been baked on this spot since 1851, when John Dickinson opened his bakery here. His grandmother, Mary Dickinson, is said to be the first person to raise the pastry on a wooden dolly. That gives a Melton pie its bowed sides. The firm became Dickinson & Morris in 1886.",
+      "funFact": "A real Melton Mowbray pork pie is shaped by hand around a wooden dolly, not pressed in a tin.",
+      "lessonId": "bank-call",
+      "lesson": {
+        "title": "The bank fraud team call",
+        "text": "Someone rings and says they are the bank's fraud team. They say your money is in danger and you must move it to a \"safe account\" now. Real banks never ask you to do that.",
+        "comparison": "It is like a man at the door saying he is from the gas board but he has no badge and wants to be let in quickly.",
+        "rule": "Hang up. Wait a few minutes, then ring your bank on the number on your card."
+      },
+      "accessNote": "From the shop's own access statement: the shop has two sections joined by two 70 mm steps with a handrail and no ramp. A bakery demonstration area is at the back. Ask the staff if you need help.",
+      "sources": [
+        { "title": "Our story timeline (Dickinson & Morris)", "url": "https://porkpie.co.uk/pages/our-story-timeline" },
+        { "title": "Access statement (Ye Olde Pork Pie Shoppe)", "url": "https://porkpie.co.uk/pages/access-statement" },
+        { "title": "OpenStreetMap node 2995471775", "url": "https://www.openstreetmap.org/node/2995471775" }
+      ],
+      "verified": true
+    },
+    {
+      "id": "melton-market",
+      "order": 3,
+      "name": "Melton Mowbray Market",
+      "address": "Scalford Road, Melton Mowbray, LE13 1JY",
+      "lat": 52.76768,
+      "lon": -0.88868,
+      "radiusMetres": 80,
+      "story": "This is the livestock market, where farmers sell their animals at auction. Sheep are sold on Tuesdays and cattle on Wednesdays. Buyers have to decide a fair price quickly, so a good eye matters. Markets in Melton go back a very long way.",
+      "funFact": "The Royal Mile guide says the town's Market Place is the only market in Leicestershire named in the Domesday Book of 1086.",
+      "lessonId": "fake-refund",
+      "lesson": {
+        "title": "The refund and the too-good offer",
+        "text": "A message says you are owed a refund, or you have won a bargain. You only need to share your card details or click a link. Real refunds do not need your PIN or full card number.",
+        "comparison": "It is like a stall holder who offers to give you money back but first asks to see your PIN.",
+        "rule": "If it sounds too good to be true, stop and ask someone you trust."
+      },
+      "accessNote": "Working livestock market. Open Monday to Saturday 9am to 5pm per its website. Sales days are Tuesday (sheep) and Wednesday (cattle). Surfaces and steps not checked. We do not promise it is open.",
+      "sources": [
+        { "title": "Melton Mowbray Market", "url": "https://meltonmowbraymarket.co.uk/" },
+        { "title": "Melton's Royal Mile Walk (Royal Melton)", "url": "https://royalmelton.com/wp-content/uploads/2021/04/Meltons-Royal-Mile-Walk.pdf" }
+      ],
+      "verified": true
+    },
+    {
+      "id": "melton-cheeseboard",
+      "order": 4,
+      "name": "The Melton Cheeseboard",
+      "address": "8 Windsor Street, Melton Mowbray, LE13 1BU",
+      "lat": 52.76484,
+      "lon": -0.88477,
+      "radiusMetres": 60,
+      "story": "This is a cheese shop with over 150 different cheeses. Many come from Leicestershire and the counties around it. Stilton is only part of the story. Red Leicester is on the shelf too.",
+      "funFact": "The shop says it has the widest range of cheeses in the county.",
+      "lessonId": "fake-shop",
+      "lesson": {
+        "title": "The fake shop bargain",
+        "text": "A website sells a well-known thing for far less than anywhere else. The photos look real. You pay, and nothing arrives.",
+        "comparison": "It is like a van parked at the roadside selling \"cheese\" at half price. You would want to see it and taste it first.",
+        "rule": "Check who is selling. Pay by card, not bank transfer, so you can ask for help."
+      },
+      "accessNote": "Shop access not checked.",
+      "sources": [
+        { "title": "The Melton Cheeseboard", "url": "https://www.meltoncheeseboard.co.uk/" },
+        { "title": "OpenStreetMap node 313772059", "url": "https://www.openstreetmap.org/node/313772059" }
+      ],
+      "verified": true
+    },
+    {
+      "id": "carnegie-museum",
+      "order": 5,
+      "name": "Melton Carnegie Museum",
+      "address": "34 Thorpe End, Melton Mowbray, LE13 1RB",
+      "lat": 52.76464,
+      "lon": -0.88089,
+      "radiusMetres": 60,
+      "story": "This building was the town library, built in 1905 with a grant from Andrew Carnegie. It has been the town museum since 1977. Inside you can find out about the history of Melton, pies and Stilton, and the story of painting the town red.",
+      "funFact": "Entry is free.",
+      "lessonId": "hi-mum",
+      "lesson": {
+        "title": "The \"Hi Mum\" text",
+        "text": "A text arrives from an unknown number. It says \"Hi Mum, I have a new phone\" and soon asks for money. It plays on a parent's wish to help.",
+        "comparison": "It is like a letter that says \"it's me\" with no name on it, asking you to post cash.",
+        "rule": "Ring your child on the number you already have before you send anything."
+      },
+      "accessNote": "The museum leaflet says it has a Changing Places facility and free entry. Steps and lift not checked. Open Tuesday to Saturday 10am to 4.30pm per the leaflet; times may change.",
+      "sources": [
+        { "title": "Melton Carnegie Museum visitor leaflet", "url": "https://www.meltonmuseum.org/uploads/melton-museum-visitor-leaflet.pdf?v=1598354077" },
+        { "title": "OpenStreetMap node 773712764", "url": "https://www.openstreetmap.org/node/773712764" }
+      ],
+      "verified": true
+    },
+    {
+      "id": "st-marys-church",
+      "order": 6,
+      "name": "St Mary's Church",
+      "address": "Church Street, Melton Mowbray",
+      "lat": 52.7636,
+      "lon": -0.8859,
+      "radiusMetres": 70,
+      "story": "St Mary's is the largest parish church in Leicestershire. Most of what you see is from the 13th to 15th centuries. The lowest part of the tower has Norman windows from about 1170. The church was reordered and finished again in 2017.",
+      "funFact": "A guide calls it \"the stateliest and most impressive of all churches in Leicestershire\".",
+      "lessonId": "fake-charity",
+      "lesson": {
+        "title": "The fake charity appeal",
+        "text": "Someone phones, texts or knocks and asks for a gift to a good cause. The name sounds close to a real charity. They want a quick payment, often by gift card or bank transfer.",
+        "comparison": "It is like a collector with a tin and no badge at the church door. You would ask who they are collecting for.",
+        "rule": "Give through the charity's own website or a collection you know. Never rush."
+      },
+      "accessNote": "The 2017 work was meant to make the church more accessible (Wikipedia). Specific step-free entrances not checked.",
+      "sources": [
+        { "title": "St Mary's Church, Melton Mowbray (Wikipedia)", "url": "https://en.wikipedia.org/wiki/St_Mary's_Church,_Melton_Mowbray" },
+        { "title": "Melton's Royal Mile Walk (Royal Melton)", "url": "https://royalmelton.com/wp-content/uploads/2021/04/Meltons-Royal-Mile-Walk.pdf" },
+        { "title": "OpenStreetMap way 73451393", "url": "https://www.openstreetmap.org/way/73451393" },
+        { "title": "ULAS report, OS grid SK 75276 19029", "url": "https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-416-1/dissemination/pdf/universi1-502575_123020.pdf" }
+      ],
+      "verified": false,
+      "unverified": [
+        "Street name 'Church Street' comes from the Royal Mile guide route only; no postcode given.",
+        "Church's own website not read.",
+        "Specific step-free entrances not checked."
+      ]
+    }
+  ]
+}

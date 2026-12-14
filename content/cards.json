@@ -1,0 +1,144 @@
+{
+  "cards": [
+    {
+      "id": "pork-pie",
+      "name": "Melton Mowbray pork pie",
+      "protection": "PGI",
+      "protectionNote": "PGI means Protected Geographical Indication. Only pies made in the Melton Mowbray area, to the set recipe, may use the name.",
+      "lookFor": [
+        "Bow-sided pie: the walls bulge out in the middle",
+        "Golden-brown pastry that has been raised by hand",
+        "Grey meat inside, like roast pork, because it is not cured",
+        "A moist, chunky filling with jelly around it"
+      ],
+      "facts": [
+        "Mary Dickinson, born in the 1700s, is credited with using a wooden dolly to raise the pastry by hand.",
+        "The pie gained PGI status in 2009.",
+        "In the East Midlands, some families eat pork pie for breakfast at Christmas."
+      ],
+      "traits": { "taste": 8, "heritage": 7, "craft": 9, "localPride": 10, "rarity": 5 },
+      "traitNotes": {
+        "taste": "Moist, meaty and peppery, and tasty cold or warm.",
+        "heritage": "Melton pie making goes back to the 1800s. Newer than the cheeses.",
+        "craft": "Raising the pastry by hand takes real skill.",
+        "localPride": "It is the town's best-known food, and the name is protected.",
+        "rarity": "Several makers in the area bake it, so it is easy to find in Melton."
+      },
+      "funNote": "Scores are for fun.",
+      "image": null,
+      "imageNote": "No picture is committed because of licensing. Add an image we own later.",
+      "sources": [
+        { "title": "Protected food name: Melton Mowbray (UK Government specification)", "url": "https://assets.publishing.service.gov.uk/media/66f3b9407da73f1717764100/pfn-melton-mowbray-1.pdf" },
+        { "title": "Ye Olde Pork Pie Shoppe: Our story timeline", "url": "https://porkpie.co.uk/pages/our-story-timeline" },
+        { "title": "Wikipedia: Pork pie (Melton Mowbray section)", "url": "https://en.wikipedia.org/wiki/Melton_Mowbray_pork_pie" }
+      ],
+      "verified": true
+    },
+    {
+      "id": "blue-stilton",
+      "name": "Blue Stilton",
+      "protection": "PDO",
+      "protectionNote": "PDO means Protected Designation of Origin. Blue Stilton can only be made in Derbyshire, Leicestershire and Nottinghamshire. It cannot be made in the village of Stilton.",
+      "lookFor": [
+        "A tall round cheese with a natural, crusty rind",
+        "Blue veins that spread out from the middle",
+        "A crumbly, slightly open inside",
+        "Small holes in the rind where the cheese was pierced to let in air"
+      ],
+      "facts": [
+        "Stilton is made from pasteurised milk. Cheese from raw milk cannot be called Stilton.",
+        "It is named after Stilton village in Cambridgeshire, where it was sold, not made.",
+        "It takes about 9 to 12 weeks to make and ripen."
+      ],
+      "traits": { "taste": 8, "heritage": 9, "craft": 7, "localPride": 7, "rarity": 9 },
+      "traitNotes": {
+        "taste": "Strong, tangy and creamy. Not everyone likes blue cheese.",
+        "heritage": "Style set in the 1720s and protected as a trade mark since 1966.",
+        "craft": "Steel needles pierce each cheese to let air in, and it ripens for weeks.",
+        "localPride": "Made in three counties, so Melton shares it.",
+        "rarity": "Only a handful of dairies may make it, and one Melton dairy stopped in 2024."
+      },
+      "funNote": "Scores are for fun.",
+      "image": null,
+      "imageNote": "No picture is committed because of licensing. Add an image we own later.",
+      "sources": [
+        { "title": "Wikipedia: Stilton cheese", "url": "https://en.wikipedia.org/wiki/Stilton_cheese" },
+        { "title": "Stilton Cheesemakers' Association: Producers", "url": "https://www.stiltoncheese.co.uk/producers/" },
+        { "title": "BBC News: Melton Mowbray dairy production set to stop", "url": "https://www.bbc.co.uk/news/articles/cv2g52q88q9o" },
+        { "title": "Ye Olde Pork Pie Shoppe: Our story timeline", "url": "https://porkpie.co.uk/pages/our-story-timeline" }
+      ],
+      "verified": true,
+      "unverifiedNote": "The exact number of licensed dairies is not agreed across sources (the Association says six, but lists five blue Stilton makers plus a white-only maker; a 2024 closure cut one). The card says 'a handful'. The 1966 trade mark and 1720s dates come from Wikipedia, which cites the Association."
+    },
+    {
+      "id": "melton-hunt-cake",
+      "name": "Melton Hunt Cake",
+      "protection": "none",
+      "protectionNote": "No legal protection. Anyone can call a cake a Melton Hunt Cake, so the name does not guarantee where it was made.",
+      "lookFor": [
+        "A rich, dark, moist fruit cake",
+        "Plenty of dried fruit, such as sultanas and currants",
+        "Often some cherries or almonds",
+        "Usually a round or loaf shape"
+      ],
+      "facts": [
+        "Ye Olde Pork Pie Shoppe says the cake was first made in 1854.",
+        "It is said to have been made for riders to eat while out fox hunting.",
+        "The shop's name, Dickinson & Morris, began in 1886."
+      ],
+      "traits": { "taste": 7, "heritage": 5, "craft": 6, "localPride": 8, "rarity": 8 },
+      "traitNotes": {
+        "taste": "Sweet and fruity. Good with tea, but not to everyone's taste.",
+        "heritage": "From 1854, which is younger than the cheeses' stories.",
+        "craft": "A baked recipe, but no hand-raising or ripening.",
+        "localPride": "It is a Melton cake that carries the hunting history.",
+        "rarity": "It has no protected name and is hard to find away from Melton."
+      },
+      "funNote": "Scores are for fun.",
+      "image": null,
+      "imageNote": "No picture is committed because of licensing. Add an image we own later.",
+      "sources": [
+        { "title": "Ye Olde Pork Pie Shoppe: Our story timeline", "url": "https://porkpie.co.uk/pages/our-story-timeline" },
+        { "title": "Wikipedia: UK food and drink products with protected status (no Hunt Cake listed)", "url": "https://en.wikipedia.org/wiki/List_of_United_Kingdom_food_and_drink_products_with_protected_status" },
+        { "title": "Despite the snow: Melton Hunt cake (hunting story)", "url": "https://despitethesnow.wordpress.com/2017/12/29/melton-hunt-cake/" }
+      ],
+      "verified": false,
+      "unverifiedNote": "The 1854 date is the bakery's own claim. The hunting story and the look-for list (fruit, cherries, almonds) come from food blogs and recipes, not an official source. The Hunt Cake 'rarity' score is the author's judgement; no sales data was found."
+    },
+    {
+      "id": "red-leicester",
+      "name": "Red Leicester",
+      "protection": "none",
+      "protectionNote": "No legal protection. We found no UK or EU protected name for Red Leicester, so it can be made anywhere.",
+      "lookFor": [
+        "A hard, deep orange cheese",
+        "A crumbly, flaky texture, unlike smooth Cheddar",
+        "A reddish-orange rind, sometimes with a powdery mould",
+        "A mild, slightly sweet, nutty taste"
+      ],
+      "facts": [
+        "The orange colour comes from annatto, a natural dye from a plant.",
+        "In the 1940s a plain 'White Leicester' was made under wartime rules.",
+        "Traditional farm Red Leicester in Leicestershire was missing for about 50 years until it was revived in 2005."
+      ],
+      "traits": { "taste": 6, "heritage": 8, "craft": 5, "localPride": 5, "rarity": 3 },
+      "traitNotes": {
+        "taste": "Mild and nutty. Pleasant, but gentler than Stilton.",
+        "heritage": "A long Leicestershire story, though sources disagree on dates.",
+        "craft": "Most is made in blocks in big creameries.",
+        "localPride": "Named after Leicester and the county, not Melton itself.",
+        "rarity": "Sold in most supermarkets, so easy to find."
+      },
+      "funNote": "Scores are for fun.",
+      "image": null,
+      "imageNote": "No picture is committed because of licensing. Add an image we own later.",
+      "sources": [
+        { "title": "Wikipedia: Red Leicester", "url": "https://en.wikipedia.org/wiki/Red_Leicester" },
+        { "title": "Neal's Yard Dairy: A Short History of Red Leicester", "url": "https://www.nealsyarddairy.co.uk/blogs/cheese/sparkenhoe-red-leicester" },
+        { "title": "Wikipedia: UK food and drink products with protected status (Red Leicester not listed)", "url": "https://en.wikipedia.org/wiki/List_of_United_Kingdom_food_and_drink_products_with_protected_status" }
+      ],
+      "verified": true,
+      "unverifiedNote": "'No protection' rests on Red Leicester being absent from the list read, not on a search of the official gov.uk register (its search page would not load). Sources disagree on when annatto began (Wikipedia: since the 18th century; Neal's Yard, quoting Trevor Hickman: 1840s), so no date is stated on the card."
+    }
+  ]
+}

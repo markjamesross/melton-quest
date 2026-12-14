@@ -52,14 +52,14 @@ Each stop is a real place, with a scam lesson and a local fact. Facts, opening t
 | # | Stop | Local story | Scam lesson idea | Source |
 |---|---|---|---|---|
 | 1 | Ye Olde Pork Pie Shoppe (Dickinson & Morris) | Made pies here since 1851, the oldest remaining Melton pork pie bakery | "Bank fraud team" phone call: ring back on a number you know | [porkpie.co.uk](https://porkpie.co.uk/pages/our-story-timeline) |
-| 2 | The Swan Porch (and the Thorpe End tollgate) | The 1837 night the Marquess of Waterford painted the town red | Fake "pay a fee at the gate" texts, such as missed parcel fees | [Royal Melton walk](https://royalmelton.com/wp-content/uploads/2021/04/Meltons-Royal-Mile-Walk.pdf) |
+| 2 | The Swan pub, with its porch (and the Thorpe End tollgate nearby) | The 1837 night the Marquess of Waterford painted the town red | Fake "pay a fee at the gate" texts, such as missed parcel fees | [Royal Melton walk](https://royalmelton.com/wp-content/uploads/2021/04/Meltons-Royal-Mile-Walk.pdf) |
 | 3 | The Melton Cheeseboard | Over 150 cheeses, many local | Fake shop and online "bargain" ads | [meltoncheeseboard.co.uk](https://www.meltoncheeseboard.co.uk/) |
 | 4 | Melton Carnegie Museum | Former library from 1905, now the town museum | "Hi Mum" and fake grandchild texts | [meltonmuseum.org](https://www.meltonmuseum.org/) |
 | 5 | Melton Mowbray Market (Scalford Road) | Livestock sales on Tuesdays and Wednesdays. Home of the price-guess clue. | Fake "refund" and "too good to be true" offers | [meltonmowbraymarket.co.uk](https://meltonmowbraymarket.co.uk/) |
 | 6 | St Mary's Church | The town's great parish church (to research) | Fake charity and church-fund appeals | to add |
 
 **To settle before build**
-1. Which pub or building stands at the Swan Porch today, and is the 1837 story tied to a pub there? Sources call it "the Swan Porch", and I have not matched it to a pub today.
+1. Confirm the Swan's address and map point, and that its porch is the one in the 1837 story (sources say "the Swan Porch"). Owner confirms the pub is called The Swan.
 2. Walking order and distances. The Market on Scalford Road may be a longer walk than the rest. We can keep it as a stop with the desktop "I'm here" button.
 3. Photos of stops: only ones we take ourselves or with an open licence.
 

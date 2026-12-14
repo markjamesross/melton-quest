@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import ComingSoon from "@/components/ComingSoon";
+import ShopGame from "@/components/shop/ShopGame";
 
-export const metadata: Metadata = { title: "Pie Shop | Melton Quest" };
+export const metadata: Metadata = { title: "Phish Pie Shop | Melton Quest" };
 
 export default function Page() {
-  return <ComingSoon title="Pie Shop" />;
+  return <ShopGame />;
 }

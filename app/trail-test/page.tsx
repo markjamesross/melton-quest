@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Map, Marker, NavigationControl, Popup } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 
 // Browser key by design: it only allows map reads, from our own site addresses.
@@ -23,24 +22,39 @@ export default function TrailTest() {
 
   useEffect(() => {
     if (!API_KEY || !box.current) return;
-    const map = new Map({
-      container: box.current,
-      style: STYLE_URL,
-      center: [-0.8865, 52.7645],
-      zoom: 15,
-    });
-    map.addControl(new NavigationControl(), "top-right");
-    for (const s of STOPS) {
-      new Marker()
-        .setLngLat([s.lon, s.lat])
-        .setPopup(new Popup().setText(s.name))
-        .addTo(map);
-    }
-    return () => map.remove();
+    let map: import("maplibre-gl").Map | undefined;
+    let cancelled = false;
+    // Loaded in the browser only: maplibre starts a web worker, which must not run during the server build.
+    import("maplibre-gl").then(
+      ({ Map, Marker, NavigationControl, Popup, setWorkerUrl }) => {
+        setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
+        if (cancelled || !box.current) return;
+        map = new Map({
+          container: box.current,
+          style: STYLE_URL,
+          center: [-0.8865, 52.7645],
+          zoom: 15,
+        });
+        map.addControl(new NavigationControl(), "top-right");
+        for (const s of STOPS) {
+          new Marker()
+            .setLngLat([s.lon, s.lat])
+            .setPopup(new Popup().setText(s.name))
+            .addTo(map);
+        }
+        map.on("error", (e) =>
+          console.error("map error:", e.error?.message ?? String(e.error)),
+        );
+      },
+    );
+    return () => {
+      cancelled = true;
+      map?.remove();
+    };
   }, []);
 
   return (
-    <main className="mx-auto max-w-3xl p-8 text-lg leading-relaxed">
+    <main className="mx-auto w-full max-w-3xl p-8 text-lg leading-relaxed">
       <h1 className="text-3xl font-bold">Trail map test</h1>
       {API_KEY ? (
         <>
@@ -49,10 +63,6 @@ export default function TrailTest() {
             className="mt-4 h-[480px] w-full rounded border"
             aria-label="Map of the six trail stops in Melton Mowbray"
           />
-          <p className="mt-2 text-sm">
-            Map data © OpenStreetMap contributors and other sources, provided
-            through Amazon Location Service.
-          </p>
         </>
       ) : (
         <p className="mt-4">

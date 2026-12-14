@@ -80,6 +80,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 Privacy: we keep nothing about you
               </Link>
             </p>
+            <p className="mt-2">
+              <Link href="/credits" className="inline-flex items-center font-semibold text-accent underline underline-offset-4">
+                Photo credits
+              </Link>
+            </p>
             <p className="mt-2 text-muted">
               Made for the AWS Amplify your Ideas competition
             </p>

@@ -1,0 +1,14 @@
+Deploying to App "melton-quest"
+→ Uploading files
+✓ Files uploaded in 0.8s
+
+DeploymentID r1335qwg1n created in Environment preview!
+  Visit:    https://preview-l4rb--melton-quest.amplify.app
+  Monitor:  https://us-east-1.console.aws.amazon.com/amplifygen3/apps/melton-quest/deployments/preview/r1335qwg1n
+  → Queued...
+  → In progress...
+  ✓ Built in 24s
+  ✓ Deployed in 7.5s
+  ✓ Deployment succeeded! (34s)
+✓ https://preview-l4rb--melton-quest.amplify.app answers 200
+The change reaches all visitors in about 5 to 10 seconds.

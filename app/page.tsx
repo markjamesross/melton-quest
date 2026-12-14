@@ -6,6 +6,9 @@ export default function Home() {
         A scam-safety game for Melton Mowbray, the Rural Capital of Food.
         Coming soon.
       </p>
+      <p className="mt-6">
+        <a className="underline" href="/photo-check">Try the Photo Check test page</a>
+      </p>
     </main>
   );
 }

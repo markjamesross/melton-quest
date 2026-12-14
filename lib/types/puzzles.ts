@@ -36,8 +36,9 @@ export interface Puzzle {
   scamLesson?: string;
   /** One digit of the safe code, revealed when solved. */
   codeDigit?: string;
-  sources: Source[];
-  verified: boolean;
+  /** Left out when the puzzle states no facts (for example the final safe). */
+  sources?: Source[];
+  verified?: boolean;
 }
 
 export interface PuzzlesFile {

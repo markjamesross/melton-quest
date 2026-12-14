@@ -55,7 +55,11 @@ Every lesson, message and clue shall suit a UK person aged 60+. Plain words, fam
   2. Blue Stilton (PDO: made only in Derbyshire, Leicestershire, Nottinghamshire)
   3. Melton Hunt Cake (local fruit cake, no legal protection)
   4. Red Leicester (orange hard cheese, no legal protection)
-- R11a. When a player uploads a photo of one of the 4 foods, the app shall return the food's name, what to look for, and a pie card.
+- R11a. When a player uploads a photo of one of the 4 foods, the app shall return the food's name, what to look for, and a Rural Capital of Food card.
+- R11d. Each Rural Capital of Food card shall look like a Top Trumps card: a picture, the food's name, and scores out of 10 for 5 traits (to confirm in design): Taste, Heritage, Craft, Local pride and Rarity. Each food shall have different scores, with strengths and weaknesses.
+- R11e. The app shall keep the player's cards in a collection on their own device (no sign-in). The player shall see which of the 4 they still need.
+- R11f. Where a player has 2 cards, the app shall let them compare the cards, trait by trait, like Top Trumps.
+- R11g. The card scores shall be fixed per food, written by us from cited facts. The AI shall not make them up. The card shall say they are for fun.
 - R11b. Where the photo is not one of the 4 foods, the app shall say so and list the 4 it knows.
 - R11c. The app shall only say "meets the rules" for PGI or PDO foods. For the other two it shall say what it looks like.
 - R12. The app shall delete uploaded photos within 24 hours.

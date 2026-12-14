@@ -1,3 +1,168 @@
 {
-  "images": []
+  "images": [
+    {
+      "id": "scenes/hero",
+      "src": "/images/scenes/hero.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "The Market Place in Melton Mowbray on a winter day, with shops and old brick buildings around the square.",
+      "credit": "Photo: No Swan So Fine",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Market_Place,_Melton_Mowbray,_January_2025.jpg"
+    },
+    {
+      "id": "scenes/shop",
+      "src": "/images/scenes/shop.webp",
+      "width": 1600,
+      "height": 1512,
+      "alt": "A whole Melton Mowbray pork pie with a golden, hand-raised crust, as sold in the town's bakeries.",
+      "credit": "Photo: Innocenceisdeath",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Whole_Melton_Mowbray_pork_pie.png"
+    },
+    {
+      "id": "scenes/trail",
+      "src": "/images/scenes/trail.webp",
+      "width": 640,
+      "height": 427,
+      "alt": "Nottingham Street in Melton Mowbray, a street of old shops and houses.",
+      "credit": "Photo: Kate Jewell",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nottingham_Street,_Melton_Mowbray_-_geograph.org.uk_-_3430667.jpg"
+    },
+    {
+      "id": "scenes/room",
+      "src": "/images/scenes/room.webp",
+      "width": 1600,
+      "height": 1206,
+      "alt": "An old-fashioned cheese shop display at the Carnegie Museum in Melton Mowbray.",
+      "credit": "Photo: Northerner",
+      "licence": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melton_Carnegie_Museum_-_cheese_shop.jpg"
+    },
+    {
+      "id": "scenes/market",
+      "src": "/images/scenes/market.webp",
+      "width": 640,
+      "height": 424,
+      "alt": "The covered pens at Melton Mowbray livestock market, on a sunny day.",
+      "credit": "Photo: gary radford",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melton_Cattle_Market_-_geograph.org.uk_-_395196.jpg"
+    },
+    {
+      "id": "stops/swan-porch",
+      "src": "/images/stops/swan-porch.webp",
+      "width": 640,
+      "height": 427,
+      "alt": "The Swan Porch in Melton Mowbray, an old covered entrance to a former coaching inn.",
+      "credit": "Photo: Kate Jewell",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Swan_Porch._Melton_Mowbray_-_geograph.org.uk_-_3430587.jpg"
+    },
+    {
+      "id": "stops/pork-pie-shoppe",
+      "src": "/images/stops/pork-pie-shoppe.webp",
+      "width": 640,
+      "height": 428,
+      "alt": "The front of Ye Olde Pork Pie Shoppe in Melton Mowbray, a traditional shop with its name painted on the front.",
+      "credit": "Photo: Stephen McKay",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ye_Olde_Pork_Pie_Shoppe,_Melton_Mowbray_-_geograph.org.uk_-_1273813.jpg"
+    },
+    {
+      "id": "stops/melton-market",
+      "src": "/images/stops/melton-market.webp",
+      "width": 640,
+      "height": 443,
+      "alt": "Market stalls in the Market Place at Melton Mowbray on a Thursday afternoon.",
+      "credit": "Photo: Andrew Tatlow",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melton_Mowbray_market_place_on_a_Thursday_afternoon_-_geograph.org.uk_-_6458649.jpg"
+    },
+    {
+      "id": "stops/melton-cheeseboard",
+      "src": "/images/stops/melton-cheeseboard.webp",
+      "width": 1600,
+      "height": 1206,
+      "alt": "A display of cheeses at the Carnegie Museum in Melton Mowbray. A stand-in picture for the Cheeseboard stop, not the shop itself.",
+      "credit": "Photo: Northerner",
+      "licence": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melton_Carnegie_Museum_-_cheese_display.jpg"
+    },
+    {
+      "id": "stops/carnegie-museum",
+      "src": "/images/stops/carnegie-museum.webp",
+      "width": 640,
+      "height": 426,
+      "alt": "The front of the Carnegie Museum in Melton Mowbray, an old red brick building.",
+      "credit": "Photo: Dave Hitchborne",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melton_Carnegie_Museum,_Melton_Mowbray_-_geograph.org.uk_-_3742236.jpg"
+    },
+    {
+      "id": "stops/st-marys-church",
+      "src": "/images/stops/st-marys-church.webp",
+      "width": 1600,
+      "height": 901,
+      "alt": "St Mary's Church in Melton Mowbray, a large old stone church seen from the churchyard.",
+      "credit": "Photo: Colin Park",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melton_Mowbray_-_St_Mary's_Church_-_geograph.org.uk_-_6007168.jpg"
+    },
+    {
+      "id": "foods/pork-pie",
+      "src": "/images/foods/pork-pie.webp",
+      "width": 1600,
+      "height": 1378,
+      "alt": "A Melton Mowbray pork pie with a slice taken out, showing the pink meat inside the golden crust.",
+      "credit": "Photo: Innocenceisdeath",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melton_Mowbray_Pork_Pie.png"
+    },
+    {
+      "id": "foods/blue-stilton",
+      "src": "/images/foods/blue-stilton.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "A wedge of Blue Stilton cheese with blue veins.",
+      "credit": "Photo: Coyau",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blue_Stilton_01.jpg"
+    },
+    {
+      "id": "foods/melton-hunt-cake",
+      "src": "/images/foods/melton-hunt-cake.webp",
+      "width": 1600,
+      "height": 1067,
+      "alt": "A sliced rich fruit cake full of cherries and sultanas. This is a stand-in picture: it is not a photo of Melton Hunt Cake itself.",
+      "credit": "Photo: TheMightyGrog",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Traditional_English_Fruitcake.jpg"
+    },
+    {
+      "id": "foods/red-leicester",
+      "src": "/images/foods/red-leicester.webp",
+      "width": 1024,
+      "height": 768,
+      "alt": "A block of orange Red Leicester cheese.",
+      "credit": "Photo: Jon Sullivan",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Leicester.jpg"
+    }
+  ]
 }

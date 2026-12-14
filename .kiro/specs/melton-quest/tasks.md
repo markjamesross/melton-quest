@@ -20,7 +20,7 @@ Nothing is built until the owner approves this file.
 | T0.1 | Create the app skeleton: Next.js, Tailwind, Apache-2.0 `LICENSE`, README stub, `content/` folder, and a CI workflow that builds, lints and runs tests on each pull request | R19 | The repo builds and runs locally |
 | T0.2 | Install the Amplify skill (`aws agent-toolkit add-skill --skill-name aws-amplify`) and use it for the first deploy. Save command output, a skill listing and session screenshots in `docs/proof/` | R23 | Proof files exist and are committed |
 | T0.3 | Deploy "hello" to the `production` environment on the Basic plan in us-east-1. Tag resources `project=melton-quest` | R1, R20, R22 | A public URL loads in a signed-out browser |
-| T0.4 | Prove the server route can call Bedrock (Nova Lite) with a test image | R21d | The route returns a food guess |
+| T0.4 | Prove the server route can call Bedrock (Nova 2 Lite, `us.amazon.nova-2-lite-v1:0`) with a test image | R21d | The route returns a food guess |
 | T0.5 | Try Amazon Location Service map tiles with a restricted API key, and note the price | R8 | A test map draws on the live URL. Price noted in `docs/costs.md` |
 | T0.6 | Test photo upload from a real iPhone and a real Android phone, with a big photo | R21a | Both phones work, or the failure is written down |
 | T0.7 | Find out what "paused" looks like on the free plan and write the resume steps in `docs/resume.md` | R22 | The steps are written and tried once if possible |
@@ -55,7 +55,7 @@ Nothing is built until the owner approves this file.
 | T3.1 | Write `content/cards.json` for the 4 foods: facts, source, and scores for 5 traits (Taste, Heritage, Craft, Local pride, Rarity) | R11, R11d, R11g | Owner approves the scores |
 | T3.2 | Postgres migration for the usage counters, and the one-statement check-and-count | R13, R21 | Test: 50 requests at once cannot beat the cap |
 | T3.3 | Browser side: pick or take a photo, shrink to 1024 px JPEG, show progress | R11, R17b, R21a | Works for a 12 MB phone photo |
-| T3.4 | Server route: check, count, call Nova Lite with a fixed prompt that returns JSON only, ignore any other text, treat low confidence as "none", return a fixed card. Keep the photo in memory only: no storage, no logging of the image, Bedrock invocation logging off | R11, R11a to R11c, R12, R14, R21, R21d | Tested on 4 to 5 photos per food. Results in `docs/model-test.md` |
+| T3.4 | Server route: check, count, call Nova 2 Lite with a fixed prompt that returns JSON only, ignore any other text, treat low confidence as "none", return a fixed card. Keep the photo in memory only: no storage, no logging of the image, Bedrock invocation logging off | R11, R11a to R11c, R12, R14, R21, R21d | Tested on 4 to 5 photos per food. Results in `docs/model-test.md` |
 | T3.5 | Limits: 20 a day per visitor (hashed IP with a daily salt, read from the forwarded address header), 200 a day in total, friendly message at the limit | R13, R21 | Forced limit shows the message |
 | T3.6 | Card page, collection on the device, and compare view | R11d to R11f | Owner collects 2 cards and compares them |
 | T3.7 | "For fun, not an official ruling" note on the card and the page | R14 | Visible on both |

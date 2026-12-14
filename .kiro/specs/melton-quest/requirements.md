@@ -62,8 +62,8 @@ Every lesson, message and clue shall suit a UK person aged 60+. Plain words, fam
 - R11g. The card scores shall be fixed per food, written by us from cited facts. The AI shall not make them up. The card shall say they are for fun.
 - R11b. Where the photo is not one of the 4 foods, the app shall say so and list the 4 it knows.
 - R11c. The app shall only say "meets the rules" for PGI or PDO foods. For the other two it shall say what it looks like.
-- R12. The app shall delete uploaded photos within 24 hours.
-- R13. The app shall stop photo checks when a daily spend cap is hit and show a friendly message.
+- R12. The app shall not keep uploaded photos. They are held in memory only and never stored or logged. (This is stricter than a 24-hour delete.)
+- R13. The app shall stop photo checks when the daily limit is hit (20 a day per visitor, 200 a day in total) and show a friendly message.
 - R14. The app shall say the check is for fun and not an official PGI ruling.
 
 ### Escape Room
@@ -80,7 +80,7 @@ Every lesson, message and clue shall suit a UK person aged 60+. Plain words, fam
 
 ### Cost and uptime
 - R20. The app shall run on the Amplify free plan in the us-east-1 (N. Virginia) region.
-- R21. The app shall have a daily cap on AI calls, and a per-visitor limit by IP address. No sign-in and no CAPTCHA, so judges and the AI scorer can use it.
+- R21. The app shall have a cap of 200 AI calls a day in total, and 20 a day per visitor by hashed IP address. No sign-in and no CAPTCHA, so judges and the AI scorer can use it.
 - R21a. The app shall accept any photo a phone or computer makes, of any size up to 30 MB. The browser shall shrink it before sending, and the server shall accept only a shrunk JPEG of 2 MB or less. The player shall not need to resize anything.
 - R21b. The AWS account shall have account-wide budget alerts at $50, $100, $150, up to $500, in steps of $50, sent by email.
 - R21c. The app's resources shall carry a cost tag `project=melton-quest`, with its own budget alert at $10 and $25.
@@ -95,11 +95,11 @@ Every lesson, message and clue shall suit a UK person aged 60+. Plain words, fam
 ## 5. Out of scope
 Sign-in, saved progress, payments, trail sponsors, native apps, real scam data, multiple rooms.
 
-## 6. Open questions for you
-1. If time runs short, which part do we cut last? (All are Must.)
-2. Trail stops: do you want to pick the 6 stops, or should I draft them from public sources?
-3. Do you want the player to be June-style (older adults) in the video, or a family member helping her?
-4. Atos ethics check on the prize: done yet?
+## 6. Decisions made by the owner
+1. All parts are Must. Which to cut last if time runs short is still open.
+2. Trail stops and card traits are settled (see `design.md`).
+3. The video's main person is June.
+4. Atos ethics on the prize: closed.
 
 ## 7. Next step
 You approve or change this. Then I write `design.md` and `tasks.md`. Nothing is built before you approve those too.

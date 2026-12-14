@@ -16,13 +16,14 @@ Nothing is built until the owner approves this file.
 
 | ID | Task | Reqs | Done when |
 |---|---|---|---|
-| T0.1 | Create the app skeleton: Next.js, Tailwind, Apache-2.0 `LICENSE`, README stub, `content/` folder | R19 | The repo builds and runs locally |
+| T0.1 | Create the app skeleton: Next.js, Tailwind, Apache-2.0 `LICENSE`, README stub, `content/` folder, and a CI workflow that builds, lints and runs tests on each pull request | R19 | The repo builds and runs locally |
 | T0.2 | Install the Amplify skill (`aws agent-toolkit add-skill --skill-name aws-amplify`) and use it for the first deploy. Save command output, a skill listing and session screenshots in `docs/proof/` | R23 | Proof files exist and are committed |
 | T0.3 | Deploy "hello" to the `production` environment on the Basic plan in us-east-1. Tag resources `project=melton-quest` | R1, R20, R22 | A public URL loads in a signed-out browser |
 | T0.4 | Prove the server route can call Bedrock (Nova Lite) with a test image | R21d | The route returns a food guess |
 | T0.5 | Try Amazon Location Service map tiles with a restricted API key, and note the price | R8 | A test map draws on the live URL. Price noted in `docs/costs.md` |
 | T0.6 | Test photo upload from a real iPhone and a real Android phone, with a big photo | R21a | Both phones work, or the failure is written down |
 | T0.7 | Find out what "paused" looks like on the free plan and write the resume steps in `docs/resume.md` | R22 | The steps are written and tried once if possible |
+| T0.9 | Add the Amplify Postgres backend and confirm it fits the Basic plan (2 backends allowed) and sleeps when idle | R20, R21 | A test row can be written and read on the live site |
 | T0.8 | Set the budgets: account alerts $50 to $500 in $50 steps, app alerts at $10 and $25 | R21b, R21c | The owner sees the test alert email |
 
 **Gate:** if T0.3 or T0.4 fails, stop and come back to the owner with options (for example move region, or another model from the allowed list).
@@ -43,6 +44,7 @@ Nothing is built until the owner approves this file.
 | T2.1 | Write `content/messages.json`: 20+ messages in 4 levels. Each has the scam or safe label, the red flags, one UK comparison, one rule | R3, R5, R7, R7a to R7f | Owner reads and approves the words |
 | T2.2 | Verify the helpline facts: 159, Action Fraud number, and any other real advice | R7c | Each has a source link in the JSON |
 | T2.3 | Build the game page: fake shop scene, message cards, safe or scam buttons, kind feedback | R3, R4, R7f | Owner plays all 4 levels |
+| T2.5 | Safety check: no real brand, logo or real contact detail in any message, and nothing in the app sends email, text or calls | R5, R6 | The content script (T1.4) passes, and a code search shows no send function |
 | T2.4 | Level summary and "rule to remember" screen | R7c | Shown at the end of each level |
 
 ## Phase 3: Photo Check and cards (days 8 to 15)
@@ -52,8 +54,8 @@ Nothing is built until the owner approves this file.
 | T3.1 | Write `content/cards.json` for the 4 foods: facts, source, and scores for 5 traits (Taste, Heritage, Craft, Local pride, Rarity) | R11, R11d, R11g | Owner approves the scores |
 | T3.2 | Postgres migration for the usage counters, and the one-statement check-and-count | R13, R21 | Test: 50 requests at once cannot beat the cap |
 | T3.3 | Browser side: pick or take a photo, shrink to 1024 px JPEG, show progress | R11, R17b, R21a | Works for a 12 MB phone photo |
-| T3.4 | Server route: check, count, call Nova Lite, return a fixed card or "none" | R11a to R11c, R12, R14, R21, R21d | Tested on 4 to 5 photos per food. Results in `docs/model-test.md` |
-| T3.5 | Limits: 20 a day per visitor, 200 a day in total, friendly message at the limit | R13, R21 | Forced limit shows the message |
+| T3.4 | Server route: check, count, call Nova Lite with a fixed prompt that returns JSON only, ignore any other text, treat low confidence as "none", return a fixed card. Keep the photo in memory only: no storage, no logging of the image, Bedrock invocation logging off | R11, R11a to R11c, R12, R14, R21, R21d | Tested on 4 to 5 photos per food. Results in `docs/model-test.md` |
+| T3.5 | Limits: 20 a day per visitor (hashed IP with a daily salt, read from the forwarded address header), 200 a day in total, friendly message at the limit | R13, R21 | Forced limit shows the message |
 | T3.6 | Card page, collection on the device, and compare view | R11d to R11f | Owner collects 2 cards and compares them |
 | T3.7 | "For fun, not an official ruling" note on the card and the page | R14 | Visible on both |
 
@@ -87,11 +89,11 @@ Nothing is built until the owner approves this file.
 
 | ID | Task | Reqs | Done when |
 |---|---|---|---|
-| T7.1 | Video script in `docs/video-script.md` with June. The owner films it or makes it with AI. Under 3 min. Says the competition name aloud. No brands or copyrighted music | R24, RULE-06, RULE-07 | Owner approves the script |
-| T7.2 | Record and upload the video to YouTube (public). Description starts with `#AWSAmplifyCompetition` | RULE-06, RULE-08 | The link works signed out |
-| T7.3 | Write the article (500+ words) with every required part, the real cost, and links | R24, RULE-09 | Owner approves |
-| T7.4 | Publish the article on Builder Center with the `#social-good` tag | RULE-03, RULE-09 | Article live |
-| T7.5 | Submit the entry and keep the confirmation | RULE-* | Confirmation saved |
+| T7.1 | Video script in `docs/video-script.md` with June. The owner films it or makes it with AI. Under 3 min. Says the competition name aloud. No brands or copyrighted music | R24, RULE-06, RULE-07, RULE-10 | Owner approves the script |
+| T7.2 | Record and upload the video to YouTube (public). Description starts with `#AWSAmplifyCompetition` | RULE-06, RULE-08, RULE-09 | The link works signed out |
+| T7.3 | Write the article (500+ words) with every required part, the real cost, and links | R24, RULE-11, RULE-12 | Owner approves |
+| T7.4 | Publish the article on Builder Center with the `#social-good` tag | RULE-03, RULE-11 | Article live |
+| T7.5 | Submit the entry and keep the confirmation | All RULE-01 to RULE-13 | Confirmation saved |
 | T7.6 | Check the ship gate: live URL, repo, video and article all open signed out | Ship gate | Checked on 12 Jan and again on 15 Jan |
 | T7.7 | Keep it live to 15 Feb 2027. Check weekly, using `docs/resume.md` if it pauses | R22 | Weekly check noted |
 

@@ -94,5 +94,5 @@ below the free allowances, and we must have monitoring and a resume runbook.
 - Services billed outside the plan (for example Amazon Bedrock and Amazon S3) must have
   a hard spend cap, per-user rate limits and an AWS Budget alarm.
 - Running cost is a required article item (RULE-12e), so measure it from day one.
-- Deploy to the **personal AWS account (default CLI profile)**, region **eu-west-2
-  (London)**. Never use the Atos account.
+- Deploy to the **personal AWS account (default CLI profile)**, region **us-east-1
+  (N. Virginia)**. Never use the Atos account.

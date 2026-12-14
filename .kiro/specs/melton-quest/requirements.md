@@ -65,7 +65,7 @@ Melton Quest is a web app that teaches scam safety while people walk a trail aro
 - R19. The repo shall have a README that lets a stranger run the app, and an Apache-2.0 licence.
 
 ### Cost and uptime
-- R20. The app shall run on the Amplify free plan in the London region.
+- R20. The app shall run on the Amplify free plan in the us-east-1 (N. Virginia) region.
 - R21. The app shall have a spend cap on AI calls and an alarm before the free plan limit.
 - R22. The app shall stay live until 15 Feb 2027. We shall write a resume step in case the plan pauses it.
 

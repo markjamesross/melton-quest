@@ -41,3 +41,29 @@ Monitoring and notifications are free. Only budgets with actions (automatic IAM,
 ### Limits
 
 Budgets alert late. Cost data updates up to three times a day, so a spend spike can pass a threshold hours before the email. The app's daily cap is the real limit.
+
+## Map tiles
+
+Service: Amazon Location Service, Maps (v2, API key, Standard style), region us-east-1.
+
+Prices read on 14 Dec 2026 from the AWS pricing page data (https://aws.amazon.com/location/pricing/, the "Maps" table, US East (N. Virginia)):
+
+| Item | Price |
+|---|---|
+| Dynamic map tiles (Standard style, default provider) | $0.00004 per tile = **$0.04 per 1,000 tiles** |
+| Open Data dynamic map tiles (OpenStreetMap-based style) | $0.000035 per tile = $0.035 per 1,000 tiles |
+| Static map images | $0.0005 each = $0.50 per 1,000 images |
+
+Free tier: AWS Free Tier credits for new accounts (up to $200, from 15 July 2025). Check the personal account's plan before relying on it. We assume none.
+
+### Estimate for about 2,000 map views during judging
+
+Assumption (not measured yet): one view of the Pie Trail loads and pans about 30 vector tiles (a 15 zoom map at desktop size loads roughly 12 to 20, plus some panning and zooming).
+
+- 2,000 views x 30 tiles = 60,000 tiles
+- 60,000 x $0.00004 = **about $2.40**
+- Pessimistic case, 100 tiles per view: 200,000 tiles = $8.00
+
+Style, sprite and font requests are not listed as separate billed items on the pricing page. We treat them as free but have not confirmed it on a bill.
+
+To measure: open `/trail-test` with the browser network tab and count requests to `maps.geo.us-east-1.amazonaws.com/v2/tiles`.

@@ -28,7 +28,7 @@ A budget cannot combine a tag filter and a service filter with OR, so there are 
 
 ### Email
 
-All alerts go to `markjross2@hotmail.com`. This is the IAM user name of the account, and it is an assumption. To change it, edit each notification's subscriber in the Budgets console, or use `aws budgets update-subscriber`. The address receives no alert until the owner confirms it is correct.
+All alerts go to the owner's email address (kept out of this public repo). This is the IAM user name of the account, and it is an assumption. To change it, edit each notification's subscriber in the Budgets console, or use `aws budgets update-subscriber`. The address receives no alert until the owner confirms it is correct.
 
 ### Existing budgets (untouched)
 

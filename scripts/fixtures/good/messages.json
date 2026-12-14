@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "id": "fake-parcel",
+      "sender": "Parcel Pal",
+      "text": "Your parcel is held. Pay 1 pound to get it back.",
+      "lesson": "Real firms like HMRC never ask for money by text.",
+      "impersonates": "HMRC",
+      "sources": [{ "title": "Example", "url": "https://example.com" }],
+      "verified": false
+    }
+  ]
+}

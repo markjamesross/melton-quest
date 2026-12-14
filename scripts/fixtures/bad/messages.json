@@ -1,0 +1,7 @@
+{
+  "messages": [
+    { "id": "a", "text": "Barclays says your color is wrong.", "sources": [{ "title": "x", "url": "https://example.com" }], "verified": true },
+    { "id": "b", "text": "Hello.", "sources": [], "verified": true },
+    { "id": "c", "sender": "x", "body": "Hello from HMRC.", "sources": [{ "title": "x", "url": "https://example.com" }] }
+  ]
+}

@@ -9,6 +9,9 @@ export default function Home() {
       <p className="mt-6">
         <a className="underline" href="/photo-check">Try the Photo Check test page</a>
       </p>
+      <p className="mt-2">
+        <a className="underline" href="/trail-test">Try the trail map test page</a>
+      </p>
     </main>
   );
 }

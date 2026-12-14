@@ -1,0 +1,20 @@
+Deploying to App "melton-quest"
+→ Uploading files
+✓ Files uploaded in 0.8s
+IAM role still propagating; retrying in 2s (attempt 2/6)
+
+DeploymentID sxpthz33mp created in Environment preview!
+  Visit:    URL Pending
+  Monitor:  https://us-east-1.console.aws.amazon.com/amplifygen3/apps/melton-quest/deployments/preview/sxpthz33mp
+The deployment URL will be shown once the deployment completes.
+  → Queued...
+  → In progress...
+  ✓ Built in 23s
+  ✓ Deployed in 9.0s
+  ✓ Deployment succeeded! (35s)
+
+DeploymentID sxpthz33mp created in Environment preview!
+  Visit:    https://preview-l4rb--melton-quest.amplify.app
+  Monitor:  https://us-east-1.console.aws.amazon.com/amplifygen3/apps/melton-quest/deployments/preview/sxpthz33mp
+A new URL can take up to a minute to reach every edge location, so the first visitors may see intermittent errors. No action is needed.
+✓ https://preview-l4rb--melton-quest.amplify.app answers 200 after 1s

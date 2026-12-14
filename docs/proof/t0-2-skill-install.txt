@@ -1,0 +1,5 @@
+# T0.2 install proof, 2026-12-14T17:10:21Z
+$ aws --version
+aws-cli/2.43.7 Python/3.14.10 Linux/6.18.33.2-microsoft-standard-WSL2 exe/x86_64.ubuntu.24
+$ aws agent-toolkit add-skill --skill-name aws-amplify --agent kiro
+  Installed aws-amplify (v3) to Kiro — ~/.kiro/skills.

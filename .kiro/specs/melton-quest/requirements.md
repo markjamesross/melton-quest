@@ -39,7 +39,15 @@ Melton Quest is a web app that teaches scam safety while people walk a trail aro
 - R10. Where the player allows location, the app shall check distance. It shall not store the location.
 
 ### Photo Check
-- R11. When a player uploads a photo, the app shall return a result and a pie card.
+- R11. The app shall recognise these 5 foods from a photo (facts to be checked against official sources before build):
+  1. Melton Mowbray pork pie (PGI: bow-sided, uncured grey meat, hand-raised)
+  2. Blue Stilton (PDO: made only in Derbyshire, Leicestershire, Nottinghamshire)
+  3. Melton Hunt Cake (local fruit cake, no legal protection)
+  4. Red Leicester (orange hard cheese, no legal protection)
+  5. Stichelton (blue cheese like Stilton, but raw milk, so it cannot be called Stilton)
+- R11a. When a player uploads a photo of one of the 5 foods, the app shall return the food's name, what to look for, and a pie card.
+- R11b. Where the photo is not one of the 5 foods, the app shall say so and list the 5 it knows.
+- R11c. The app shall only say "meets the rules" for PGI or PDO foods. For the others it shall say what it looks like.
 - R12. The app shall delete uploaded photos within 24 hours.
 - R13. The app shall stop photo checks when a daily spend cap is hit and show a friendly message.
 - R14. The app shall say the check is for fun and not an official PGI ruling.

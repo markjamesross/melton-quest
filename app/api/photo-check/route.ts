@@ -15,10 +15,19 @@ red-leicester = orange hard cheese.
 Use "none" if the photo is not clearly one of these.`;
 
 export async function POST(req: Request) {
-  const ip = (req.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
+  // CloudFront sets this header itself, so a visitor cannot fake it (x-forwarded-for can be faked).
+  // Format: "1.2.3.4:5678" or "[2001:db8::1]:5678".
+  const viewer = req.headers.get("cloudfront-viewer-address") ?? "unknown";
+  const ip = viewer.slice(0, viewer.lastIndexOf(":") > 0 ? viewer.lastIndexOf(":") : undefined);
   const salt = new Date().toISOString().slice(0, 10);
   const visitor = createHash("sha256").update(`${salt}:${ip}`).digest("hex");
-  if (!allow(visitor)) {
+  let ok = false;
+  try {
+    ok = await allow(visitor);
+  } catch {
+    return Response.json({ error: "limit-check", message: "Sorry, the photo check is not working. Please try again." }, { status: 503 });
+  }
+  if (!ok) {
     return Response.json({ error: "limit", message: "Today's photo checks are used up. Please come back tomorrow." }, { status: 429 });
   }
 

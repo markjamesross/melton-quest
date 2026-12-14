@@ -1,22 +1,21 @@
-// SPIKE ONLY. In-memory counters reset when the server restarts and are not shared
-// between server instances. Task T3.2 and T3.5 replace this with the Amplify Postgres counters.
-const DAILY_TOTAL = 200;
-const DAILY_PER_VISITOR = 20;
+import { createClient } from "@aws-amplifygen3/backend-client-js";
+import { fromNodeProviderChain } from "@aws-sdk/credential-providers";
 
-let day = "";
-let total = 0;
-const perVisitor = new Map<string, number>();
+export const DAILY_TOTAL = 200;
+export const DAILY_PER_VISITOR = 20;
 
-export function allow(visitorId: string): boolean {
-  const today = new Date().toISOString().slice(0, 10);
-  if (today !== day) {
-    day = today;
-    total = 0;
-    perVisitor.clear();
-  }
-  const used = perVisitor.get(visitorId) ?? 0;
-  if (total >= DAILY_TOTAL || used >= DAILY_PER_VISITOR) return false;
-  total += 1;
-  perVisitor.set(visitorId, used + 1);
-  return true;
+// Server only. Signed with the app's AWS role (service_role), never in browser code.
+const admin = createClient(process.env.AMPLIFY_BACKEND_URL!, {
+  awsCredentialsProvider: fromNodeProviderChain(),
+});
+
+// One database call checks and counts together, so two requests at once cannot beat a limit.
+export async function allow(visitorId: string): Promise<boolean> {
+  const { data, error } = await admin.rpc("take_photo_check", {
+    p_visitor: visitorId,
+    p_visitor_limit: DAILY_PER_VISITOR,
+    p_total_limit: DAILY_TOTAL,
+  });
+  if (error) throw new Error("limit-check-failed");
+  return data === true;
 }

@@ -1,0 +1,20 @@
+Deploying to App "melton-quest"
+→ App "melton-quest" has no backend; creating it from amplify.jsonc...
+→ Uploading files
+✓ Files uploaded in 0.9s
+
+DeploymentID au05i9191h created in Environment preview!
+  Visit:    https://preview-l4rb--melton-quest.amplify.app
+  Monitor:  https://us-east-1.console.aws.amazon.com/amplifygen3/apps/melton-quest/deployments/preview/au05i9191h
+  → Queued...
+  → In progress...
+  ✓ Migrations applied in 22s (1 applied)
+  ✓ Built in 24s
+  ✓ Deployed in 7.8s
+  ✓ Deployment succeeded! (57s)
+✓ Backend READY on branch source-upload: 1 migration applied (20261214173136_photo_usage_counters); /health answers 200 after 1s
+✓ https://preview-l4rb--melton-quest.amplify.app answers 200 after 1s
+Warning: Security lint NOT run: row level security on the migrated tables was not checked.
+  Why: The lint runs psql in the local backend image, and this machine has no verified one for this app yet. The first db lint pulls the image once, and every deploy after it lints without a pull. To lint without a container, use a psql 16+ on this machine: set AWS_AMPLIFY_PSQL_BIN to its path, which every deploy reads, or pass --psql <path> to 'aws amplifygen3 db lint --env preview'.
+  Run it: aws amplifygen3 db lint --env preview
+The change reaches all visitors in about 5 to 10 seconds.

@@ -71,8 +71,8 @@ Each stop is a real place with a scam lesson and a local fact. Stop names are pl
 
 | Model | Maker | Note |
 |---|---|---|
-| Nova Lite (`amazon.nova-lite-v1:0`) | Amazon | Cheapest. First choice. |
-| Nova 2 Lite, Nova Pro | Amazon | Fallbacks if Lite is not accurate enough |
+| **Nova 2 Lite** (profile `us.amazon.nova-2-lite-v1:0`) | Amazon | **Chosen by the owner.** It reads images. It runs only through an inference profile. We use the `us.` profile (US regions only), not the `global.` one. |
+| Nova Lite, Nova Pro | Amazon | Fallbacks only if Nova 2 Lite is not accurate enough, and only with the owner's yes |
 | Llama 4 Scout / Maverick | Meta | Open weight fallback |
 | Pixtral Large | Mistral | Open weight fallback |
 
@@ -90,7 +90,7 @@ DeepSeek has no image model here. Plan: test 4 to 5 sample photos per food on No
 - Per visitor: 20 checks a day, by hashed IP address. Hash uses a daily-rotating salt, so we hold no lasting IP data.
 - Whole app: 200 checks a day. At the limit, show a friendly "come back tomorrow" and the card examples.
 - Counters live in Postgres. The check and the counter increment happen in one SQL statement, so two requests at once cannot beat the cap.
-- Estimated cost: well under $1 a day at the cap with Nova Lite. To confirm in the article after real use.
+- Estimated cost: well under $1 a day at the cap with Nova 2 Lite. To confirm in the article after real use.
 - Budgets (R21b, R21c): account alerts every $50 to $500, app alerts at $10 and $25, all by email. Alerts lag, so the daily cap is the real stop.
 - No CAPTCHA (R21). Judges and the AI scorer can use everything.
 
@@ -132,7 +132,7 @@ You said all parts are Must, so the order only decides what is finished first. P
 ## 8. Unknowns to settle in the spike
 
 1. Does the Amplify server route have an IAM role that can call Bedrock?
-2. Does the account have access to Nova Lite in us-east-1?
+2. Does the account have access to Nova 2 Lite (the `us.` profile) from the Amplify server route?
 3. Does the free plan keep the app live under judge traffic? What does "paused" look like, and how do we resume it (R22)?
 4. Does `production` give a stable public URL?
 5. Does Amplify's current storage gap (storage is on the roadmap) matter? Not for this design, since we store no files.

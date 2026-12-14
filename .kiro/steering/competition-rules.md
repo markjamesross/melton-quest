@@ -30,7 +30,7 @@ the finalist revision week and Gate 3.
 - One entry per person or team. A team can have up to 5 people.
 - Finalists may be checked against Builder Center and LinkedIn.
 - When accepting a prize, the winner confirms it causes no conflict of interest or
-  procurement conflict. **Open item: confirm with the Atos ethics and gifts policy**,
+  procurement conflict. **Closed 2026-12-14: owner confirmed Atos ethics is fine, this is a personal competition.**
   because Atos is an AWS partner.
 
 ## Submission requirements (all mandatory)

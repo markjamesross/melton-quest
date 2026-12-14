@@ -122,4 +122,3 @@ You said all parts are Must, so the order only decides what is finished first. P
 1. Are the 5 traits right: Taste, Heritage, Craft, Local pride, Rarity?
 2. Do you want to pick the 6 trail stops, or should I draft them from public sources?
 3. Should the video show Jean, or a family member helping her?
-4. Atos ethics check on taking a prize: done yet?

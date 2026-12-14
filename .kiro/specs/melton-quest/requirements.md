@@ -10,8 +10,6 @@ Melton Quest is a web app that teaches scam safety while people walk a trail aro
 
 **Jean, 72, Melton Mowbray.** She uses a phone, is not very technical, and gets scam calls, texts and emails. She wants to spot scams without feeling silly.
 
-Second user: **a trail sponsor** (a local shop) who adds a stop. Out of scope for the first build except a fixed list of stops.
-
 ## 3. Parts
 
 | Part | Role | Priority |
@@ -66,7 +64,7 @@ Second user: **a trail sponsor** (a local shop) who adds a stop. Out of scope fo
 - R25. The repo shall hold a script for the video (under 3 minutes, says the competition name aloud) and the article outline (500+ words, all items in RULE-09).
 
 ## 5. Out of scope
-Payments, sponsor sign-up, native apps, real scam data, multiple rooms.
+Payments, trail sponsors, native apps, real scam data, multiple rooms.
 
 ## 6. Open questions for you
 1. If time runs short, which part do we cut last? (All are Must.)

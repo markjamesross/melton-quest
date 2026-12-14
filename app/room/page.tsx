@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import ComingSoon from "@/components/ComingSoon";
+import RoomGame from "@/components/room/RoomGame";
+import data from "@/content/puzzles.json";
+import type { PuzzlesFile } from "@/lib/types/puzzles";
 
 export const metadata: Metadata = { title: "Escape Room | Melton Quest" };
 
 export default function Page() {
-  return <ComingSoon title="Escape Room" />;
+  return <RoomGame data={data as PuzzlesFile} />;
 }

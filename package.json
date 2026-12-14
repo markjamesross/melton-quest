@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:content": "node scripts/check-content.mjs",
+    "test": "node --test --test-concurrency=1 \"scripts/*.test.mjs\""
   },
   "dependencies": {
     "@ai-sdk/amazon-bedrock": "^5.0.161",

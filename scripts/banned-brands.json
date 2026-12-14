@@ -1,0 +1,10 @@
+{
+  "brands": {
+    "banks": ["Barclays", "HSBC", "Lloyds", "NatWest", "Santander", "Nationwide", "Halifax", "TSB", "Monzo"],
+    "couriers": ["Royal Mail", "DPD", "Evri", "Hermes", "Parcelforce", "UPS", "FedEx", "DHL", "Amazon"],
+    "energy": ["British Gas", "EDF", "Octopus", "OVO", "E.ON"],
+    "telecoms": ["BT", "Sky", "Virgin Media", "TalkTalk"],
+    "tech": ["Microsoft", "Apple", "Google", "PayPal"]
+  },
+  "government": ["HMRC", "TV Licensing"]
+}

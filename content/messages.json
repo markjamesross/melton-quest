@@ -695,7 +695,7 @@
     "id": "pension-call",
     "level": 4,
     "channel": "call",
-    "from": "Silverstone Wealth",
+    "from": "Stonebridge Wealth",
     "body": "Caller: 'We can double your pension in two years. Safe, no risk. A place has come up today, you must act now. Move your pension to us and we will do the rest.'",
     "isScam": true,
     "redFlags": [

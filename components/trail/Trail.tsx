@@ -137,7 +137,7 @@ export default function Trail({ stops }: { stops: Stop[] }) {
                   isSel ? "border-accent" : "border-border"
                 }`}
               >
-                <Photo id={`stops/${s.id}`} className="p-3 pb-0" />
+                <Photo id={`stops/${s.id}`} shape="card" className="p-3 pb-0" />
                 <div className="p-4">
                   <div className="flex items-start gap-3">
                     <span

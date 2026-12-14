@@ -102,7 +102,7 @@ export default function PhotoCheck() {
           {CARDS.map((c) => (
             <li key={c.id} className="rounded-xl border-2 border-border bg-surface p-2 text-center">
               <div className="mx-auto max-w-[8rem] [&_figcaption]:hidden [&_img]:aspect-square">
-                <Photo id={`foods/${c.id}`} />
+                <Photo id={`foods/${c.id}`} shape="card" />
               </div>
               <p className="mt-1 text-base font-semibold leading-snug">{c.name}</p>
             </li>

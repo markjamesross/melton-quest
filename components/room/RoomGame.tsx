@@ -36,7 +36,7 @@ export default function RoomGame({ data }: { data: PuzzlesFile }) {
   if (!progress.started) {
     return (
       <main className="mx-auto max-w-3xl space-y-5 p-4 md:p-8">
-        <Photo id="scenes/room" priority />
+        <Photo id="scenes/room" shape="banner" priority />
         <h1 className="text-3xl font-bold md:text-4xl">{room.title}</h1>
         <p className="text-xl">{room.intro}</p>
         <ReadAloud text={`${room.title}. ${room.intro}`} />

@@ -23,7 +23,7 @@ export default function Page() {
             no hurry and no timer.
           </p>
         </div>
-        <Photo id="scenes/trail" priority />
+        <Photo id="scenes/trail" shape="banner" priority />
       </header>
       <div className="mt-8">
         <Trail stops={stops} />

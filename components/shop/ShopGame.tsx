@@ -66,7 +66,7 @@ export default function ShopGame() {
       <div className="mx-auto max-w-3xl">
         <div className="overflow-hidden rounded-2xl border-2 border-border bg-surface">
           <Bunting />
-          <Photo id="scenes/shop" className="px-4 pt-4" priority />
+          <Photo id="scenes/shop" shape="banner" className="px-4 pt-4" priority />
           <div className="p-5 sm:p-8">
             <h1 ref={headingRef} tabIndex={-1} className="text-4xl font-bold">
               Phish Pie Shop

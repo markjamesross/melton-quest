@@ -24,7 +24,7 @@ export default function FoodCardView({ card }: { card: FoodCard }) {
           <h2 className="text-2xl font-bold leading-tight">{card.name}</h2>
         </header>
         <div className="space-y-4 p-4">
-          <Photo id={`foods/${card.id}`} />
+          <Photo id={`foods/${card.id}`} shape="card" />
           <div>
             <Badge card={card} />
             <p className="mt-2 text-base">{card.protectionNote}</p>

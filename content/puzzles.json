@@ -1,0 +1,174 @@
+{
+  "room": {
+    "id": "pie-shop-back-room",
+    "title": "The Locked Back Room",
+    "intro": "It is the week before Christmas. The pie shop is full of the smell of baking. A trickster has locked the old recipe book in the safe in the back room. Only you can open it. There are six puzzles. Each one helps you find the safe code. There is no clock. Take as long as you like.",
+    "safeCode": "4172",
+    "finish": "Click. The safe door swings open and the recipe book is safe. The Christmas pies can go ahead. You spotted tricks, read the clues and worked it out. Well done.",
+    "sources": [
+      { "title": "Dickinson & Morris, Our Story", "url": "https://porkpie.co.uk/" }
+    ],
+    "verified": true
+  },
+  "puzzles": [
+    {
+      "id": "fake-sender",
+      "order": 1,
+      "title": "The email on the counter",
+      "type": "spot",
+      "setup": "An email has landed on the shop computer. It says the recipe book is 'held' until someone pays. Four emails came in this morning. Only one is from the trickster.",
+      "question": "Which email address looks fake?",
+      "options": [
+        { "id": "a", "text": "orders@hartley-flour.example (your flour supplier, same as last month)" },
+        { "id": "b", "text": "help@fernbrook-bank.example (your bank, same as always)" },
+        { "id": "c", "text": "service@fernbrook-bank-secure-help.example (says your account is locked)" },
+        { "id": "d", "text": "june@meltonquest.example (a note from a friend)" }
+      ],
+      "answer": ["c"],
+      "hints": [
+        "Look at the part after the @ sign. It tells you who really sent it.",
+        "One address has extra words stuck on the end of a name you know.",
+        "A real company keeps its name simple. Tricksters add words like 'secure' or 'help'."
+      ],
+      "explanation": "The bank's real address ends in fernbrook-bank.example. The fake one adds '-secure-help' to look more trustworthy. Anyone can make an address like that. The name of the sender shown at the top is easy to fake too, so check the address.",
+      "teachesScam": true,
+      "scamLesson": "Check the address after the @ sign. If it has extra words, do not click anything. Contact the company using a number you already trust.",
+      "codeDigit": "4",
+      "sources": [
+        { "title": "NCSC: Phishing and scam messages (general advice, page not read in full)", "url": "https://www.ncsc.gov.uk/collection/phishing-scams" }
+      ],
+      "verified": false
+    },
+    {
+      "id": "red-flags-letter",
+      "order": 2,
+      "title": "The letter under the door",
+      "type": "spot",
+      "setup": "A letter was pushed under the door. It says: 'Brightwell Parcels: we could not deliver your parcel. Pay a £2.99 fee within 2 hours or it will be sent back. Go to brightwell-parcels-fee.example and type in your card number and PIN. Do not tell anyone.'",
+      "question": "Pick the three red flags in this letter.",
+      "options": [
+        { "id": "a", "text": "It asks you to pay a small fee" },
+        { "id": "b", "text": "It says you must act within 2 hours" },
+        { "id": "c", "text": "It asks for your PIN" },
+        { "id": "d", "text": "It says 'Do not tell anyone'" },
+        { "id": "e", "text": "It has a company name at the top" },
+        { "id": "f", "text": "It is on paper" }
+      ],
+      "answer": ["b", "c", "d"],
+      "hints": [
+        "Think about what a real company would never ask for.",
+        "Scammers want you to hurry and to keep it secret. Look for those words.",
+        "One red flag is a number you should never give to anyone."
+      ],
+      "explanation": "Three things give it away. The rush ('2 hours') stops you thinking. The PIN is something no real company ever needs. 'Do not tell anyone' stops you getting a second opinion. A fee, a company name or paper alone are not red flags.",
+      "teachesScam": true,
+      "scamLesson": "Never share your PIN or a one-time code. Be careful when a message rushes you or tells you to keep it secret. Stop and talk to someone you trust.",
+      "codeDigit": "1",
+      "sources": [
+        { "title": "Take Five to Stop Fraud (general advice, page not read in full)", "url": "https://www.takefive-stopfraud.org.uk/" }
+      ],
+      "verified": false
+    },
+    {
+      "id": "melton-timeline",
+      "order": 3,
+      "title": "The wall of dates",
+      "type": "order",
+      "setup": "Four framed cards hang on the back room wall. They are all mixed up. Each one tells a moment in Melton Mowbray's story.",
+      "question": "Put the cards in order, oldest first.",
+      "options": [
+        { "id": "market", "text": "Tuesday market day is given royal approval" },
+        { "id": "spree", "text": "A hunting party goes on a noisy spree through the streets (the 'paint the town red' night)" },
+        { "id": "bakery", "text": "John Dickinson opens the bakery that became Ye Olde Pork Pie Shoppe" },
+        { "id": "library", "text": "The Carnegie library is founded" }
+      ],
+      "answer": ["market", "spree", "bakery", "library"],
+      "hints": [
+        "The oldest date is about 700 years ago.",
+        "The spree was in the 1830s, a little before the bakery opened.",
+        "The library is the newest of the four. It opened in the early 1900s."
+      ],
+      "explanation": "Market day was given royal approval in 1324. The spree was on 6 April 1837. John Dickinson opened the bakery in 1851. The Carnegie library was founded in 1905.",
+      "teachesScam": false,
+      "codeDigit": "7",
+      "sources": [
+        { "title": "Melton Mowbray (market day 1324, spree 1837, Carnegie library 1905)", "url": "https://en.wikipedia.org/wiki/Melton_Mowbray" },
+        { "title": "Dickinson & Morris: bakery opened by John Dickinson in 1851", "url": "https://porkpie.co.uk/" }
+      ],
+      "verified": true
+    },
+    {
+      "id": "ring-back",
+      "order": 4,
+      "title": "The phone on the wall",
+      "type": "choice",
+      "setup": "The phone rings. A voice says it is from Fernbrook Bank. It says there is 'strange activity' on your account and asks you to 'move your money to a safe account'. The caller gives a number to ring back.",
+      "question": "What is the safest thing to do?",
+      "options": [
+        { "id": "a", "text": "Ring the number the caller gave you" },
+        { "id": "b", "text": "Hang up. Wait a few minutes, then ring the number on the back of your bank card" },
+        { "id": "c", "text": "Do what they say, because they know your name" },
+        { "id": "d", "text": "Give them the code the bank texts you, so they can check it is you" }
+      ],
+      "answer": "b",
+      "hints": [
+        "A scammer can give you a number that rings back to them.",
+        "Which number can you trust? One is printed on something in your purse.",
+        "Wait a few minutes, or use a different phone, in case the line is still open."
+      ],
+      "explanation": "Scammers can keep a line open, so a call you make straight away may still reach them. Hang up, wait, then ring the number on the back of your card. A real bank will never ask you to move your money to a 'safe account', and it will never ask for your PIN or a texted code.",
+      "teachesScam": true,
+      "scamLesson": "Hang up and ring back on the number on the back of your card. A real bank never asks you to move money to a 'safe account' and never asks for a PIN or a texted code.",
+      "codeDigit": "2",
+      "sources": [
+        { "title": "Take Five to Stop Fraud (general advice, page not read in full)", "url": "https://www.takefive-stopfraud.org.uk/" }
+      ],
+      "verified": false
+    },
+    {
+      "id": "cattle-market-guess",
+      "order": 5,
+      "title": "The market price guess",
+      "type": "choice",
+      "setup": "There is a market ticket pinned to the board. Melton Mowbray Market on Scalford Road is a livestock auction. Farmers sell animals there on Tuesdays and Wednesdays. A 'store lamb' is a young sheep sold to a farmer who will feed it up for another few months.",
+      "question": "In the market report for 5th, 8th and 9th December 2026, store lambs sold for an average of about how much each?",
+      "options": [
+        { "id": "a", "text": "Under £60" },
+        { "id": "b", "text": "Between £60 and £100" },
+        { "id": "c", "text": "Between £100 and £160" },
+        { "id": "d", "text": "More than £160" }
+      ],
+      "answer": "c",
+      "hints": [
+        "A lamb is much smaller than a cow. A cow can sell for over £2,000.",
+        "A grown-up ewe (a female sheep) averaged a bit over £160.",
+        "A store lamb is cheaper than a grown-up ewe, but not cheap."
+      ],
+      "explanation": "The market report gave the average price for store lambs as £128.05. The best price that week was £150. Any answer from £100 to £160 was a good guess. The market reports are posted every week on the market's website.",
+      "teachesScam": false,
+      "sources": [
+        { "title": "Melton Mowbray Market, Market Report 5th, 8th & 9th December 2026 (Store Lamb Average £128.05; Store Lambs to £150; Ewes Average £160.28)", "url": "https://meltonmowbraymarket.co.uk/wp-content/uploads/2026/12/MARKET-REPORT-TUESDAY-8TH-WEDNESDAY-9TH-DECEMBER.pdf" },
+        { "title": "Melton Mowbray Market, Market Reports page", "url": "https://meltonmowbraymarket.co.uk/market-reports/" }
+      ],
+      "verified": true
+    },
+    {
+      "id": "the-safe",
+      "order": 6,
+      "title": "The safe",
+      "type": "code",
+      "setup": "At last you stand in front of the safe. It has four dials. Each puzzle you solved gave you one number.",
+      "question": "Type the four numbers in the order you found them.",
+      "answer": "4172",
+      "hints": [
+        "Use the number from puzzle 1 first, then puzzle 2, and so on.",
+        "The market price guess did not give a number. Only four puzzles did.",
+        "Look back at the numbers you collected from the email, the letter, the wall of dates and the phone call."
+      ],
+      "explanation": "The email gave 4, the letter gave 1, the wall of dates gave 7 and the phone call gave 2. Together they make 4172.",
+      "teachesScam": false,
+      "sources": [],
+      "verified": true
+    }
+  ]
+}

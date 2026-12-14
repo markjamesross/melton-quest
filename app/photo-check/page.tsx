@@ -1,5 +1,11 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import Link from "next/link";
+import ErrorMessage from "@/components/ErrorMessage";
+import Photo from "@/components/Photo";
+import FoodCardView from "@/components/cards/FoodCardView";
+import { CARDS, addCard, getCard } from "@/lib/foods";
+import type { FoodId } from "@/lib/types/cards";
 
 // Shrinks any photo to a 1024 px wide JPEG in the browser (about 200 KB).
 async function shrink(file: File): Promise<Blob> {
@@ -14,37 +20,191 @@ async function shrink(file: File): Promise<Blob> {
   );
 }
 
-export default function PhotoCheck() {
-  const [status, setStatus] = useState("Pick or take a photo of a pork pie, Stilton, Melton Hunt Cake or Red Leicester.");
-  const [info, setInfo] = useState("");
+type State =
+  | { kind: "idle" }
+  | { kind: "working"; text: string }
+  | { kind: "found"; id: FoodId }
+  | { kind: "none" }
+  | { kind: "limit" }
+  | { kind: "error"; message: string; canRetry: boolean };
 
-  async function onPick(file: File | undefined) {
-    if (!file) return;
-    setInfo(`Original: ${file.type || "unknown type"}, ${(file.size / 1024 / 1024).toFixed(1)} MB`);
-    setStatus("Looking at your photo...");
+const buttonClass =
+  "inline-flex items-center justify-center rounded-xl px-6 py-3 text-xl font-bold";
+
+export default function PhotoCheck() {
+  const [state, setState] = useState<State>({ kind: "idle" });
+  const pickRef = useRef<HTMLInputElement>(null);
+  const cameraRef = useRef<HTMLInputElement>(null);
+  const lastPhoto = useRef<Blob | null>(null);
+
+  async function send(photo: Blob) {
+    setState({ kind: "working", text: "Looking at your photo. This takes a few seconds." });
     try {
-      const small = await shrink(file);
-      setInfo((i) => `${i}. Sent: ${(small.size / 1024).toFixed(0)} KB`);
-      const res = await fetch("/api/photo-check", { method: "POST", body: small });
-      const data = await res.json();
-      setStatus(res.ok ? `I see: ${data.seen}. I think this is: ${data.food} (confidence ${data.confidence}). [raw: ${data.raw}]` : data.message);
+      const res = await fetch("/api/photo-check", { method: "POST", body: photo });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 429 || data.error === "limit") {
+        setState({ kind: "limit" });
+      } else if (!res.ok) {
+        setState({ kind: "error", message: data.message ?? "The photo check is not working right now.", canRetry: true });
+      } else if (data.food && getCard(data.food)) {
+        addCard(data.food as FoodId);
+        setState({ kind: "found", id: data.food as FoodId });
+      } else {
+        setState({ kind: "none" });
+      }
     } catch {
-      setStatus("Sorry, I could not read that photo. Please try another one.");
+      setState({ kind: "error", message: "We could not reach the photo check. Please check your internet.", canRetry: true });
     }
   }
 
+  async function onPick(file: File | undefined) {
+    if (!file) return;
+    setState({ kind: "working", text: "Getting your photo ready." });
+    try {
+      lastPhoto.current = await shrink(file);
+    } catch {
+      lastPhoto.current = null;
+      setState({
+        kind: "error",
+        message: "We could not read that photo. Please try a different one.",
+        canRetry: false,
+      });
+      return;
+    }
+    await send(lastPhoto.current);
+  }
+
+  function reset() {
+    lastPhoto.current = null;
+    setState({ kind: "idle" });
+  }
+
+  function retry() {
+    if (lastPhoto.current) void send(lastPhoto.current);
+    else reset();
+  }
+
+  const busy = state.kind === "working";
+  const found = state.kind === "found" ? getCard(state.id) : undefined;
+
   return (
-    <main className="mx-auto max-w-2xl p-8 text-lg leading-relaxed">
-      <h1 className="text-3xl font-bold">Photo Check (test page)</h1>
-      <p className="mt-2 text-sm">Spike page for task T0.4 and T0.6. The real page comes in phase 3.</p>
-      <input
-        className="mt-6 block"
-        type="file"
-        accept="image/*"
-        onChange={(e) => onPick(e.target.files?.[0])}
-      />
-      <p className="mt-6" role="status">{status}</p>
-      <p className="mt-2 text-sm">{info}</p>
-    </main>
+    <div className="mx-auto max-w-2xl">
+      <h1 className="text-4xl font-bold">Photo Check</h1>
+      <p className="mt-3 text-xl">
+        Snap a local food and we will say what it is, and give you its collector card.
+      </p>
+
+      <section aria-labelledby="foods-we-know" className="mt-6">
+        <h2 id="foods-we-know" className="text-xl font-bold">
+          The four foods we know
+        </h2>
+        <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {CARDS.map((c) => (
+            <li key={c.id} className="rounded-xl border-2 border-border bg-surface p-2 text-center">
+              <div className="mx-auto max-w-[8rem] [&_figcaption]:hidden [&_img]:aspect-square">
+                <Photo id={`foods/${c.id}`} />
+              </div>
+              <p className="mt-1 text-base font-semibold leading-snug">{c.name}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-label="Take or choose a photo" className="mt-8 rounded-2xl border-2 border-border bg-surface p-5">
+        <input
+          ref={pickRef}
+          type="file"
+          accept="image/*"
+          className="hidden"
+          onChange={(e) => {
+            void onPick(e.target.files?.[0]);
+            e.target.value = "";
+          }}
+        />
+        <input
+          ref={cameraRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          className="hidden"
+          onChange={(e) => {
+            void onPick(e.target.files?.[0]);
+            e.target.value = "";
+          }}
+        />
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => pickRef.current?.click()}
+          className={`${buttonClass} w-full bg-accent text-accent-text disabled:opacity-60`}
+        >
+          Take or choose a photo
+        </button>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => cameraRef.current?.click()}
+          className={`${buttonClass} mt-3 w-full border-2 border-accent bg-background text-accent disabled:opacity-60`}
+        >
+          Use my phone camera
+        </button>
+        <p className="mt-4 text-base text-muted">Your photo is not kept.</p>
+      </section>
+
+      <div className="mt-6" aria-live="polite">
+        {state.kind === "working" && (
+          <p role="status" className="rounded-xl border-2 border-border bg-surface p-4 text-xl">
+            {state.text}
+          </p>
+        )}
+        {state.kind === "limit" && (
+          <div className="rounded-xl border-2 border-accent bg-surface p-5">
+            <p className="text-xl font-semibold">That is all the photo checks for today.</p>
+            <p className="mt-2">Please come back tomorrow. You can still look at your cards.</p>
+            <p className="mt-4">
+              <Link href="/cards" className={`${buttonClass} bg-accent text-accent-text`}>
+                See my cards
+              </Link>
+            </p>
+          </div>
+        )}
+        {state.kind === "none" && (
+          <div className="rounded-xl border-2 border-border bg-surface p-5">
+            <p className="text-xl font-semibold">We could not match that photo.</p>
+            <p className="mt-2">
+              That is fine. Try again with the food in the middle, in good light. We only know these four:
+            </p>
+            <ul className="mt-2 list-disc pl-6">
+              {CARDS.map((c) => (
+                <li key={c.id}>{c.name}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+      {state.kind === "error" && (
+        <div className="mt-6">
+          <ErrorMessage message={state.message} onRetry={state.canRetry ? retry : reset} />
+        </div>
+      )}
+
+      {found && (
+        <section aria-label="Your new card" className="mt-8">
+          <h2 className="text-2xl font-bold">You found a card!</h2>
+          <p className="mb-4 mt-1">It is now in your collection.</p>
+          <FoodCardView card={found} />
+          <p className="mt-6 text-center">
+            <Link href="/cards" className={`${buttonClass} bg-accent text-accent-text`}>
+              See all my cards
+            </Link>
+          </p>
+        </section>
+      )}
+
+      <p className="mt-8 text-base text-muted">
+        This is a fun check, not an official ruling. The photo goes to an AI service in the USA to be looked at, and is
+        not kept. See our <Link className="underline" href="/privacy">privacy page</Link>.
+      </p>
+    </div>
   );
 }

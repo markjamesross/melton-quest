@@ -1,19 +1,11 @@
 import { createHash } from "node:crypto";
 import { generateText } from "ai";
-import { model } from "@/lib/ai";
+import { FOOD_IDS, MIN_CONFIDENCE, PHOTO_PROMPT, model, type PhotoFood } from "@/lib/ai";
 import { allow } from "@/lib/limits";
 
-const FOODS = ["pork-pie", "blue-stilton", "melton-hunt-cake", "red-leicester"] as const;
 const MAX_BYTES = 2 * 1024 * 1024;
 
-const PROMPT = `You identify British foods in photos. Reply with JSON only, no other text:
-{"seen": "a few words describing what the photo shows", "food": one of ${JSON.stringify([...FOODS, "none"])}, "confidence": number from 0 to 1 for how sure you are of your food answer}
-pork-pie = Melton Mowbray style pork pie (bow-sided, hand-raised pastry).
-blue-stilton = blue cheese with blue veins.
-melton-hunt-cake = rich fruit cake.
-red-leicester = orange hard cheese.
-Use "none" if the photo is not clearly one of these.`;
-
+// The photo is held in memory for this one request only. It is never stored or logged.
 export async function POST(req: Request) {
   // CloudFront sets this header itself, so a visitor cannot fake it (x-forwarded-for can be faked).
   // Format: "1.2.3.4:5678" or "[2001:db8::1]:5678".
@@ -39,23 +31,31 @@ export async function POST(req: Request) {
   try {
     const { text } = await generateText({
       model,
-      maxOutputTokens: 100,
+      maxOutputTokens: 60,
       temperature: 0,
       messages: [
         {
           role: "user",
           content: [
-            { type: "text", text: PROMPT },
+            { type: "text", text: PHOTO_PROMPT },
             { type: "image", image: bytes, mediaType: "image/jpeg" },
           ],
         },
       ],
     });
-    const match = text.match(/\{[\s\S]*\}/);
-    const parsed = match ? JSON.parse(match[0]) : {};
-    const food = FOODS.includes(parsed.food) ? parsed.food : "none";
-    const confidence = typeof parsed.confidence === "number" ? parsed.confidence : 0;
-    return Response.json({ seen: typeof parsed.seen === "string" ? parsed.seen.slice(0, 80) : "", food: confidence < 0.6 ? "none" : food, confidence, raw: text.slice(0, 300) });
+    // Ignore any text around the JSON. Anything unexpected counts as "none".
+    let parsed: { food?: unknown; confidence?: unknown } = {};
+    try {
+      const match = text.match(/\{[\s\S]*\}/);
+      parsed = match ? JSON.parse(match[0]) : {};
+    } catch {
+      parsed = {};
+    }
+    const confidence =
+      typeof parsed.confidence === "number" && parsed.confidence >= 0 && parsed.confidence <= 1 ? parsed.confidence : 0;
+    const named = (FOOD_IDS as readonly unknown[]).includes(parsed.food) ? (parsed.food as PhotoFood) : "none";
+    const food: PhotoFood = confidence < MIN_CONFIDENCE ? "none" : named;
+    return Response.json({ food, confidence });
   } catch (e) {
     console.error("photo-check failed", e instanceof Error ? e.name : "error");
     return Response.json({ error: "model", message: "Sorry, the photo check is not working. Please try again." }, { status: 502 });

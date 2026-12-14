@@ -1,0 +1,248 @@
+[
+  {
+    "id": "help-agephone",
+    "title": "Fake police and bank staff",
+    "what": "Age UK warns of callers who say they are undercover police investigating bank staff. The police would never ask you to take part in an investigation like this.",
+    "howTo": [
+      "Hang up.",
+      "Do not take out cash or share card details.",
+      "Ring your bank on 159."
+    ],
+    "sources": [
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "help-159",
+    "title": "Ring 159 to reach your bank",
+    "what": "159 is a short phone number that connects you to your bank. It cannot be faked by a scammer.",
+    "howTo": [
+      "Hang up on the unexpected call.",
+      "Wait a minute, then ring 159 from a phone you trust.",
+      "Say which bank you use. You will be put through to them."
+    ],
+    "sources": [
+      {
+        "title": "Stop Scams UK: 159 phone number",
+        "url": "https://stopscamsuk.org.uk/159"
+      },
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "help-report-fraud",
+    "title": "Report a scam to the police (Report Fraud)",
+    "what": "Action Fraud is now called Report Fraud. Use it if you have lost money or been hacked.",
+    "howTo": [
+      "Go to reportfraud.police.uk, or ring 0300 123 2040.",
+      "In Scotland, ring Police Scotland on 101.",
+      "Ring your bank straight away if money has gone."
+    ],
+    "sources": [
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      },
+      {
+        "title": "NCSC: Report a scam text message",
+        "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message"
+      },
+      {
+        "title": "GOV.UK: Report suspicious emails, websites and phishing",
+        "url": "https://www.gov.uk/report-suspicious-emails-websites-phishing"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "help-7726",
+    "title": "Forward scam texts to 7726",
+    "what": "Most phone companies let you pass on a scam text for free. They can then block the sender.",
+    "howTo": [
+      "Hold your finger on the text and choose Forward.",
+      "Type 7726 as the number and send.",
+      "Then delete the text. Do not tap any link."
+    ],
+    "sources": [
+      {
+        "title": "NCSC: Report a scam text message",
+        "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message"
+      },
+      {
+        "title": "GOV.UK: Report suspicious emails, websites and phishing",
+        "url": "https://www.gov.uk/report-suspicious-emails-websites-phishing"
+      },
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "help-take-five",
+    "title": "Stop, Challenge, Protect",
+    "what": "Take Five is a national campaign with three steps for any request for your money or details.",
+    "howTo": [
+      "Stop: take a moment to think before you give money or details.",
+      "Challenge: ask yourself, could this be fake? It is fine to refuse. Only a scammer will rush you.",
+      "Protect: ring your bank at once if you think you have been scammed, then tell the police."
+    ],
+    "sources": [
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "help-call-back",
+    "title": "Hang up and ring back on a number you know",
+    "what": "A scammer can keep your phone line open or fake who is calling. Ringing out yourself is safer.",
+    "howTo": [
+      "Say you will ring back, and hang up.",
+      "Use a number you already have, such as the one on your bank card. Do not use a number the caller gave you.",
+      "For your bank, you can ring 159."
+    ],
+    "sources": [
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "help-safe-account",
+    "title": "No real bank will ask you to move money to a 'safe account'",
+    "what": "In this scam, a caller says your money is in danger and asks you to move it to a 'safe' account. The account belongs to the scammer.",
+    "howTo": [
+      "Do not move any money because of a phone call.",
+      "Hang up and ring 159.",
+      "Tell your bank if you have already paid."
+    ],
+    "sources": [
+      {
+        "title": "Stop Scams UK: 159 phone number",
+        "url": "https://stopscamsuk.org.uk/159"
+      },
+      {
+        "title": "Take Five to Stop Fraud",
+        "url": "https://www.takefive-stopfraud.org.uk/"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "help-age-uk",
+    "title": "Age UK Advice Line",
+    "what": "A free advice line for older people, open 8am to 7pm every day of the year.",
+    "howTo": [
+      "Ring 0800 678 1602.",
+      "Ask about a message you are unsure of, or what to do after a scam."
+    ],
+    "sources": [
+      {
+        "title": "Age UK: Scams and fraud",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "help-citizens-advice",
+    "title": "Citizens Advice consumer helpline",
+    "what": "Free advice if you have a problem with a shop, a firm or a scam.",
+    "howTo": [
+      "Ring 0808 223 1133.",
+      "If you cannot hear or speak on the phone, use Relay UK: type 18001 then 0808 223 1133."
+    ],
+    "sources": [
+      {
+        "title": "Citizens Advice: Consumer service contact details",
+        "url": "https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/consumer-service/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "help-doorstep",
+    "title": "Callers at your door",
+    "what": "Real police or bank staff never come to your home to ask for your PIN or bank cards. Be wary of pushy sellers with limited-time offers.",
+    "howTo": [
+      "You do not have to open the door.",
+      "Ask for ID and ring the firm on a number you look up yourself, while the caller waits outside.",
+      "Say no to any job that must be done today."
+    ],
+    "sources": [
+      {
+        "title": "Age UK: Doorstep scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/doorstep-scams/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "help-hmrc-calls",
+    "title": "Tax and council tax refunds",
+    "what": "The tax office does not contact you out of the blue about a refund or ask for your bank details. Council tax rebate and band calls are a known scam.",
+    "howTo": [
+      "Do not reply to the message.",
+      "Look up the real tax or council number yourself and ring that.",
+      "Forward scam texts to 7726."
+    ],
+    "sources": [
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      },
+      {
+        "title": "GOV.UK: Report suspicious emails, websites and phishing",
+        "url": "https://www.gov.uk/report-suspicious-emails-websites-phishing"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "help-computer-fix",
+    "title": "Computer fix calls",
+    "what": "A caller who says your computer has a virus and asks you to download something is a scam. A real firm does not ring you about this.",
+    "howTo": [
+      "Hang up.",
+      "Never let a caller log in to your computer.",
+      "If you did, ring your bank and then report it."
+    ],
+    "sources": [
+      {
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "help-tv-licence",
+    "title": "TV Licence scams",
+    "what": "Age UK has a page on spotting TV Licence scams. We have not yet checked the details of that page for this app.",
+    "howTo": [
+      "Do not click links in a message about your licence.",
+      "Look up the licensing body yourself, or look at your last letter."
+    ],
+    "sources": [
+      {
+        "title": "Age UK: Spotting TV Licence scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/tv-licence-scams/"
+      }
+    ],
+    "verified": false
+  }
+]

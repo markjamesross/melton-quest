@@ -28,7 +28,7 @@ Browser (laptop or phone)
 | Hosting | Amplify Basic plan, `production` environment | Required by RULE-02. The `preview` URL is not the final one. |
 | Database | Amplify Postgres | Holds only the usage counters. No personal data. |
 | AI | Bedrock, one image model | See section 4. |
-| Map | MapLibre with OpenStreetMap tiles | Free, no key. Credit OpenStreetMap on the map. |
+| Map | MapLibre GL in the browser, with map tiles from Amazon Location Service (API key limited to our site address) | The new Amplify has no map feature. Its Postgres can hold map data (PostGIS), but it does not draw maps. Amazon Location Service is the AWS way to get tiles, and it adds another AWS service to the story. OpenStreetMap's own tile server is not meant for apps, so we do not use it. Credit the map data on the map. |
 | Content | JSON in `content/` | Reviewable in a PR, no database needed. |
 | Style | Tailwind, large type, high contrast | R17, R17a. |
 
@@ -79,8 +79,8 @@ Each stop is a real place with a scam lesson and a local fact. Stop names are pl
 DeepSeek has no image model here. Plan: test 4 to 5 sample photos per food on Nova Lite first, and move up only if it fails. Result is saved in `docs/model-test.md` and used in the article.
 
 **Flow**
-1. The browser shrinks the photo to 1024 px wide before sending, so it is small and cheap.
-2. The server route checks type, size and limits.
+1. The player can pick any photo their phone or computer makes, at any size. The picker accepts any image up to 30 MB. The browser shrinks it to 1024 px wide and turns it into a JPEG of about 200 KB before sending. The player does nothing. This is also cheaper for Bedrock.
+2. The server route checks the shrunk JPEG (2 MB at most) and the limits. If a browser cannot read a photo format, the player sees a kind message and can try another photo.
 3. The model gets a fixed prompt: pick one of the 4 food ids, or `none`, and return a confidence. It returns JSON only.
 4. The server ignores any other text. It looks up the fixed card by id. The AI never writes scores or facts (R11g).
 5. Confidence below a set value counts as `none` and shows the "I know these 4" reply (R11b).
@@ -94,7 +94,7 @@ DeepSeek has no image model here. Plan: test 4 to 5 sample photos per food on No
 - Budgets (R21b, R21c): account alerts every $50 to $500, app alerts at $10 and $25, all by email. Alerts lag, so the daily cap is the real stop.
 - No CAPTCHA (R21). Judges and the AI scorer can use everything.
 
-**Risk: an open upload route can be abused.** The caps limit the cost to about the daily maximum. The route only accepts the 4 allowed types and 2 MB, and never stores the file.
+**Risk: an open upload route can be abused.** The caps limit the cost to about the daily maximum. The route only accepts a shrunk JPEG of 2 MB at most, and never stores the file.
 
 ## 5. Privacy
 
@@ -137,8 +137,13 @@ You said all parts are Must, so the order only decides what is finished first. P
 4. Does `production` give a stable public URL?
 5. Does Amplify's current storage gap (storage is on the roadmap) matter? Not for this design, since we store no files.
 
-## 9. Open questions for you
+## 9. Decisions made by the owner
 
-1. Are the 5 traits right: Taste, Heritage, Craft, Local pride, Rarity?
-2. Do you want to pick the 6 trail stops, or should I draft them from public sources?
-3. Should the video show Jean, or a family member helping her?
+1. Card traits: Taste, Heritage, Craft, Local pride, Rarity.
+2. Trail stops: the 6 in section 3a.
+3. The video's main person is June (the owner's mum). She is the model for the game's player.
+4. Atos ethics on the prize: closed.
+
+## 10. Still to check
+- Test photo upload on a real iPhone and a real Android phone, including large photos.
+- Check Amazon Location Service tile prices and the API key limits in the spike.

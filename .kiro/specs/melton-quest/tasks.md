@@ -16,7 +16,7 @@ Nothing is built until the owner approves this file.
 
 | ID | Task | Reqs | Done when |
 |---|---|---|---|
-| T0.0 | Write `docs/architecture.md` with Mermaid diagrams: (1) what we run: browser, Amplify hosting, Amplify Postgres, Bedrock, Amazon Location; (2) how we build: the owner, the coding agent, the Amplify skill in the Agent Toolkit, the repo, deploys. Add a **service register**: every service we use, why Amplify cannot do it, and the rule check | R25 | The owner approves the diagrams and the register before any other task starts |
+| T0.0 | Write `docs/architecture.md` with Mermaid diagrams: (1) what we run: browser, Amplify hosting, Amplify Postgres, Bedrock, Amazon Location; (2) how we build: the owner, KiroCrew and its Kiro coding agent, the Amplify skill in the Agent Toolkit, the repo, deploys. Add a **service register**: every service we use, why Amplify cannot do it, and the rule check | R25 | The owner approves the diagrams and the register before any other task starts |
 | T0.1 | Create the app skeleton: Next.js, Tailwind, Apache-2.0 `LICENSE`, README stub, `content/` folder, and a CI workflow that builds, lints and runs tests on each pull request | R19 | The repo builds and runs locally |
 | T0.2 | Install the Amplify skill (`aws agent-toolkit add-skill --skill-name aws-amplify`) and use it for the first deploy. Save command output, a skill listing and session screenshots in `docs/proof/` | R23 | Proof files exist and are committed |
 | T0.3 | Deploy "hello" to the `production` environment on the Basic plan in us-east-1. Tag resources `project=melton-quest` | R1, R20, R22 | A public URL loads in a signed-out browser |

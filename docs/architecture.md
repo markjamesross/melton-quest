@@ -28,19 +28,21 @@ Notes
 - Judges and the scorer reach every feature signed out.
 - The map tiles load straight from Amazon Location in the browser, using an API key that works only on our site address.
 
-## 2. How we build (including the coding agent)
+## 2. How we build (with KiroCrew)
 
 ```mermaid
 flowchart LR
   O["Owner<br/>approves specs and each demo"]
-  K["Kiro (coding agent)"]
+  KC["KiroCrew dashboard<br/>chat, memory, scheduled and background agents"]
+  K["Kiro coding agent<br/>runs inside KiroCrew"]
   S["Amplify skill<br/>in the AWS Agent Toolkit"]
   R["GitHub repo<br/>markjamesross/melton-quest<br/>specs, steering rules, code"]
   CI["CI on each pull request<br/>build, lint, tests, content check"]
   CLI["aws amplifygen3 CLI"]
   AMP["Amplify<br/>preview, then production"]
-  PR["Proof in docs/proof/<br/>install output, session logs"]
-  O -->|"approves requirements, design, tasks"| K
+  PR["Proof in docs/proof/<br/>install output, session logs, screenshots"]
+  O <-->|"chat: asks, approves, tests"| KC
+  KC --> K
   K -->|"reads specs and steering rules"| R
   K -->|"uses for every Amplify step"| S
   S --> CLI
@@ -50,13 +52,15 @@ flowchart LR
   CI -->|"green, owner accepts, merge"| R
   R -->|"deploy"| CLI
   S --> PR
-  K --> PR
+  KC -->|"session transcripts"| PR
 ```
 
 Notes
+- KiroCrew is the tool we work in. It runs the Kiro coding agent, keeps the chat history, and can start helper agents for parallel work.
 - Specs come first (requirements, design, tasks). The owner approves each before any build.
-- Every Amplify step goes through the Amplify skill, so we can prove it (RULE-01).
+- Every Amplify step goes through the Amplify skill, so we can prove it (RULE-01). The proof is the skill install output, the CLI commands run, and exported KiroCrew session transcripts. Secrets are removed before anything is committed.
 - The agent works on a branch and opens a pull request for each task. The owner tries each finished part on the live site before it counts as done.
+- Helper agents, if used, follow the same rules: Amplify skill for Amplify steps, no new services without a register entry.
 
 ## 3. Service register
 
@@ -67,9 +71,10 @@ Every service the app or the build uses. A new row needs a reason and a rule che
 | Amplify Hosting (Next.js server rendering) | Yes | The app and the photo check route | Required by the rules: Amplify front end | Basic plan, free | In design |
 | Amplify Postgres backend | Yes | Usage counters (20 a day per visitor, 200 in total) | Inside Amplify | Basic plan, free (2 backends allowed) | In design |
 | Amazon Bedrock, Nova 2 Lite | No | Reads the photo. Amplify has no AI feature. | Other AWS services are allowed and praised in the judging. Amazon model, so covered by credits (R21d). | Pay per call, capped by our daily limit and budgets | In design |
-| Amazon Location Service (map tiles) | No | Draws the trail map. The new Amplify has no map feature. | Other AWS service, so allowed. Alternative if we want nothing outside Amplify: a simple image map. | Small, to price in T0.5 | **Owner to confirm** |
+| Amazon Location Service (map tiles) | No | Draws the trail map. The new Amplify has no map feature. | Other AWS service, so allowed. Alternative if we want nothing outside Amplify: a simple image map. | Small, to price in T0.5 | Confirmed by owner, 2026-12-14 |
 | AWS Budgets | No | Alerts at $50 steps to $500, and $10 and $25 for the app (R21b, R21c) | Account tool, not part of the app | Free for the first alerts, to check | In design |
 | Amazon CloudFront, S3, etc. | Hidden inside Amplify | Amplify runs them for us. We do not create our own. | Inside Amplify | Part of the plan | n/a |
+| KiroCrew and Kiro (build tools) | Outside AWS | The tools we build with. They are not part of the running app. | Not part of the submission. The agent use is shown as proof (RULE-01). | The owner's own Kiro subscription | In use |
 | GitHub (public repo, Actions CI) | Outside AWS | Required: a public repo (RULE-04). CI is free for public repos. | Required by the rules | Free | In design |
 | YouTube | Outside AWS | Required: public video host (RULE-09) | Required by the rules | Free | In design |
 | AWS Builder Center | Outside Amplify | Required: where the article is published (RULE-11) | Required by the rules | Free | In design |
@@ -88,6 +93,6 @@ Not used, on purpose: RDS, Aurora, DynamoDB, hand-made Lambda, S3 photo storage,
 
 ## 5. Open points
 
-1. Owner confirms Amazon Location Service for the map (or picks the image map).
+1. Closed: the owner confirmed Amazon Location Service for the map.
 2. The Amplify server route must be allowed to call Bedrock. Test in T0.4.
 3. The Amplify Postgres backend must fit the Basic plan and sleep when idle. Test in T0.9.

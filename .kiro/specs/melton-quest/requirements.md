@@ -57,7 +57,10 @@ Melton Quest is a web app that teaches scam safety while people walk a trail aro
 - R16. The app shall use local history clues from sources we can cite.
 
 ### Quality (judging: craft)
-- R17. The app shall work on a phone, with large text and high contrast (WCAG 2.2 AA target).
+- R17. The app shall work on a laptop or desktop first (judges), and on a phone (Jean). The layout shall adapt to both, from 360 px to 1920 px wide.
+- R17a. The app shall have large text and high contrast (WCAG 2.2 AA target) on all screen sizes.
+- R17b. Where a device has no camera, the app shall let the player pick a photo file, so Photo Check works on a desktop.
+- R17c. Where the player is on a desktop, the app shall show the trail map with an "I'm here" button, since there is no walking.
 - R18. Where a call fails, the app shall show a clear message and a way to retry.
 - R19. The repo shall have a README that lets a stranger run the app, and an Apache-2.0 licence.
 

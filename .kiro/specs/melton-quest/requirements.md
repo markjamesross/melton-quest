@@ -96,10 +96,13 @@ Every lesson, message and clue shall suit a UK person aged 60+. Plain words, fam
 Sign-in, saved progress, payments, trail sponsors, native apps, real scam data, multiple rooms.
 
 ## 6. Decisions made by the owner
-1. All parts are Must. Which to cut last if time runs short is still open.
+1. All parts are Must and nothing is cut. The owner confirmed we will finish in time.
 2. Trail stops and card traits are settled (see `design.md`).
 3. The video's main person is June.
 4. Atos ethics on the prize: closed.
 
 ## 7. Next step
 You approve or change this. Then I write `design.md` and `tasks.md`. Nothing is built before you approve those too.
+
+### Architecture
+- R25. The app shall use what Amplify provides (hosting, Postgres backend, Data API, auth if ever needed) wherever possible. A service outside Amplify shall be used only when Amplify cannot do the job, and only after checking it against the competition rules. Each such service shall be recorded, with the reason and the rule check, in the service register in `docs/architecture.md`. The repo shall also hold architecture diagrams of what we run and how we build it, including the use of the coding agent.

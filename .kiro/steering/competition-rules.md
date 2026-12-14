@@ -103,3 +103,10 @@ below the free allowances, and we must have monitoring and a resume runbook.
 - Budget alerts: $50 steps up to $500 for the account. Budgets only warn late, so the app-level daily cap is the real limit.
 - No CAPTCHA and no sign-in. The AI scorer and judges must reach every feature.
 - Bedrock: Amazon (Nova) or open-weight (Llama, Mistral, DeepSeek) models only. No Anthropic or Marketplace models.
+
+## Architecture principle (added 2026-12-14)
+
+- Use what Amplify provides first: hosting, Postgres backend, Data API. Do not create separate databases or servers (no RDS, Aurora, DynamoDB or hand-made Lambda) when Amplify can do it.
+- A service outside Amplify needs a reason and a rule check, written in the service register in `docs/architecture.md`, before it is added.
+- Rule check: the rules require an Amplify front end on the Amplify free tier, and the judging praises creative use of Amplify "and other AWS services". Other AWS services (for example Bedrock) are therefore allowed. They cost money outside the Amplify plan, so they also fall under the cost rules above.
+- Non-AWS services need extra care: avoid them unless there is no AWS option. The video host (YouTube) is required by the rules.

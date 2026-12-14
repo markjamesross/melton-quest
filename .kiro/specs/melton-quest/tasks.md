@@ -16,6 +16,7 @@ Nothing is built until the owner approves this file.
 
 | ID | Task | Reqs | Done when |
 |---|---|---|---|
+| T0.0 | Write `docs/architecture.md` with Mermaid diagrams: (1) what we run: browser, Amplify hosting, Amplify Postgres, Bedrock, Amazon Location; (2) how we build: the owner, the coding agent, the Amplify skill in the Agent Toolkit, the repo, deploys. Add a **service register**: every service we use, why Amplify cannot do it, and the rule check | R25 | The owner approves the diagrams and the register before any other task starts |
 | T0.1 | Create the app skeleton: Next.js, Tailwind, Apache-2.0 `LICENSE`, README stub, `content/` folder, and a CI workflow that builds, lints and runs tests on each pull request | R19 | The repo builds and runs locally |
 | T0.2 | Install the Amplify skill (`aws agent-toolkit add-skill --skill-name aws-amplify`) and use it for the first deploy. Save command output, a skill listing and session screenshots in `docs/proof/` | R23 | Proof files exist and are committed |
 | T0.3 | Deploy "hello" to the `production` environment on the Basic plan in us-east-1. Tag resources `project=melton-quest` | R1, R20, R22 | A public URL loads in a signed-out browser |
@@ -23,7 +24,7 @@ Nothing is built until the owner approves this file.
 | T0.5 | Try Amazon Location Service map tiles with a restricted API key, and note the price | R8 | A test map draws on the live URL. Price noted in `docs/costs.md` |
 | T0.6 | Test photo upload from a real iPhone and a real Android phone, with a big photo | R21a | Both phones work, or the failure is written down |
 | T0.7 | Find out what "paused" looks like on the free plan and write the resume steps in `docs/resume.md` | R22 | The steps are written and tried once if possible |
-| T0.9 | Add the Amplify Postgres backend and confirm it fits the Basic plan (2 backends allowed) and sleeps when idle | R20, R21 | A test row can be written and read on the live site |
+| T0.9 | Add the database with Amplify's own backend (the Amplify Postgres backend, made with the `amplifygen3` commands). No separate RDS, Aurora, DynamoDB or Lambda. Confirm it fits the Basic plan (2 backends allowed) and sleeps when idle | R20, R21 | A test row can be written and read on the live site |
 | T0.8 | Set the budgets: account alerts $50 to $500 in $50 steps, app alerts at $10 and $25 | R21b, R21c | The owner sees the test alert email |
 
 **Gate:** if T0.3 or T0.4 fails, stop and come back to the owner with options (for example move region, or another model from the allowed list).
@@ -100,11 +101,13 @@ Nothing is built until the owner approves this file.
 ## Where the plan is tight
 
 - Five Must parts in about four weeks. Phases 3 to 5 overlap by design.
-- If time runs short, the owner decides what to cut last (open question in `requirements.md`). Until then the order above is the plan.
+- The owner has confirmed we will finish in time, so nothing is cut. The order above is the plan.
 - Phase 0 is the biggest risk. Do it first, and stop if it fails.
 
 ## Decisions by the owner
 
-1. One user test, with June.
-2. The owner films the video or makes it with AI.
-3. Submit target 12 Jan 2027 is fine.
+1. Nothing is cut: all five parts will be done in time.
+2. One user test, with June.
+3. The owner films the video or makes it with AI.
+4. Submit target 12 Jan 2027 is fine.
+5. Use what Amplify provides wherever possible. Any service outside Amplify needs a reason and a rule check, recorded in the service register.

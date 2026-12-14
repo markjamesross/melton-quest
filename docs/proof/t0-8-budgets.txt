@@ -1,0 +1,86 @@
+# T0.8 proof, 2026-12-14 (account id redacted)
+## cost allocation tag
+{
+    "CostAllocationTags": [
+        {
+            "TagKey": "project",
+            "Type": "UserDefined",
+            "Status": "Active",
+            "LastUpdatedDate": "2026-12-14T17:45:35Z",
+            "LastUsedDate": "2026-10-01T00:00:00Z"
+        }
+    ]
+}
+## budgets (name, limit, filters)
+[
+    {
+        "Name": "1000 Billing Alert",
+        "Limit": "500.0",
+        "Filters": {},
+        "Credits": true
+    },
+    {
+        "Name": "My Monthly Cost Budget",
+        "Limit": "20.0",
+        "Filters": {},
+        "Credits": false
+    },
+    {
+        "Name": "melton-acct-alerts-1",
+        "Limit": "500.0",
+        "Filters": {},
+        "Credits": false
+    },
+    {
+        "Name": "melton-acct-alerts-2",
+        "Limit": "500.0",
+        "Filters": {},
+        "Credits": false
+    },
+    {
+        "Name": "melton-quest-app",
+        "Limit": "25.0",
+        "Filters": {
+            "TagKeyValue": [
+                "user:project$melton-quest"
+            ]
+        },
+        "Credits": false
+    },
+    {
+        "Name": "melton-quest-app-services",
+        "Limit": "25.0",
+        "Filters": {
+            "Service": [
+                "AWS Amplify",
+                "Amazon Bedrock",
+                "Amazon Location Service"
+            ]
+        },
+        "Credits": false
+    }
+]
+## notifications melton-acct-alerts-1
+ACTUAL	GREATER_THAN	ABSOLUTE_VALUE	100.0
+ACTUAL	GREATER_THAN	ABSOLUTE_VALUE	150.0
+ACTUAL	GREATER_THAN	ABSOLUTE_VALUE	200.0
+ACTUAL	GREATER_THAN	ABSOLUTE_VALUE	250.0
+ACTUAL	GREATER_THAN	ABSOLUTE_VALUE	50.0
+
+EMAIL
+
+## notifications melton-acct-alerts-2
+ACTUAL	GREATER_THAN	ABSOLUTE_VALUE	300.0
+ACTUAL	GREATER_THAN	ABSOLUTE_VALUE	350.0
+ACTUAL	GREATER_THAN	ABSOLUTE_VALUE	400.0
+ACTUAL	GREATER_THAN	ABSOLUTE_VALUE	450.0
+ACTUAL	GREATER_THAN	ABSOLUTE_VALUE	500.0
+EMAIL
+## notifications melton-quest-app
+ACTUAL	GREATER_THAN	ABSOLUTE_VALUE	10.0
+ACTUAL	GREATER_THAN	ABSOLUTE_VALUE	25.0
+EMAIL
+## notifications melton-quest-app-services
+ACTUAL	GREATER_THAN	ABSOLUTE_VALUE	10.0
+ACTUAL	GREATER_THAN	ABSOLUTE_VALUE	25.0
+EMAIL

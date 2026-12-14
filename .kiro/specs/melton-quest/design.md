@@ -47,21 +47,23 @@ Safety rules for content: made-up brands, no real logos, no real scam sent (R5, 
 
 ## 3a. Trail stops (real Melton Mowbray places, DRAFT)
 
-Each stop is a real place, with a scam lesson and a local fact. Facts, opening times and map points (latitude and longitude) are checked against the source before release. Stop names are used as plain text, with no logos (R5).
+Each stop is a real place with a scam lesson and a local fact. Stop names are plain text with no logos (R5). Map points come from OpenStreetMap (Nominatim) unless marked, and are checked on a real map before release.
 
-| # | Stop | Local story | Scam lesson idea | Source |
+| # | Stop | Map point (lat, lon) | Local story | Scam lesson idea |
 |---|---|---|---|---|
-| 1 | Ye Olde Pork Pie Shoppe (Dickinson & Morris) | Made pies here since 1851, the oldest remaining Melton pork pie bakery | "Bank fraud team" phone call: ring back on a number you know | [porkpie.co.uk](https://porkpie.co.uk/pages/our-story-timeline) |
-| 2 | The Swan pub, with its porch (and the Thorpe End tollgate nearby) | The 1837 night the Marquess of Waterford painted the town red | Fake "pay a fee at the gate" texts, such as missed parcel fees | [Royal Melton walk](https://royalmelton.com/wp-content/uploads/2021/04/Meltons-Royal-Mile-Walk.pdf) |
-| 3 | The Melton Cheeseboard | Over 150 cheeses, many local | Fake shop and online "bargain" ads | [meltoncheeseboard.co.uk](https://www.meltoncheeseboard.co.uk/) |
-| 4 | Melton Carnegie Museum | Former library from 1905, now the town museum | "Hi Mum" and fake grandchild texts | [meltonmuseum.org](https://www.meltonmuseum.org/) |
-| 5 | Melton Mowbray Market (Scalford Road) | Livestock sales on Tuesdays and Wednesdays. Home of the price-guess clue. | Fake "refund" and "too good to be true" offers | [meltonmowbraymarket.co.uk](https://meltonmowbraymarket.co.uk/) |
-| 6 | St Mary's Church | The town's great parish church (to research) | Fake charity and church-fund appeals | to add |
+| 1 | Ye Olde Pork Pie Shoppe (Dickinson & Morris), 10 Nottingham Street, LE13 1NW | 52.76529, -0.88746 | Baking pies since 1851. Mary Dickinson is credited with first raising the pastry on a wooden dolly. [Source](https://porkpie.co.uk/pages/our-story-timeline) | "Bank fraud team" phone call |
+| 2 | The Swan Inn and its porch, south side of the Market Place | about 52.7644, -0.8865 (**approximate, not in OpenStreetMap**) | On 6 April 1837 the Marquess of Waterford painted the Swan Porch and the Thorpe End tollhouse red. [Source](https://royalmelton.com/wp-content/uploads/2021/04/Meltons-Royal-Mile-Walk.pdf) | Fake "pay a fee" texts |
+| 3 | The Melton Cheeseboard, 8 Windsor Street, LE13 1BU | 52.76484, -0.88477 | Over 150 cheeses, many local. [Source](https://www.meltoncheeseboard.co.uk/) | Fake shop bargains |
+| 4 | Melton Carnegie Museum, Thorpe End, LE13 1RB | 52.76464, -0.88089 | Former Carnegie library of 1905, a museum since 1977. [Source](https://www.meltonmuseum.org/uploads/melton-museum-visitor-leaflet.pdf?v=1598354077) | "Hi Mum" texts |
+| 5 | Melton Mowbray Market, Scalford Road, LE13 1JY | 52.76768, -0.88868 | Sheep sold on Tuesdays and cattle on Wednesdays, at the livestock auction. [Source](https://meltonmowbraymarket.co.uk/) | Fake refunds and "too good to be true" offers |
+| 6 | St Mary's Church | 52.7636, -0.8859 (from OS grid SK 75276 19029, [ULAS report](https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-416-1/dissemination/pdf/universi1-502575_123020.pdf)) | The largest and "stateliest" parish church in Leicestershire. Most of it dates from the 13th to 15th centuries, with Norman windows at the base of the tower from about 1170. Closed for a 10-month refurbishment from 2017 ([BBC](https://www.bbc.com/news/uk-england-leicestershire-38483357)). [Wikipedia](https://en.wikipedia.org/wiki/St_Mary's_Church,_Melton_Mowbray) | Fake charity and church-fund appeals |
 
-**To settle before build**
-1. Confirm the Swan's address and map point, and that its porch is the one in the 1837 story (sources say "the Swan Porch"). Owner confirms the pub is called The Swan.
-2. Walking order and distances. The Market on Scalford Road may be a longer walk than the rest. We can keep it as a stop with the desktop "I'm here" button.
-3. Photos of stops: only ones we take ourselves or with an open licence.
+**Notes**
+- The Market Place points (2 and 6) sit close together. The Market (5) is the furthest, about 400 m from the Market Place.
+- Stop 2: the Swan is not in OpenStreetMap, so its point is a guess from the walk guide ("south side of the Market Place"). Check it on site or on a map before release. Sources call the 1837 building "the Swan Porch". The owner confirms it is the Swan Inn.
+- Stop 5: the "I'm here" button works for desktop players (R10). Opening times are not shown, so we do not promise the market is open.
+- Stop 6: some of its story needs the church's own page or a visit. Facts stay marked "to verify" until then.
+- Photos of stops: only our own, or with an open licence.
 
 ## 4. Photo Check in detail
 

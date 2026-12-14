@@ -67,7 +67,7 @@ DeepSeek has no image model here. Plan: test 4 to 5 sample photos per food on No
 6. The photo is never saved, so R12 holds by design. Nothing goes to storage or logs.
 
 **Cost limits (R13, R21 to R21c)**
-- Per visitor: 5 checks a day, by hashed IP address. Hash uses a daily-rotating salt, so we hold no lasting IP data.
+- Per visitor: 20 checks a day, by hashed IP address. Hash uses a daily-rotating salt, so we hold no lasting IP data.
 - Whole app: 200 checks a day. At the limit, show a friendly "come back tomorrow" and the card examples.
 - Counters live in Postgres. The check and the counter increment happen in one SQL statement, so two requests at once cannot beat the cap.
 - Estimated cost: well under $1 a day at the cap with Nova Lite. To confirm in the article after real use.

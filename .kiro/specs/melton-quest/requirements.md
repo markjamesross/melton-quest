@@ -66,7 +66,12 @@ Melton Quest is a web app that teaches scam safety while people walk a trail aro
 
 ### Cost and uptime
 - R20. The app shall run on the Amplify free plan in the us-east-1 (N. Virginia) region.
-- R21. The app shall have a spend cap on AI calls and an alarm before the free plan limit.
+- R21. The app shall have a daily cap on AI calls, and a per-visitor limit by IP address. No sign-in and no CAPTCHA, so judges and the AI scorer can use it.
+- R21a. The app shall limit uploads to JPEG or PNG, 2 MB or less.
+- R21b. The AWS account shall have account-wide budget alerts at $50, $100, $150, up to $500, in steps of $50, sent by email.
+- R21c. The app's resources shall carry a cost tag `project=melton-quest`, with its own budget alert at $10 and $25.
+- R21d. The app shall only call Bedrock models that AWS credits cover: Amazon models (Nova) or open-weight models (Llama, Mistral, DeepSeek). No Anthropic or other Marketplace models.
+- R21e. The photo model shall read images. DeepSeek has no vision model, so the choice is Nova, Llama vision or Mistral vision (to verify in us-east-1 before design).
 - R22. The app shall stay live until 15 Feb 2027. We shall write a resume step in case the plan pauses it.
 
 ### Proof for hand-in

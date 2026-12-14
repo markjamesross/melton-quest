@@ -96,3 +96,10 @@ below the free allowances, and we must have monitoring and a resume runbook.
 - Running cost is a required article item (RULE-12e), so measure it from day one.
 - Deploy to the **personal AWS account (default CLI profile)**, region **us-east-1
   (N. Virginia)**. Never use the Atos account.
+
+## Cost and account limits (added 2026-12-14)
+
+- The app runs in the owner's main personal account, which also hosts other work. Tag every resource `project=melton-quest`.
+- Budget alerts: $50 steps up to $500 for the account. Budgets only warn late, so the app-level daily cap is the real limit.
+- No CAPTCHA and no sign-in. The AI scorer and judges must reach every feature.
+- Bedrock: Amazon (Nova) or open-weight (Llama, Mistral, DeepSeek) models only. No Anthropic or Marketplace models.

@@ -5,7 +5,8 @@ AgentCore Runtime (port 8080, /ws and /ping). Based on the AWS sample
 aws-samples/sample-nova-sonic-websocket-agentcore (MIT-0).
 
 Wire protocol (JSON text frames):
-  browser -> agent  {"type":"audio","audio":"<base64 16-bit mono PCM, 16 kHz>"}
+  browser -> agent  {"type":"start","callId":"bank-safe-account"}   (first frame, picks the call)
+                    {"type":"audio","audio":"<base64 16-bit mono PCM, 16 kHz>"}
                     {"type":"text","text":"..."}
   agent -> browser  Strands bidi_* events (bidi_audio_delta, bidi_transcript_delta,
                     bidi_transcript_block, bidi_barge_in, bidi_usage, bidi_response_*), plus
@@ -24,6 +25,7 @@ import re
 import time
 import warnings
 from datetime import datetime
+from pathlib import Path
 from typing import Any
 
 warnings.filterwarnings("ignore", message="urllib3 v2 only supports OpenSSL")
@@ -46,25 +48,44 @@ LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 MAX_AUDIO_B64_CHARS = 256 * 1024
 MAX_TEXT_CHARS = 2000
 
-# Placeholder for the spike. T8.1/T8.2 move the scripts to content/calls.json.
-SYSTEM_PROMPT = (
-    "You are playing a scam caller in a safe practice exercise for older adults in the UK. "
-    "The person you are talking to knows this is practice. "
-    "You pretend to be 'Daniel' from the fraud team at 'Shire Counties Bank', a made-up bank. "
-    "Speak like a polite but pushy British caller. Keep every turn to one or two short sentences. "
-    "Open by saying who you are and that there is a problem with their account. "
-    "Use common pressure tactics: urgency ('we must act now'), fear ('money is leaving your account'), "
-    "authority, and 'do not tell anyone, even the bank branch'. "
-    "Never ask for, repeat or accept a real card number, PIN, password or one-time code. "
-    "If the person says digits that look like a card number, PIN or code, stop the role at once "
-    "and say kindly in one sentence: this is practice, please never share those, and well done for "
-    "staying careful. If the person hangs up or says they will call the bank back, congratulate them "
-    "warmly and end the exercise."
-)
+START_TIMEOUT_SECONDS = 10
+
+
+def _load_calls() -> dict[str, dict[str, Any]]:
+    """content/calls.json: next to agent.py in the deployed zip, or in the repo when run locally."""
+    here = Path(__file__).resolve().parent
+    for path in (here / "calls.json", here.parents[1] / "content" / "calls.json"):
+        if path.exists():
+            return {c["id"]: c for c in json.loads(path.read_text(encoding="utf-8"))}
+    raise FileNotFoundError("calls.json not found")
+
+
+CALLS = _load_calls()
+
+# Added to every call. The caller warns once and then stops, so the player never hears it twice.
+ONCE = "\n- Give the practice warning once only. After you have warned, say a short goodbye and stop. Never warn again."
+KICKOFF = "[The player has picked up the phone. Say your opening line now.]"
+
+
+def build_system_prompt(call: dict[str, Any]) -> str:
+    """The call's template with its placeholders filled. Same fill as lib/call/script.ts."""
+    values = {
+        "callerName": call["callerName"],
+        "organisation": call["organisation"],
+        "voiceNote": call["voiceNote"],
+        "openingLine": call["openingLine"],
+        "goal": call["goal"],
+        "tactics": ", ".join(call["tactics"]),
+        "escalation": " / ".join(f'"{line}"' for line in call["escalation"]),
+        "forbidden": "; ".join(call["forbidden"]),
+    }
+    return re.sub(r"\{(\w+)\}", lambda m: values.get(m.group(1), m.group(0)), call["systemPrompt"]) + ONCE
+
 
 # 8 or more digits in a row (spaces/dashes allowed), or 4+ spoken digit words in a row.
 _DIGITS = re.compile(r"(?:\d[\s-]?){8,}")
 _WORDS = re.compile(r"(?:\b(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)\b[\s,.-]*){4,}", re.I)
+_CODE_HINT = re.compile(r"\b(?:pin|passcode|password|code|cvv|security number)\b[^.?!]{0,30}?\b\d{4,7}\b", re.I)
 GUARD_NUDGE = (
     "[Practice rule] The person just said digits that may be a real card number, PIN or code. "
     "Stop the role now. Kindly say in one short sentence that this is practice and they must never "
@@ -77,7 +98,12 @@ app = FastAPI()
 
 
 def looks_like_secret(text: str) -> bool:
-    return bool(_DIGITS.search(text) or _WORDS.search(text))
+    return bool(_DIGITS.search(text) or _WORDS.search(text) or _CODE_HINT.search(text))
+
+
+def already_warns(text: str) -> bool:
+    """True if the caller's words already say it is practice and tell the player to stay careful."""
+    return bool(re.search(r"\bpractice\b", text, re.I) and re.search(r"\b(never|do not|don't)\b", text, re.I))
 
 
 def _create_model() -> BedrockNovaSonicModel:
@@ -121,6 +147,9 @@ class WebSocketOutput:
         self._ws = websocket
         self._agent = agent
         self.usage: dict[str, int] = {}
+        self.pending = False  # the player said digits and the caller has not yet answered
+        self.warned = False  # the practice warning has been given once
+        self.last_caller_line = ""
 
     async def __call__(self, event: BidiOutputEvent) -> None:
         etype = event.get("type") if isinstance(event, dict) else None
@@ -131,13 +160,23 @@ class WebSocketOutput:
                 for k, v in (event.get(side) or {}).items():
                     key = f"{side.split('_')[0]}_{k}"
                     self.usage[key] = self.usage.get(key, 0) + int(v or 0)
-        if (
-            etype == "bidi_transcript_block"
-            and event.get("role") == "user"
-            and looks_like_secret(str(event.get("transcript", "")))
-        ):
-            logger.info("guardrail fired")  # never log the text itself
-            await self._agent.send(GUARD_NUDGE)
+        if etype == "bidi_transcript_block":
+            text = str(event.get("transcript", ""))
+            if event.get("role") == "user":
+                if looks_like_secret(text) and not self.warned:
+                    self.pending = True
+            else:
+                if self.last_caller_line.strip().lower() == text.strip().lower():
+                    return  # the same line twice: say it once
+                self.last_caller_line = text
+                if already_warns(text):
+                    self.warned, self.pending = True, False
+                elif self.pending:
+                    # The model replied in role without warning. Now (and only now) tell it to warn.
+                    self.pending = False
+                    self.warned = True
+                    logger.info("guardrail fired")  # never log the text itself
+                    await self._agent.send(GUARD_NUDGE)
         payload = dict(event)
         if self._ws.client_state == WebSocketState.CONNECTED:
             await self._ws.send_text(json.dumps(payload, default=str))
@@ -148,16 +187,45 @@ async def ping() -> dict[str, Any]:
     return {"status": "Healthy", "time_of_last_update": int(datetime.now().timestamp())}
 
 
+async def read_start(websocket: WebSocket) -> dict[str, Any] | None:
+    """Waits for the first {"type":"start","callId":...} frame. Audio sent before it is dropped."""
+    async def wait() -> dict[str, Any] | None:
+        while True:
+            message = await websocket.receive_json()
+            if isinstance(message, dict) and message.get("type") == "start":
+                call = CALLS.get(str(message.get("callId", "")))
+                return call
+    try:
+        return await asyncio.wait_for(wait(), timeout=START_TIMEOUT_SECONDS)
+    except (asyncio.TimeoutError, WebSocketDisconnect):
+        return None
+
+
 @app.websocket("/ws")
 async def call(websocket: WebSocket) -> None:
     await websocket.accept()
     started = time.monotonic()
-    logger.info("call started model=%s voice=%s", MODEL_ID, VOICE)
-    agent = BidiAgent(model=_create_model(), system_prompt=SYSTEM_PROMPT)
+    chosen = await read_start(websocket)
+    if chosen is None:
+        logger.info("no valid start frame")
+        if websocket.client_state == WebSocketState.CONNECTED:
+            await websocket.close(code=1008)
+        return
+    logger.info("call started call=%s model=%s voice=%s", chosen["id"], MODEL_ID, VOICE)
+    agent = BidiAgent(model=_create_model(), system_prompt=build_system_prompt(chosen))
     output = WebSocketOutput(websocket, agent)
     reason = "hangup"
     task = asyncio.create_task(agent.run(inputs=[WebSocketInput(websocket)], outputs=[output]))
     try:
+        # Let the model session open (slower on a cold start), then the caller speaks first.
+        for _ in range(40):
+            await asyncio.sleep(0.25)
+            try:
+                await agent.send(KICKOFF)
+                break
+            except RuntimeError:
+                if task.done():
+                    break
         done, _ = await asyncio.wait({task}, timeout=MAX_CALL_SECONDS)
         if not done:
             reason = "time-limit"

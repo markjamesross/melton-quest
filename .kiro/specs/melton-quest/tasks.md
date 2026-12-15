@@ -105,7 +105,7 @@ Nothing is built until the owner approves this file.
 | T8.0 | Spike: one Nova Sonic call through AgentCore Runtime, started from a URL signed by an Amplify route. Measure the cost of a 3-minute call. Pick Plan A or Plan B (design section 11). Add the services to the register | R26, R42, R25 | A short voice call works from the live preview site, or Plan B is chosen with the reason written down |
 | T8.1 | Write `content/calls.json`: 4+ calls (bank fraud team, grandchild, computer fix, tax refund), each with role, opening line, tactics, what a good answer looks like, lesson ids. Made-up brands only | R28, R5, R7a | Content check passes. Owner reads it |
 | T8.2 | Agent code for the caller (Strands BidiAgent on AgentCore), with the digit-pattern guardrail and the 3-minute end. Deploy script with tag `project=melton-quest`, and a teardown script | R26, R29, R30 | Red-team test: 10 tries to make the caller ask for real details all fail. The guardrail fires on fake card digits |
-| T8.3 | `/api/call/start`: limits (3 per visitor, 60 per day), signed URL. Postgres counter migration | R35 | Forced limit shows the friendly message |
+| T8.3 | `/api/call/start`: limits (3 per visitor, 20 per day in total, lowered from 60 for the $25 budget: see `docs/call-spike.md`), signed URL. Reuses the `take_quota` counter (key `call`), no new migration | R35 | Forced limit shows the friendly message |
 | T8.4 | Call page: safety notice, "Start the call", mic permission on press, captions, big "Hang up", text mode | R27, R30, R33, R34, R7g | Owner makes a call on a laptop and a phone |
 | T8.5 | `/api/call/debrief` and the debrief screen | R31, R32 | A test call gets a sensible debrief. Nothing is stored (code check and logs) |
 

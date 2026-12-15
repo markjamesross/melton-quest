@@ -5,10 +5,7 @@
       "Sid": "Logs",
       "Effect": "Allow",
       "Action": ["logs:CreateLogStream", "logs:CreateLogGroup", "logs:DescribeLogGroups", "logs:PutLogEvents"],
-      "Resource": [
-        "arn:aws:logs:us-east-1:ACCOUNT_ID:log-group:/aws/amplifygen3/melton-quest/*",
-        "arn:aws:logs:us-east-1:ACCOUNT_ID:log-group:/aws/amplifygen3/melton-quest/*:log-stream:*"
-      ]
+      "Resource": "*"
     },
     {
       "Sid": "CacheInvalidation",
@@ -23,16 +20,21 @@
       "Resource": "*"
     },
     {
-      "Sid": "NovaLitePhotoCheck",
+      "Sid": "NovaLiteTextAndPhoto",
       "Effect": "Allow",
       "Action": ["bedrock:GetInferenceProfile", "bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
       "Resource": [
         "arn:aws:bedrock:us-east-1:ACCOUNT_ID:inference-profile/us.amazon.nova-2-lite-v1:0",
         "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-2-lite-v1:0",
-        "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-2-multimodal-embeddings-v1:0",
         "arn:aws:bedrock:us-east-2::foundation-model/amazon.nova-2-lite-v1:0",
         "arn:aws:bedrock:us-west-2::foundation-model/amazon.nova-2-lite-v1:0"
       ]
+    },
+    {
+      "Sid": "NovaEmbeddingsCheckMyMessage",
+      "Effect": "Allow",
+      "Action": "bedrock:InvokeModel",
+      "Resource": "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-2-multimodal-embeddings-v1:0"
     },
     {
       "Sid": "BackendConnect",

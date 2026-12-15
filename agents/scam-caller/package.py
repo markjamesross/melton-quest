@@ -32,6 +32,8 @@ def main() -> int:
             check=True,
         )
         shutil.copy2(HERE / ENTRY_POINT, stage / ENTRY_POINT)
+        # The call scripts ship inside the zip, so a script change is reviewed in a PR and deployed with the agent.
+        shutil.copy2(HERE.parents[1] / "content" / "calls.json", stage / "calls.json")
         out.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
             for root, dirs, names in os.walk(stage):

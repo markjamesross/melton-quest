@@ -1,7 +1,7 @@
 """Test client: feeds a pre-recorded 16 kHz mono 16-bit PCM file to a call URL and reports
 connect time, first-audio latency, captions and token usage.
 
-  uv run --no-project --with websockets python tests/test_client.py <ws-url> <hello.pcm> [seconds]
+  CALL_ID=bank-safe-account uv run --no-project --with websockets python tests/test_client.py <ws-url> <hello.pcm> [seconds]
 
 Make the PCM with Amazon Polly, e.g.
   aws polly synthesize-speech --engine neural --voice-id Brian --output-format pcm \
@@ -11,6 +11,7 @@ Make the PCM with Amazon Polly, e.g.
 import asyncio
 import base64
 import json
+import os
 import sys
 import time
 
@@ -28,6 +29,7 @@ async def main(url: str, pcm_path: str, listen_seconds: float) -> None:
     async with websockets.connect(url, max_size=None) as ws:
         connect = time.monotonic() - t0
         print(f"connect: {connect:.2f}s")
+        await ws.send(json.dumps({"type": "start", "callId": os.environ.get("CALL_ID", "bank-safe-account")}))
 
         async def sender() -> None:
             nonlocal sent_end

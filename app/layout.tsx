@@ -26,6 +26,8 @@ const NAV = [
   { href: "/trail", label: "Pie Trail" },
   { href: "/room", label: "Escape Room" },
   { href: "/photo-check", label: "Photo Check" },
+  { href: "/check", label: "Check a Message" },
+  { href: "/call", label: "Practice Call" },
   { href: "/cards", label: "My Cards" },
 ];
 
@@ -55,12 +57,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <TextSizeControl />
             </div>
             <nav aria-label="Main">
-              <ul className="flex flex-wrap gap-2">
+              <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                 {NAV.map((n) => (
                   <li key={n.href}>
                     <Link
                       href={n.href}
-                      className="inline-flex items-center rounded-lg px-4 py-2 font-semibold text-foreground underline decoration-2 underline-offset-4 hover:bg-background"
+                      className="flex min-h-12 items-center rounded-lg px-3 py-2 font-semibold text-foreground underline decoration-2 underline-offset-4 hover:bg-background"
                     >
                       {n.label}
                     </Link>

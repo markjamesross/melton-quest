@@ -98,6 +98,33 @@ Nothing is built until the owner approves this file.
 | T7.6 | Check the ship gate: live URL, repo, video and article all open signed out | Ship gate | Checked on 12 Jan and again on 15 Jan |
 | T7.7 | Keep it live to 15 Feb 2027. Check weekly, using `docs/resume.md` if it pauses | R22 | Weekly check noted |
 
+## Phase 8: Scam Call Practice (added 2026-12-15)
+
+| ID | Task | Reqs | Done when |
+|---|---|---|---|
+| T8.0 | Spike: one Nova Sonic call through AgentCore Runtime, started from a URL signed by an Amplify route. Measure the cost of a 3-minute call. Pick Plan A or Plan B (design section 11). Add the services to the register | R26, R42, R25 | A short voice call works from the live preview site, or Plan B is chosen with the reason written down |
+| T8.1 | Write `content/calls.json`: 4+ calls (bank fraud team, grandchild, computer fix, tax refund), each with role, opening line, tactics, what a good answer looks like, lesson ids. Made-up brands only | R28, R5, R7a | Content check passes. Owner reads it |
+| T8.2 | Agent code for the caller (Strands BidiAgent on AgentCore), with the digit-pattern guardrail and the 3-minute end. Deploy script with tag `project=melton-quest`, and a teardown script | R26, R29, R30 | Red-team test: 10 tries to make the caller ask for real details all fail. The guardrail fires on fake card digits |
+| T8.3 | `/api/call/start`: limits (3 per visitor, 60 per day), signed URL. Postgres counter migration | R35 | Forced limit shows the friendly message |
+| T8.4 | Call page: safety notice, "Start the call", mic permission on press, captions, big "Hang up", text mode | R27, R30, R33, R34, R7g | Owner makes a call on a laptop and a phone |
+| T8.5 | `/api/call/debrief` and the debrief screen | R31, R32 | A test call gets a sensible debrief. Nothing is stored (code check and logs) |
+
+## Phase 9: Check My Message (added 2026-12-15)
+
+| ID | Task | Reqs | Done when |
+|---|---|---|---|
+| T9.0 | Check the `vector` extension on Amplify Postgres. Migration for `lesson_embeddings` and the match function (service_role only). Seed script with Nova multimodal embeddings | R39 | Seeded rows on preview. A query for a known message returns its own lesson |
+| T9.1 | `/api/check-message`: limits (20 / 200, own counter), Nova 2 Lite JSON prompt, embedding, match, help ids. Prompt test on 20+ example messages (scams and real ones, made up) in `docs/model-test-message.md` | R36, R38, R39, R40, R41 | Every scam example gets "Looks like a scam" or "Be careful". No real example gets "Looks like a scam" without a reason |
+| T9.2 | Page: paste box, photo button, privacy warning, result with verdict, red flags, what to do now, "Play the matching lesson" | R36, R37, R38 | Owner checks a real text from their own phone |
+| T9.3 | Privacy and safety check: nothing stored or logged, no link or number followed, non-message input handled | R37, R40 | Code review plus one test of each case |
+
+## Phase 10: Join it up (added 2026-12-15)
+
+| ID | Task | Reqs | Done when |
+|---|---|---|---|
+| T10.1 | Home page tiles and menu for the 2 new parts. Update `docs/architecture.md` diagrams, service register and `docs/costs.md` | R25, R42 | Diagrams match what runs |
+| T10.2 | Add both parts to the video script and article outline | R24 | Script shows a practice call and a message check |
+
 ## Where the plan is tight
 
 - Five Must parts in about four weeks. Phases 3 to 5 overlap by design.
@@ -111,3 +138,4 @@ Nothing is built until the owner approves this file.
 3. The owner films the video or makes it with AI.
 4. Submit target 12 Jan 2027 is fine.
 5. Use what Amplify provides wherever possible. Any service outside Amplify needs a reason and a rule check, recorded in the service register.
+6. Add Scam Call Practice and Check My Message (2026-12-15).

@@ -119,7 +119,7 @@ You approve or change this. Then I write `design.md` and `tasks.md`. Nothing is 
 - R32. The app shall not record or store call audio or transcripts. The transcript exists only in the browser during the call and in server memory while the debrief is made.
 - R33. Where the device has no microphone, or the player prefers it, the app shall offer the same call by typing.
 - R34. The app shall show what the caller says as captions on screen during the call.
-- R35. Limits: 3 practice calls per visitor per day and 60 per day in total. A friendly message shows at the limit.
+- R35. Limits: 3 practice calls per visitor per day and 20 per day in total. A friendly message shows at the limit. (Lowered from 60 on 2026-12-15: the T8.0 spike measured $36 to $99 a month at 60 a day, over the $25 app budget alert; 20 a day is $12 to $33.)
 
 ### Check My Message (added 2026-12-15)
 - R36. The app shall let the player paste the text of a message, or take or choose a photo of a letter, text or email they got.

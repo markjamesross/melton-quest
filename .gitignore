@@ -44,3 +44,7 @@ next-env.d.ts
 .secrets/
 /amplify.local.json
 /public/maplibre/
+
+# python
+__pycache__/
+.pytest_cache/

@@ -88,4 +88,6 @@ Services: Amazon Bedrock AgentCore Runtime (holds the call) and Amazon Nova 2.5 
 
 Nothing is billed while no call runs. The S3 code zip (32 MB) costs under $0.001 a month.
 
-Month at the R35 total cap of 60 calls a day: $36 to $99, which is over the $25 app budget. At 20 a day: $12 to $33. A few hundred calls during judging: $6 to $17. The owner decides the daily total in T8.3.
+Each call also gets a debrief from Nova 2 Lite (about $0.001). A typed call (R33) uses Nova 2 Lite only: about $0.006 for 12 turns. Nova 2 Lite: $0.00033 / $0.00275 per 1K tokens in / out.
+
+**Daily total lowered to 20 (R35, T8.3).** At 60 calls a day the month was $36 to $99, over the $25 app budget alert. At 20 a day: $13 (measured) to $34 (every call busy, voice), usually less because typed calls are cheaper. A few hundred calls during judging: $6 to $17. Limits: 3 calls per visitor per day, 20 a day in total (`take_quota` key `call`); text turns and debriefs share a second counter (`call-turn`, 80 per visitor, 800 a day).

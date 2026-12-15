@@ -87,7 +87,7 @@ export default function Home() {
         })}
       </ul>
       <p className="mt-8">
-        <Link className="underline" href="/cards">
+        <Link className="inline-flex min-h-12 items-center underline" href="/cards">
           See the food cards you have collected
         </Link>
       </p>

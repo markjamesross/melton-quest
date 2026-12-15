@@ -43,7 +43,7 @@ Notes
 |---|---|---|---|
 | Photo Check | 20 | 200 | R21 |
 | Check My Message | 20 | 200, counted apart from Photo Check | R41 |
-| Practice Call | 3 | 60 (the owner may lower this, see `docs/costs.md`) | R35 |
+| Practice Call | 3 | 20 (lowered from 60 by the owner, 2026-12-15) | R35 |
 | One call | 3 minutes at most | | R30 |
 
 

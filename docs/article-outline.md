@@ -42,8 +42,7 @@ Use the real numbers from `docs/costs.md`, and update them with the bill before 
 | Amplify Basic plan | Free |
 | Practice Call, one 3-minute call | About $0.020 measured, about $0.055 for a busy call |
 | Practice Call, a few hundred calls during judging | $6 to $17 |
-| Practice Call, month at 20 calls a day | $12 to $33 |
-| Practice Call, month at the cap of 60 a day | $36 to $99 |
+| Practice Call, month at the cap of 20 a day (the owner's limit) | $12 to $33 |
 | Map tiles, about 2,000 views | About $2.40, up to $8 |
 | Check My Message | Well under $1 a day at the cap with Nova 2 Lite |
 | Budget alerts | $10 and $25 for the app, $50 steps to $500 for the account |

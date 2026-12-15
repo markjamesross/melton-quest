@@ -67,3 +67,25 @@ Assumption (not measured yet): one view of the Pie Trail loads and pans about 30
 Style, sprite and font requests are not listed as separate billed items on the pricing page. We treat them as free but have not confirmed it on a bill.
 
 To measure: open `/trail-test` with the browser network tab and count requests to `maps.geo.us-east-1.amazonaws.com/v2/tiles`.
+
+## Scam Call Practice
+
+Measured in the T8.0 spike on 15 Dec 2026. Full method and sources: `docs/call-spike.md`.
+
+Services: Amazon Bedrock AgentCore Runtime (holds the call) and Amazon Nova 2.5 Sonic (the caller's voice), us-east-1. Prices from the AWS Price List API, US East (N. Virginia):
+
+| Item | Price |
+|---|---|
+| Nova 2.5 Sonic speech input / output | $0.003 / $0.012 per 1K tokens |
+| Nova 2.5 Sonic text input / output | $0.00033 / $0.00275 per 1K tokens |
+| AgentCore Runtime vCPU (active processing only) | $0.1276 per vCPU-hour |
+| AgentCore Runtime memory (while the session lives) | $0.0169 per GB-hour |
+
+| Call | Cost |
+|---|---|
+| Measured 3-minute test call (1,115 speech in, 1,074 speech out, 1,121 text in, 270 text out tokens) | about $0.020 |
+| Busy 3-minute call (both sides talking all the time, assumed) | about $0.055 |
+
+Nothing is billed while no call runs. The S3 code zip (32 MB) costs under $0.001 a month.
+
+Month at the R35 total cap of 60 calls a day: $36 to $99, which is over the $25 app budget. At 20 a day: $12 to $33. A few hundred calls during judging: $6 to $17. The owner decides the daily total in T8.3.

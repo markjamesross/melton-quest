@@ -15,7 +15,7 @@ const PARTS = [
 export default function Home() {
   return (
     <div>
-      <Photo id="scenes/hero" shape="banner" priority className="mb-8" />
+      <Photo id="scenes/hero" shape="natural" priority className="mb-8" />
       <h1 className="text-4xl font-bold">Welcome</h1>
       <p className="mt-4 max-w-2xl text-xl">{WELCOME}</p>
       <div className="mt-4">

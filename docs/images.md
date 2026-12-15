@@ -6,7 +6,7 @@ Files are resized to at most 1600px wide and saved as WebP (quality 80, under 35
 
 | id | file | author | licence | source | notes |
 |---|---|---|---|---|---|
-| `scenes/hero` | `public/images/scenes/hero.webp` | No Swan So Fine | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Market_Place,_Melton_Mowbray,_January_2025.jpg) |  |
+| `scenes/hero` | `public/images/scenes/hero.webp` | No Swan So Fine | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Market_Place,_Melton_Mowbray,_January_2025.jpg) | Changed: cropped from the 4032x3024 original to x 0-4032, y 1300-3000 (about 2.37:1) to show the buildings and square, then resized to 1600x675. |
 | `scenes/shop` | `public/images/scenes/shop.webp` | Innocenceisdeath | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Whole_Melton_Mowbray_pork_pie.png) | Whole Melton Mowbray pork pie (no open bakery counter photo without prominent branding). |
 | `scenes/trail` | `public/images/scenes/trail.webp` | Kate Jewell | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Nottingham_Street,_Melton_Mowbray_-_geograph.org.uk_-_3430667.jpg) |  |
 | `scenes/room` | `public/images/scenes/room.webp` | Northerner | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Melton_Carnegie_Museum_-_cheese_shop.jpg) | Museum display of an old cheese shop. |

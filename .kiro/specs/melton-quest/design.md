@@ -147,3 +147,60 @@ You said all parts are Must, so the order only decides what is finished first. P
 ## 10. Still to check
 - Test photo upload on a real iPhone and a real Android phone, including large photos.
 - Check Amazon Location Service tile prices and the API key limits in the spike.
+
+## 11. Scam Call Practice (added 2026-12-15)
+
+**Hard limit found:** Amplify Hosting does not support WebSockets (a handshake gets `400`), and each request stops at 60 seconds (Amplify skill, `troubleshooting-runtime.md`). A live voice call needs both. So the live call needs one service outside Amplify.
+
+**Plan A (live call):**
+
+```
+Browser (mic + speaker)
+  | 1. POST /api/call/start  (Amplify server route: check limits in Postgres, sign a short-lived URL)
+  | 2. WebSocket with the signed URL
+  v
+Amazon Bedrock AgentCore Runtime  (agent code: Strands BidiAgent)
+  | two-way audio stream
+  v
+Amazon Nova Sonic (Nova 2.5 Sonic, or Nova 2 Sonic if 2.5 does not work)
+```
+
+- AgentCore Runtime is serverless: no cost while idle, billed per second while a call runs.
+- The browser never gets AWS keys. The Amplify route signs a URL that works for one session and a short time.
+- The caller's role, script and tactics come from `content/calls.json`, so they can be reviewed in a PR.
+- Guardrail (R29): the system prompt forbids asking for real details. The agent also checks the speech-to-text of each player turn for digit patterns (card, PIN, code). On a match, it tells the model to stop the role and warn.
+- At 3 minutes the agent ends the call politely (R30).
+
+**Plan B (fallback, all inside Amplify):** a turn-by-turn call. The player holds a button to speak. The browser sends that short clip to an Amplify route, which opens one Nova Sonic stream, gets the caller's reply, and returns it, all under 60 seconds. Less natural, but no extra service.
+
+The spike (T8.0) picks A or B.
+
+**Debrief (R31):** when the call ends, the browser sends the transcript text to `/api/call/debrief`. Nova 2 Lite returns JSON: tactics used, what went well, one rule, lesson ids. Nothing is stored.
+
+**Text mode (R33):** the same script, played with Nova 2 Lite over normal requests. No extra service.
+
+**Limits (R35):** a second counter in the same Postgres function style as Photo Check, under a new key (`call:`), checked by `/api/call/start`.
+
+## 12. Check My Message (added 2026-12-15)
+
+```
+Browser: paste text, or photo (shrunk in the browser like Photo Check)
+  -> POST /api/check-message (Amplify server route)
+       1. limits (counter key "msg:")
+       2. Nova 2 Lite: read the message, return JSON {isMessage, verdict, redFlags[], summary}
+       3. Nova multimodal embeddings: turn the summary into a vector
+       4. Postgres (pgvector): closest lesson in lesson_embeddings
+  <- {verdict, redFlags, helpIds, lessonId}
+```
+
+- **Inside Amplify:** pgvector runs in Amplify's own Postgres. A migration adds the `vector` extension (if it is on the allowlist; checked in T9.0), a `lesson_embeddings` table and a match function. Only the server (service_role) can use them.
+- **Seeding:** a script makes one vector per Pie Shop message and writes them to the table. The lead runs it after each content change.
+- **Safety (R37, R38, R40):** the model's answer must fit the JSON shape, or the route returns "Sorry, I could not read that". The route never follows links or numbers. "Looks OK" always says "but check". Nothing is stored or logged.
+
+## 13. Unknowns for the new parts
+
+1. Can an Amplify server route sign an AgentCore WebSocket URL, and which IAM action does it need? (T8.0)
+2. Does Nova 2.5 Sonic work through AgentCore with a British voice? (T8.0)
+3. Real cost per minute of a call, from the pricing page and one test. (T8.0)
+4. Is `vector` on the Amplify Postgres extension allowlist? If not, a plan without it: compare vectors in the server code (29 lessons is small). (T9.0)
+5. Which embedding size to use (Nova multimodal embeddings offer several). (T9.0)

@@ -23,6 +23,8 @@ Every lesson, message and clue shall suit a UK person aged 60+. Plain words, fam
 | Photo Check | Photo a pie or Stilton. AI says if it matches the PGI rules. | Must |
 | Escape Room | One room, local-history clues, with scam-spotting puzzles. | Must |
 | Cattle Market guess | One clue inside the escape room. | Must |
+| Scam Call Practice | A voice call with an AI "scammer". The player practises saying no and hanging up. | Must (added 2026-12-15) |
+| Check My Message | Paste or photograph a real message. The app names its red flags and links the closest lesson. | Must (added 2026-12-15) |
 
 ## 4. Requirements (EARS style)
 
@@ -106,3 +108,26 @@ You approve or change this. Then I write `design.md` and `tasks.md`. Nothing is 
 
 ### Architecture
 - R25. The app shall use what Amplify provides (hosting, Postgres backend, Data API, auth if ever needed) wherever possible. A service outside Amplify shall be used only when Amplify cannot do the job, and only after checking it against the competition rules. Each such service shall be recorded, with the reason and the rule check, in the service register in `docs/architecture.md`. The repo shall also hold architecture diagrams of what we run and how we build it, including the use of the coding agent.
+
+### Scam Call Practice (added 2026-12-15)
+- R26. The app shall offer a practice phone call in the browser. An AI plays a scam caller by voice, using Amazon Nova Sonic. The player talks back using the microphone.
+- R27. Before the call, the app shall say in plain words that this is practice, the caller is a computer, and the player must never say real card numbers, PINs, passwords or codes. The app shall ask for the microphone only when the player presses "Start the call".
+- R28. The app shall offer at least 4 calls, each based on a Pie Shop scam: bank "fraud team", fake grandchild, computer fix, and tax refund. The calls shall use made-up names and brands only (R5).
+- R29. The AI caller shall stay in its scam role and use pressure tactics, but shall never ask for or repeat a real-looking card number, PIN, password or code. Where the player says digits that look like one, the caller shall stop the role and give a short, kind warning.
+- R30. The call shall end when the player presses a big "Hang up" button, or after at most 3 minutes. The app shall not show a countdown (R7g).
+- R31. When the call ends, the app shall show a kind debrief: what the caller tried, what the player did well, one rule to remember, and links to the matching lessons.
+- R32. The app shall not record or store call audio or transcripts. The transcript exists only in the browser during the call and in server memory while the debrief is made.
+- R33. Where the device has no microphone, or the player prefers it, the app shall offer the same call by typing.
+- R34. The app shall show what the caller says as captions on screen during the call.
+- R35. Limits: 3 practice calls per visitor per day and 60 per day in total. A friendly message shows at the limit.
+
+### Check My Message (added 2026-12-15)
+- R36. The app shall let the player paste the text of a message, or take or choose a photo of a letter, text or email they got.
+- R37. Before sending, the app shall tell the player to leave out or cover personal details. The app shall not store the message, the photo, or the result.
+- R38. The app shall give one of three plain answers: "Looks like a scam", "Be careful", or "Looks OK, but check". It shall list the red flags it found and say what to do now, using `content/help.json` (for example ring 159, forward texts to 7726). It shall never say a message is safe for certain.
+- R39. The app shall find the closest Pie Shop lesson to the message, using vector search (Nova multimodal embeddings stored with pgvector in Amplify's Postgres), and offer to play it.
+- R40. Where the input is not a message (for example a photo of a cat), the app shall say so kindly. The app shall never open links, ring numbers or visit sites found in a message.
+- R41. Limits: 20 checks per visitor per day and 200 per day in total, counted apart from Photo Check.
+
+### Cost for the new parts (added 2026-12-15)
+- R42. Under expected use, monthly AI spend for Scam Call Practice and Check My Message shall stay within the app budget alerts ($10 and $25). Estimates and real costs go in `docs/costs.md`.

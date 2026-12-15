@@ -1,0 +1,5 @@
+strands-agents[bidi]==1.69.0
+fastapi>=0.165,<1
+uvicorn>=0.54,<1
+websockets>=17,<18
+tzdata

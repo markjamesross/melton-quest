@@ -63,7 +63,7 @@ flowchart LR
   R["GitHub repo<br/>markjamesross/melton-quest<br/>specs, steering rules, code"]
   CI["CI on each pull request<br/>build, lint, tests, content check"]
   CLI["aws amplifygen3 CLI"]
-  AMP["Amplify<br/>preview, then production"]
+  AMP["Amplify<br/>production (preview used while building)"]
   PR["Proof in docs/proof/<br/>install output, session logs, screenshots"]
   O <-->|"chat: asks, approves, tests"| KC
   KC --> K

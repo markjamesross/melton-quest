@@ -91,3 +91,28 @@ Nothing is billed while no call runs. The S3 code zip (32 MB) costs under $0.001
 Each call also gets a debrief from Nova 2 Lite (about $0.001). A typed call (R33) uses Nova 2 Lite only: about $0.006 for 12 turns. Nova 2 Lite: $0.00033 / $0.00275 per 1K tokens in / out.
 
 **Daily total lowered to 20 (R35, T8.3).** At 60 calls a day the month was $36 to $99, over the $25 app budget alert. At 20 a day: $13 (measured) to $34 (every call busy, voice), usually less because typed calls are cheaper. A few hundred calls during judging: $6 to $17. Limits: 3 calls per visitor per day, 20 a day in total (`take_quota` key `call`); text turns and debriefs share a second counter (`call-turn`, 80 per visitor, 800 a day).
+
+## First measured spend (2026-12-16)
+
+Read on 2026-12-16 with `aws budgets describe-budgets` and `aws ce get-cost-and-usage` (2026-12-01 to 2026-12-17, grouped by service, gross of credits). Early and a small sample: most of it is building and testing, with almost no visitors yet. The Cost Explorer figures cover the whole account, which is personal and also runs other things, so they are an upper bound for the app.
+
+| Budget | Limit | Actual so far this month | Forecast |
+|---|---|---|---|
+| `melton-quest-app` (tag `project=melton-quest`) | $25 | $0.02 | not given yet |
+| `melton-quest-app-services` (Amplify, Bedrock, Location) | $25 | $3.84 | $22.34 |
+
+The forecast is a straight-line guess from building-week usage, not from judging traffic. Neither $10 alert has fired.
+
+Cost Explorer, gross, 1 to 16 December, services that matter for this app:
+
+| Service | USD |
+|---|---|
+| Amazon Bedrock | 3.83 |
+| Amazon Bedrock AgentCore | 4.97 |
+| Amazon Location Service | 0.00 |
+| Amazon CloudFront | 0.00 |
+| Amazon API Gateway | 0.00 |
+
+Other services in the same account with a charge above one cent (not all from this app, so treat as unattributed): Amazon CloudWatch 4.58, Amazon S3 1.54, Amazon ECS 0.38, AWS KMS 0.47, Amazon ECR 0.18, AWS Secrets Manager 0.16, SageMaker 0.27, VPC 0.02, Cost Explorer 0.02. There was no AWS Amplify line in this period. Kiro was a flat-rate subscription charge of 51.61, unrelated to running the app. AWS credits of 68.04 were applied to the account, so the net bill for the period is lower.
+
+Reading: Bedrock matches the services budget ($3.83 of $3.84). AgentCore ($4.97) is not in the services budget filter, so it is only in the account budgets. The app's call spike and test calls explain most of AgentCore and Bedrock. The map cost is under one cent. No measured judging-period figure exists yet.

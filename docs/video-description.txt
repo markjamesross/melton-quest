@@ -3,12 +3,12 @@
 Melton Quest is a free, friendly scam-safety game for people aged 60 and over, set in Melton Mowbray. I built it for my mum, June, for the AWS Amplify your Ideas Competition (#social-good).
 It has a practice scam call with live captions, a check for suspicious messages, a pie shop quiz, a town trail, an escape room and a food photo check. No sign-in, nothing about the player is kept.
 
-Live app: {{LIVE_URL}}
+Live app: https://melton-quest.amplify.app
 Code (Apache-2.0): https://github.com/markjamesross/melton-quest
 Article: {{ARTICLE_URL}}
 
 Built with AWS Amplify (hosting and Postgres), Amazon Bedrock (Nova), Amazon Bedrock AgentCore Runtime and Amazon Location Service.
-Photos of Melton Mowbray: openly licensed images from Wikimedia Commons (CC0, public domain, CC BY, CC BY-SA), authors and licences listed at {{LIVE_URL}}/credits.
+Photos of Melton Mowbray: openly licensed images from Wikimedia Commons (CC0, public domain, CC BY, CC BY-SA), authors and licences listed at https://melton-quest.amplify.app/credits.
 No music in this video.
 
 AI use: the app uses AI models (Amazon Nova) to read pasted messages and photos and to play the practice scam caller, which speaks with a synthetic voice. The app was built with an AI coding agent (Kiro, in KiroCrew) using the AWS Amplify skill, with every spec and change reviewed by me. The messages and callers in the game are made up. Do not rely on the app's answers as advice about a real message: if in doubt, ring your bank on 159.

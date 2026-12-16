@@ -37,8 +37,8 @@ Run these. They are read-only.
 ```bash
 aws amplifygen3 app get --app melton-quest
 aws amplifygen3 app get --app melton-quest --output json --query 'Backend.{Status:Status,BcuHours:DatabaseUsage.MonthlyBackendCapacityUnitHours,LastUsed:DatabaseUsage.LastUsedAt}'
-aws amplifygen3 branch get --name source-upload --env preview     # status, storage, BCU-hours this month
-curl -s -o /dev/null -w '%{http_code}\n' https://<production-url>/
+aws amplifygen3 branch get --name source-upload -e production     # status, storage, BCU-hours this month
+curl -s -o /dev/null -w '%{http_code}\n' https://melton-quest.amplify.app/
 ```
 
 - `Backend.Status` is `READY` when healthy. `PAUSING`, `PAUSED`, `RESUMING` and `DELETING` are the other states.
@@ -79,4 +79,4 @@ Hosting compute or delivery paused:
 - Cache or pre-render pages. Content is fixed data, so most pages should be static.
 - Keep the daily AI cap low so server compute stays small.
 - Rate-limit bots. Do not block AI crawlers (competition rule).
-- Do not run preview builds without need: builds use the same 5 vCPU-hour pool.
+- Do not run extra builds without need: builds use the same 5 vCPU-hour pool.

@@ -29,7 +29,7 @@ Care: all ages, England and Wales. The script says "people in England and Wales"
 | 1:42 to 1:56 | Pie Trail: the map, click a stop (St Mary's church photo), the safety tip, the lesson unlocks. | "The Pie Trail is a map of real Melton places. Each stop unlocks a tip." |
 | 1:56 to 2:08 | Escape Room: a puzzle with the fake-sender clue, then the safe opening. | "The Escape Room turns those tips into puzzles, with no timer and no rush." |
 | 2:08 to 2:22 | Photo Check: upload a pork pie photo. Result: a collectable pork pie card with its facts. | "And Photo Check turns a photo of a pork pie into a collectable card." |
-| 2:22 to 2:40 | Closing slide, plain text, no logos: "AWS Amplify Hosting and Postgres (free Basic plan). Amazon Bedrock: Nova. AgentCore Runtime. Amazon Location Service." Then the site address, "Open source, Apache-2.0" and "Photos: see /credits". | "It runs on AWS Amplify's free plan, with Amazon Bedrock doing the language and the voice. It costs pennies a call. No sign-in, no adverts, and nothing about you is kept. Try it at the address on screen." |
+| 2:22 to 2:40 | Closing slide, plain text, no logos: "AWS Amplify Hosting and Postgres (free Basic plan). Amazon Bedrock: Nova. AgentCore Runtime. Amazon Location Service." Then the site address, melton-quest.amplify.app, "Open source, Apache-2.0" and "Photos: see /credits". | "It runs on AWS Amplify's free plan, with Amazon Bedrock doing the language and the voice. It costs pennies a call. No sign-in, no adverts, and nothing about you is kept. Try it at the address on screen." |
 
 Beats with more words (0:00 and 1:12) are read a little faster than 130 a minute. Time the read-through before recording.
 

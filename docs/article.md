@@ -33,7 +33,7 @@ For the call, the AgentCore guide "Get started with bidirectional streaming usin
 
 ## How it was built, and what I would change
 
-I worked in KiroCrew with the Kiro agent and the Amplify skill. I wrote requirements, design and tasks first and approved each before any code. After that, one pull request per task, with CI (lint, content check, tests, build) on each. Helper agents ran in parallel on separate branches, and I tried each finished part on the preview before it counted.
+I worked in KiroCrew with the Kiro agent and the Amplify skill. I wrote requirements, design and tasks first and approved each before any code. After that, one pull request per task, with CI (lint, content check, tests, build) on each. Helper agents ran in parallel on separate branches, and I tried each finished part on a preview site before it counted.
 
 What went wrong:
 
@@ -57,7 +57,17 @@ The app is on the Amplify Basic plan, which is free. At an allowance limit Ampli
 | Debrief after a call (Nova 2 Lite) | about $0.001 |
 | Map tiles, about 2,000 views | about $2.40, up to $8 (assumed 30 to 100 tiles a view, not yet measured) |
 
-Caps per day for the whole app: 20 calls, 200 photo checks and 200 message checks, with per-visitor limits as well. An AWS Budget warns at $10 and $25 for the app, and at $50 steps up to $500 for the account. I have not yet seen a real bill for the live app, and the Check a Message cost is not measured.
+Caps per day for the whole app: 20 calls, 200 photo checks and 200 message checks, with per-visitor limits as well. An AWS Budget warns at $10 and $25 for the app, and at $50 steps up to $500 for the account. The first real numbers, read on 16 December from AWS Budgets and Cost Explorer, are early and a small sample: almost no visitors yet, mostly my own building and testing.
+
+| Item | USD, 1 to 16 December |
+|---|---|
+| Amazon Bedrock (Nova) | 3.83 |
+| Amazon Bedrock AgentCore | 4.97 |
+| Amazon Location Service | under 0.01 |
+| App budget (tag `project=melton-quest`) | 0.02 of 25 |
+| Services budget (Amplify, Bedrock, Location) | 3.84 of 25, forecast 22.34 |
+
+These are gross, before AWS credits. The figures cover my whole personal account, so they are an upper bound for the app. The forecast is a straight line from building week, not from judging traffic. The Check a Message cost per use is still not measured.
 
 ## Category: #social-good
 
@@ -65,6 +75,6 @@ Scams hurt confidence as well as money. Melton Quest is practice, in plain words
 
 ## Links
 
-- Live app: {{LIVE_URL}}
+- Live app: [https://melton-quest.amplify.app](https://melton-quest.amplify.app)
 - Code (Apache-2.0): https://github.com/markjamesross/melton-quest
 - Demo video: {{VIDEO_URL}}

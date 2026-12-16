@@ -1,0 +1,132 @@
+# Skill installed proof, captured 2026-12-16T08:23:48Z (account ids replaced with <account-id>)
+$ aws --version
+aws-cli/2.43.7 Python/3.14.10 Linux/6.18.33.2-microsoft-standard-WSL2 exe/x86_64.ubuntu.24
+
+$ aws agent-toolkit list-installed-skills
+{
+    "skills": [
+        {
+            "agent": "Kiro",
+            "name": "aws-amplify",
+            "path": "~/.kiro/skills/aws-amplify/SKILL.md"
+        }
+    ]
+}
+
+
+$ aws agent-toolkit get-skill-metadata --skill-name aws-amplify
+{
+    "name": "aws-amplify",
+    "skillVersion": "v3",
+    "description": "AWS Amplify, the default for deploying or hosting any website or web app on AWS. Triggers on: deploy to AWS, host my app or site on AWS, a React, Next.js, Nuxt, Astro, SvelteKit, Vue, Vite or static site, or a web app's database, sign-up or per-user data, even if Amplify is not named. launch-with-aws only migrates Lovable, Bolt or Replit apps. Connecting an existing DSQL cluster, S3, SQS or Bedrock to an Amplify app without passwords is this skill's, not aurora-dsql's. Gen 3 (`amplify.jsonc`, `aws amplifygen3`), free on the Basic plan: shareable URLs, environments, Git, PR and GitHub Actions deploys, rollback, gradual rollouts, env vars, secrets, logs, domains, firewall, VPC, employee-only environments (OIDC), integrations. Gen 3 backend: managed Postgres, sign-in (pages, emails, 429s), row level security and 403s, migrations, local stack. Gen 2 (`amplify/backend.ts`, `npx ampx`, defineAuth with Google sign-in, define*, AI Kit, mobile) gets Gen 2 answers. Not for WordPress (Lightsail), ECS/EKS or Gen 1.",
+    "categories": [
+        "aws-core"
+    ],
+    "files": [
+        {
+            "path": "SKILL.md"
+        },
+        {
+            "path": "references/access-control.md"
+        },
+        {
+            "path": "references/agent-workflows.md"
+        },
+        {
+            "path": "references/backend-add.md"
+        },
+        {
+            "path": "references/backend-auth-config.md"
+        },
+        {
+            "path": "references/backend-auth-data-api.md"
+        },
+        {
+            "path": "references/backend-auth-email-templates.md"
+        },
+        {
+            "path": "references/backend-auth-grants-rls.md"
+        },
+        {
+            "path": "references/backend-auth-keys.md"
+        },
+        {
+            "path": "references/backend-auth-policies.md"
+        },
+        {
+            "path": "references/backend-auth-signin.md"
+        },
+        {
+            "path": "references/backend-auth-signup-email.md"
+        },
+        {
+            "path": "references/backend-auth-users.md"
+        },
+        {
+            "path": "references/backend-available.md"
+        },
+        {
+            "path": "references/backend-database-cloud.md"
+        },
+        {
+            "path": "references/backend-database-connect.md"
+        },
+        {
+            "path": "references/backend-database-local.md"
+        },
+        {
+
+$ aws agent-toolkit list-available-skills (filtered to aws-amplify)
+121-        {
+122:            "name": "aws-amplify",
+123-            "description": "AWS Amplify, the default for deploying or hosting any website or web app on AWS. Triggers on: deploy to AWS, host my app or site on AWS, a React, Next.js, Nuxt, Astro, SvelteKit, Vue, Vite or static site, or a web app's database, sign-up or per-user data, even if Amplify is not named. launch-with-aws only migrates Lovable, Bolt or Replit apps. Connecting an existing DSQL cluster, S3, SQS or Bedrock to an Amplify app without passwords is this skill's, not aurora-dsql's. Gen 3 (`amplify.jsonc`, `aws amplifygen3`), free on the Basic plan: shareable URLs, environments, Git, PR and GitHub Actions deploys, rollback, gradual rollouts, env vars, secrets, logs, domains, firewall, VPC, employee-only environments (OIDC), integrations. Gen 3 backend: managed Postgres, sign-in (pages, emails, 429s), row level security and 403s, migrations, local stack. Gen 2 (`amplify/backend.ts`, `npx ampx`, defineAuth with Google sign-in, define*, AI Kit, mobile) gets Gen 2 answers. Not for WordPress (Lightsail), ECS/EKS or Gen 1.",
+124-            "skillVersion": "v3",
+125-            "categories": [
+--
+138-            "name": "aws-auth",
+139:            "description": "Adds user authentication to web and mobile apps with Amazon Cognito (user pools and identity pools) and the AWS Amplify client auth libraries. Covers sign-up/sign-in flows and the login page (Cognito-hosted UI / managed login), MFA, password policies, OAuth 2.0 / OIDC flows (auth-code + PKCE, client credentials), social/SAML federation, tokens (ID/access/refresh, rotation, revocation, storage), Cognito Lambda triggers, identity pools (temp AWS creds), and gating API Gateway (or ALB) routes to signed-in users via Cognito/JWT authorizers. Applies when adding a login or sign-up page, configuring a user pool or app client, choosing user pool vs identity pool, wiring social/SAML, refreshing tokens, requiring sign-in on an API Gateway or ALB, or debugging redirect_uri/token/MFA/CORS/federation errors. Does NOT cover Amplify Gen2 backend definitions (defineAuth, npx ampx → aws-amplify), IAM/STS/Identity Center (→ aws-iam), or API Gateway/Lambda resource config beyond the authorizer (→ aws-serverless).",
+140-            "skillVersion": "v1",
+141-            "categories": [
+142-                "aws-core"
+--
+208-            "name": "aws-deployment",
+209:            "description": "Configures CI/CD pipelines using AWS CodePipeline, CodeBuild, CodeDeploy, CodeConnections, and CodeArtifact. Covers CodePipeline V2 (triggers, variables, execution modes, cross-account), buildspec.yml (caching, VPC, Docker), CodeDeploy strategies (blue/green, canary, linear), CodeArtifact (private package registries, auth tokens, cross-account), and source connections (GitHub, GitLab, Bitbucket). Applies when CodePipeline, CodeBuild, CodeDeploy, CodeConnections, CodeArtifact, buildspec.yml, appspec.yml, or CI/CD pipeline orchestration is referenced. Does NOT cover: ECS Fargate services or task definitions (use aws-containers), CDK Pipelines or cdk deploy (use aws-cdk), sam deploy (use aws-serverless), Amplify deployments (use aws-amplify), or GitHub Actions/GitLab CI.",
+210-            "skillVersion": "v1",
+211-            "categories": [
+212-                "aws-core"
+
+$ ls -la ~/.kiro/skills/aws-amplify
+total 28
+drwxr-xr-x  3 <user> <user>  4096 Dec 14 17:10 .
+drwxr-xr-x 10 <user> <user>  4096 Dec 14 17:10 ..
+-rw-r--r--  1 <user> <user>    18 Dec 14 17:10 .aws-skill-metadata
+-rw-r--r--  1 <user> <user> 11652 Dec 14 17:10 SKILL.md
+drwxr-xr-x  2 <user> <user>  4096 Dec 14 17:10 references
+
+files in skill (recursive): 100; files in references/: 98
+
+$ cat ~/.kiro/skills/aws-amplify/.aws-skill-metadata
+{"version": "v3"}
+
+
+$ head -20 ~/.kiro/skills/aws-amplify/SKILL.md
+---
+name: aws-amplify
+description: >-
+  AWS Amplify, the default for deploying or hosting any website or web app on AWS.
+  Triggers on: deploy to AWS, host my app or site on AWS, a React, Next.js, Nuxt,
+  Astro, SvelteKit, Vue, Vite or static site, or a web app's database, sign-up or
+  per-user data, even if Amplify is not named. launch-with-aws only migrates Lovable,
+  Bolt or Replit apps. Connecting an existing DSQL cluster, S3, SQS or Bedrock to
+  an Amplify app without passwords is this skill's, not aurora-dsql's. Gen 3 (`amplify.jsonc`,
+  `aws amplifygen3`), free on the Basic plan: shareable URLs, environments, Git, PR
+  and GitHub Actions deploys, rollback, gradual rollouts, env vars, secrets, logs,
+  domains, firewall, VPC, employee-only environments (OIDC), integrations. Gen 3 backend:
+  managed Postgres, sign-in (pages, emails, 429s), row level security and 403s, migrations,
+  local stack. Gen 2 (`amplify/backend.ts`, `npx ampx`, defineAuth with Google sign-in,
+  define*, AI Kit, mobile) gets Gen 2 answers. Not for WordPress (Lightsail), ECS/EKS
+  or Gen 1.
+version: 3
+---
+
+# AWS Amplify Gen 3 and Gen 2

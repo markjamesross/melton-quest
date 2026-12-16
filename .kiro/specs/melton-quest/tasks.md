@@ -38,7 +38,7 @@ Nothing is built until the owner approves this file.
 | T1.3 | Plain error and retry component, privacy note, no sign-in anywhere | R1, R2, R18 | A forced failure shows a kind message |
 | T1.4 | Content check script: lists every fact without a source, every real brand name, and every line above reading age 11 | R5, R7d, R7e | Script runs in CI |
 
-## Phase 2: Phish Pie Shop (days 5 to 11)
+## Phase 2: Pie Shop (days 5 to 11)
 
 | ID | Task | Reqs | Done when |
 |---|---|---|---|

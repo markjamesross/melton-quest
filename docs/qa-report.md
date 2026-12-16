@@ -72,13 +72,13 @@ JavaScript off (Chromium with scripting disabled): `/`, `/shop`, `/trail`, `/pho
 First 60 seconds at 1440 x 900, from the preview site:
 1. Home loads in about 0.3 s (load event), about 1 s with all images. A big photo of the Melton Market Place, then "Welcome", one short paragraph, a "Read this aloud" button, then six cards for the parts. Before the banner change the part cards were below the first screen on a laptop; now they start higher.
 2. Pie Shop: the start screen has a photo, a clear "Choose a level", and each level says what it is and whether it is finished. Level 1 is a message, then Real or Scam, then feedback with a rule to remember. Clear, kind, no timer.
-3. Pie Trail: six stops with photos, a map if the key is set, "Unlocked" and "Locked" labels.
+3. Pie Trail: six stops with photos, a map if the key is set, "✓ Unlocked" and "Tap I'm here to unlock" labels.
 4. Escape Room, Photo Check, Check a Message, Practice Call, My Cards all open with a heading and one sentence of what they do.
 Page loads, all pages, preview, server response only: 34 to 188 ms. Nothing slow found. The largest file is the map worker (525 KB), loaded only on `/trail`.
 
 Dead ends and confusing words (not all fixed; owner decision where marked):
-- "Phish Pie Shop" is a pun on "phishing". A first-time judge may not get it. Owner decision. The home page does say "a friendly game about spotting scams".
-- Trail stops carry an "Unlocked" or "Locked" badge. A judge may read "Locked" as unreadable. This was not tested with a real first-time user; owner decision whether to reword.
+- The old name "Phish Pie Shop" was a pun on "phishing" that a first-time judge might miss. It is now "The Pie Shop: Spot the Scam".
+- Trail stops now carry "✓ Unlocked" or "Tap I'm here to unlock" (the "Locked" badge was removed). Not tested with a real first-time user.
 - Photo Check and the call page need a camera or microphone. Judges on a desktop without one see a "choose a photo" file picker and a "Practise by typing instead" button. Both work. No dead end found.
 - Check a Message and Photo Check depend on the live model. If the daily limit is used up the page says "come back tomorrow" and shows the Age UK number. A judge testing late could see this. Not a bug.
 - No broken images (15 of 15 load). Every photo has its credit line.
@@ -112,4 +112,4 @@ Facts checked by reading the pages on 2026-12-16:
 | Help `help-tv-licence` | Rewritten from the page text (scam channels, genuine sender addresses, report to report@phishing.gov.uk, 159) and set `verified: true`. The "have not yet checked" line is gone. | https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/tv-licence-scams/ |
 | Help `help-safe-account`, call `bank-safe-account`, message `safe-account-text` | No page read uses the words "safe account" (Age UK phone scams, FCA, Stop Scams UK, Citizens Advice, NCSC; Which?, MoneyHelper, UK Finance and Take Five did not return readable text). The claim "your bank will never ask you to move money" was therefore **reworded**. The help item now says what Age UK does say (your bank would never ask for your PIN or send a courier; hang up, pause, ring 159 or the number on your bank card) and is `verified: true` on that basis. The call stays `verified: false` with a note. | https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/ |
 
-Other changes: `package.json` has `"license": "Apache-2.0"` (matches `LICENSE`). The player-facing name is now "The Pie Shop: Spot the Scam" (page title and heading; ids, routes and the "Pie Shop" nav label are unchanged). The trail badge reads "✓ Unlocked" or "Tap I'm here to unlock", so it does not rely on colour. Not changed (outside this task's files): README and spec files still say "Phish Pie Shop".
+Other changes: `package.json` has `"license": "Apache-2.0"` (matches `LICENSE`). The player-facing name is now "The Pie Shop: Spot the Scam" (page title and heading; ids, routes and the "Pie Shop" nav label are unchanged). The trail badge reads "✓ Unlocked" or "Tap I'm here to unlock", so it does not rely on colour. README and spec files now use the new name.

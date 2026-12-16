@@ -7,7 +7,7 @@ export interface Source {
   url: string;
 }
 
-/** One message in the Phish Pie Shop game (content/messages.json). */
+/** One message in the Pie Shop game (content/messages.json). */
 export interface GameMessage {
   id: string;
   level: Level;

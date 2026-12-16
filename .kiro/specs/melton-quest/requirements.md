@@ -18,7 +18,7 @@ Every lesson, message and clue shall suit a UK person aged 60+. Plain words, fam
 
 | Part | Role | Priority |
 |---|---|---|
-| Phish Pie Shop | Core game. Run a fake pie shop and handle scam messages. | Must |
+| The Pie Shop: Spot the Scam | Core game. Run a fake pie shop and handle scam messages. | Must |
 | Pie Trail | Map trail of stops. Each stop unlocks a scam lesson. | Must |
 | Photo Check | Photo a pie or Stilton. AI says if it matches the PGI rules. | Must |
 | Escape Room | One room, local-history clues, with scam-spotting puzzles. | Must |
@@ -32,7 +32,7 @@ Every lesson, message and clue shall suit a UK person aged 60+. Plain words, fam
 - R1. The app shall have no sign-in. Anyone can play at once. (RULE: ship gate)
 - R2. The app shall collect no personal data.
 
-### Phish Pie Shop
+### The Pie Shop: Spot the Scam
 - R3. When a game starts, the app shall show a fake shop and a stream of messages (email, text, call script).
 - R4. When a player marks a message safe or scam, the app shall say if they were right and why, in plain words.
 - R5. The app shall use made-up brands only. No real banks, couriers, pie makers or logos.

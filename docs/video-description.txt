@@ -1,7 +1,7 @@
 #AWSAmplifyCompetition
 
 Melton Quest is a free, friendly scam-safety game for people aged 60 and over, set in Melton Mowbray. I built it for my mum, June, for the AWS Amplify your Ideas Competition (#social-good).
-It has a practice scam call with live captions, a check for suspicious messages, a pie shop quiz, a town trail, an escape room and a food photo check. No sign-in, nothing about the player is kept.
+It has a practice scam call with live captions, a check for suspicious messages, a pie shop quiz (The Pie Shop: Spot the Scam), a town trail, an escape room and a food photo check that asks "Is this a pork pie?" when it is not sure. It does miss some foods. No sign-in, nothing about the player is kept.
 
 Live app: https://melton-quest.amplify.app
 Code (Apache-2.0): https://github.com/markjamesross/melton-quest

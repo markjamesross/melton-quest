@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Photo from "@/components/Photo";
 import Trail from "@/components/trail/Trail";
+import WhyWalk from "@/components/trail/WhyWalk";
+import { describeDistance, distanceMetres } from "@/components/trail/geo";
 import stopsFile from "@/content/stops.json";
 import type { StopsFile } from "@/lib/types/stops";
 
@@ -8,6 +10,10 @@ export const metadata: Metadata = { title: "Pie Trail | Melton Quest" };
 
 export default function Page() {
   const { stops } = stopsFile as StopsFile;
+  const ordered = [...stops].sort((a, b) => a.order - b.order);
+  let metres = 0;
+  for (let i = 1; i < ordered.length; i++) metres += distanceMetres(ordered[i - 1], ordered[i]);
+  const routeText = `The trail has ${ordered.length} stops. From the first stop to the last is about ${describeDistance(metres)}, measured in straight lines. The streets may add a little.`;
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6">
       <header className="grid items-center gap-4 md:grid-cols-2">
@@ -25,6 +31,7 @@ export default function Page() {
         </div>
         <Photo id="scenes/trail" shape="banner" priority />
       </header>
+      <WhyWalk routeText={routeText} />
       <div className="mt-8">
         <Trail stops={stops} />
       </div>

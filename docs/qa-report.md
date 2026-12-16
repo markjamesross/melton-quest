@@ -100,3 +100,16 @@ The UI never shows the `unverified` lists or `unverifiedNote` text. Items marked
 - axe was run in Chromium only.
 - Real screen reader (VoiceOver, NVDA, TalkBack) was not used. The live regions (`aria-live="polite"`) and focus moves were checked in code and by focus tracking only.
 - Colour contrast was checked by axe on every page state it could reach signed out. Result screens of Check a Message, Photo Check and the live call need the paid services and were not run through axe in this pass.
+
+## Follow-up (2026-12-16): facts, name, badge, licence
+Facts checked by reading the pages on 2026-12-16:
+
+| Item | Result | Source |
+|---|---|---|
+| Stop `swan-porch`: red paint found on the back of the carved swan in 1988 | Verified. The article says the paint was found when the old Swan Porch fell down. Wording kept, now "traces of red paint were found". | https://en.wikipedia.org/wiki/Henry_Beresford,_3rd_Marquess_of_Waterford |
+| Stop `st-marys-church`: largest parish church in Leicestershire; 13th to 15th century; Norman windows from 1170; 2017 work | Verified. | https://en.wikipedia.org/wiki/St_Mary's_Church,_Melton_Mowbray |
+| Stop `st-marys-church`: street name | Verified as Church Street, Melton Mowbray, LE13 0PN. Postcode added to the address. | OpenStreetMap way 73451393 via Nominatim: https://www.openstreetmap.org/way/73451393 |
+| Help `help-tv-licence` | Rewritten from the page text (scam channels, genuine sender addresses, report to report@phishing.gov.uk, 159) and set `verified: true`. The "have not yet checked" line is gone. | https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/tv-licence-scams/ |
+| Help `help-safe-account`, call `bank-safe-account`, message `safe-account-text` | No page read uses the words "safe account" (Age UK phone scams, FCA, Stop Scams UK, Citizens Advice, NCSC; Which?, MoneyHelper, UK Finance and Take Five did not return readable text). The claim "your bank will never ask you to move money" was therefore **reworded**. The help item now says what Age UK does say (your bank would never ask for your PIN or send a courier; hang up, pause, ring 159 or the number on your bank card) and is `verified: true` on that basis. The call stays `verified: false` with a note. | https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/ |
+
+Other changes: `package.json` has `"license": "Apache-2.0"` (matches `LICENSE`). The player-facing name is now "The Pie Shop: Spot the Scam" (page title and heading; ids, routes and the "Pie Shop" nav label are unchanged). The trail badge reads "✓ Unlocked" or "Tap I'm here to unlock", so it does not rely on colour. Not changed (outside this task's files): README and spec files still say "Phish Pie Shop".

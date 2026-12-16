@@ -921,9 +921,9 @@
       "Says your account is at risk"
     ],
     "impersonates": "your bank",
-    "lesson": "Banks do not ask you to hide things from branch staff. A 'Protect' or 'safe' account is where thieves keep your money.",
+    "lesson": "A message that tells you to keep a secret from your branch is a warning sign. Do not move savings because of a message or call.",
     "comparison": "A bank manager who tells you to sneak out the back door.",
-    "rule": "No bank asks you to keep a secret. Ring 159.",
+    "rule": "Do not move money because of a message. Ring 159, or the number on your bank card.",
     "help": [
       "help-159",
       "help-safe-account"

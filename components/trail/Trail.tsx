@@ -165,7 +165,7 @@ export default function Trail({ stops }: { stops: Stop[] }) {
                         isOpen ? "border-accent text-accent" : "border-border"
                       }`}
                     >
-                      {isOpen ? "Unlocked" : "Locked"}
+                      {isOpen ? "✓ Unlocked" : "Tap I'm here to unlock"}
                     </span>
                   </p>
                   <button

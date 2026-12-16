@@ -9,7 +9,7 @@
       "lon": -0.88663,
       "radiusMetres": 60,
       "story": "In 1837 a rowdy hunting party came to Melton late at night. The Marquess of Waterford found a pot of red paint and painted the town's carved swan sign, and other buildings, red. He was fined £100. People say this is where \"painting the town red\" began.",
-      "funFact": "When the old porch fell down in 1988, workers found traces of red paint on the back of the carved swan.",
+      "funFact": "When the old Swan Porch fell down in 1988, traces of red paint were found on the back of the carved swan.",
       "lessonId": "fee-text",
       "lesson": {
         "title": "The small fee text",
@@ -26,7 +26,7 @@
       "verified": false,
       "unverified": [
         "Exact point is an estimate (about 10 m). It sits between The Grapes (OpenStreetMap node 3751947450, 52.76423, -0.88672) and the Wikimedia Commons photographer position (52.76434, -0.88652). The Swan is not in OpenStreetMap. Check on site.",
-        "Whether the Swan Porch of today is the same building as the 1837 Swan Inn: the Royal Mile guide and Wikipedia describe it that way, and the owner confirms it.",
+        "The 1988 red paint on the carved swan is stated on the Wikipedia article for the 3rd Marquess of Waterford (read 2026-12-16). Whether the Swan Porch of today is the same building as the 1837 Swan Inn: the Royal Mile guide and Wikipedia describe it that way, and the owner confirms it.",
         "Access (steps, kerbs) not checked."
       ]
     },
@@ -131,7 +131,7 @@
       "id": "st-marys-church",
       "order": 6,
       "name": "St Mary's Church",
-      "address": "Church Street, Melton Mowbray",
+      "address": "Church Street, Melton Mowbray, LE13 0PN",
       "lat": 52.7636,
       "lon": -0.8859,
       "radiusMetres": 70,
@@ -153,7 +153,7 @@
       ],
       "verified": false,
       "unverified": [
-        "Street name 'Church Street' comes from the Royal Mile guide route only; no postcode given.",
+        "Street name and postcode LE13 0PN read from OpenStreetMap (Nominatim) for way 73451393 on 2026-12-16. Wikipedia's 'largest parish church in Leicestershire' wording read the same day.",
         "Church's own website not read.",
         "Specific step-free entrances not checked."
       ]

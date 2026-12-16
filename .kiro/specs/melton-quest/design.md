@@ -37,7 +37,7 @@ Browser (laptop or phone)
 | Page | What it does | Reqs |
 |---|---|---|
 | Home | Welcome, 4 parts, text size and read-aloud switch | R1, R2, R7g, R17 |
-| Phish Pie Shop | 4 levels, 20+ messages. Mark each safe or scam. Kind feedback, red flags, UK comparison, one rule. | R3 to R7g |
+| Pie Shop | 4 levels, 20+ messages. Mark each safe or scam. Kind feedback, red flags, UK comparison, one rule. | R3 to R7g |
 | Pie Trail | Map with 6 real landmarks (section 3a). "I'm here" button. Optional location check, never stored. | R8 to R10 |
 | Escape Room | One room, 5+ puzzles, 3+ teach a scam skill, one is the cattle market guess | R15, R16 |
 | Photo Check | Pick or take a photo, get a card | R11 to R14 |
@@ -120,7 +120,7 @@ LICENSE (Apache-2.0), README.md
 
 1. Spike (day 1): install the Amplify skill, deploy "hello" to `production`, call Bedrock from the server route, confirm the public URL works signed out.
 2. Shell: layout, text size, read aloud, desktop and phone.
-3. Phish Pie Shop (the core).
+3. Pie Shop (the core).
 4. Photo Check and cards, with caps and budgets.
 5. Pie Trail.
 6. Escape Room.

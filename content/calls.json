@@ -40,8 +40,8 @@
       "tactics": [
         "The caller sounded like your bank. Scammers pick calm, official voices so you trust them.",
         "He said your money was in danger. Fear makes people act before they think.",
-        "He pushed you to act now and not to hang up. A real bank will let you take your time.",
-        "He told you to keep it secret from the branch. A real bank never asks for that."
+        "He pushed you to act now and not to hang up. Fraudsters create a sense of urgency so you cannot think. It is always OK to pause and hang up.",
+        "He told you to keep it secret from the branch. If anyone says that, hang up and check on 159 or the number on your bank card."
       ],
       "rule": "Do not move money because of a call. Hang up, then ring your bank on 159 or the number on your bank card."
     },

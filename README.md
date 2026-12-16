@@ -17,7 +17,7 @@ Melton Quest lets people practise in a safe place. Nothing is real: there is no 
 
 | Part | What it does |
 |---|---|
-| **Phish Pie Shop** (`/shop`) | June's shop inbox. Read messages and decide: real, or a scam? Each answer comes with the clues to look for and a one-line rule. There are 29 messages. |
+| **The Pie Shop: Spot the Scam** (`/shop`) | June's shop inbox. Read messages and decide: real, or a scam? Each answer comes with the clues to look for and a one-line rule. There are 29 messages. |
 | **Pie Trail** (`/trail`) | A walk through six real Melton Mowbray places on a map. Each stop has a short local story, a photo and one scam lesson. |
 | **Escape Room** (`/room`) | Six puzzles in an old shop room. Spot the fake email address, the odd link or the pushy request to open the door. |
 | **Photo Check** (`/photo-check`) | Take or upload a photo of a food from Melton's "Rural Capital of Food" range. An AI model says what it sees and, if it matches, you collect a Top Trumps style card (`/cards`) that you can compare with others. |

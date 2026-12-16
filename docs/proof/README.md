@@ -1,34 +1,47 @@
 # Proof for RULE-01: the AWS Agent Toolkit and the Amplify skill
 
-Rule: install the AWS Agent Toolkit with the AWS Amplify skill and use it to build the app. This page indexes the evidence. Account ids are replaced with `<account-id>`. No chat transcripts are included.
+Rule: install the AWS Agent Toolkit with the AWS Amplify skill and use it to build the app. This page indexes the evidence. Account ids are replaced with `<account-id>`. No whole chat transcripts are included, only short extracts.
 
-## 1. Skill install
-
-| Item | Evidence |
-|---|---|
-| Install command and output (2026-12-14) | [`t0-2-skill-install.txt`](t0-2-skill-install.txt). Command: `aws agent-toolkit add-skill --skill-name aws-amplify --agent kiro`. Output: `Installed aws-amplify (v3) to Kiro`. AWS CLI 2.43.7. |
-| Installed skill name and version | Name `aws-amplify` (from the skill's `SKILL.md`), version `v3` (from `~/.kiro/skills/aws-amplify/.aws-skill-metadata`, which reads `{"version": "v3"}`). |
-
-## 2. Amplify CLI outputs (`aws amplifygen3`)
+## Start here: the evidence files
 
 | File | What it shows |
 |---|---|
-| [`t0-3-first-deploy-preview.txt`](t0-3-first-deploy-preview.txt) | First deploy of the app to the `preview` environment |
-| [`t0-4-preview-deploy.txt`](t0-4-preview-deploy.txt) | Second preview deploy (answers 200) |
-| [`t0-9-backend-deploy.txt`](t0-9-backend-deploy.txt) | Amplify Postgres backend created from `amplify.jsonc`, first migration applied, `/health` answers 200 |
-| [`t0-8-budgets.txt`](t0-8-budgets.txt) | AWS Budgets set up for account and app spend (cost control, not an Amplify step) |
+| [`skill-installed.txt`](skill-installed.txt) | The skill is installed now: `aws agent-toolkit list-installed-skills` and `get-skill-metadata` output (version `v3`), the skill is in the available list, the skill folder (100 files, 98 in `references/`), `.aws-skill-metadata`, and the `SKILL.md` frontmatter. Captured 2026-12-16 |
+| [`t0-2-skill-install.txt`](t0-2-skill-install.txt) | The install itself on 2026-12-14: `aws agent-toolkit add-skill --skill-name aws-amplify --agent kiro` printed `Installed aws-amplify (v3) to Kiro`. AWS CLI 2.43.7 |
+| [`amplify-skill-use.md`](amplify-skill-use.md) | How the skill was used: Amplify files in the repo, a table of PRs against the skill reference file each followed, where the guidance shows in code and docs, and the production-needs-the-owner's-yes rule |
+| [`agent-session-extracts.md`](agent-session-extracts.md) | Short extracts from the agent's session record (dated, cleaned): the agent reading `SKILL.md` and reference files, then running `aws amplifygen3` commands |
+| [`t0-3-first-deploy-preview.txt`](t0-3-first-deploy-preview.txt), [`t0-4-preview-deploy.txt`](t0-4-preview-deploy.txt), [`t0-9-backend-deploy.txt`](t0-9-backend-deploy.txt) | Saved `aws amplifygen3` deploy outputs: first preview deploy, second preview deploy, and the Postgres backend with its first migration. [`t0-8-budgets.txt`](t0-8-budgets.txt) is AWS Budgets (cost control, not an Amplify step) |
 
-Later Amplify work (more migrations, `aws amplifygen3 local run`, resume runbook) is in the repository itself: [`migrations/`](../../migrations), [`amplify.jsonc`](../../amplify.jsonc), [`docs/resume.md`](../resume.md).
+Also in the repo: [`amplify.jsonc`](../../amplify.jsonc), [`migrations/`](../../migrations), [`docs/resume.md`](../resume.md), [`docs/architecture.md`](../architecture.md).
 
-## 3. How KiroCrew and the Amplify skill were used
+## How to verify
+
+On a machine with the skill installed:
+
+1. `aws agent-toolkit list-installed-skills` shows `aws-amplify` for Kiro.
+2. `aws agent-toolkit get-skill-metadata --skill-name aws-amplify` shows version `v3` and the file list.
+3. `ls ~/.kiro/skills/aws-amplify` and `ls ~/.kiro/skills/aws-amplify/references` show `SKILL.md` and the reference files cited in [`amplify-skill-use.md`](amplify-skill-use.md).
+4. Open [`amplify.jsonc`](../../amplify.jsonc) (the Gen 3 project file the skill describes) and [`migrations/`](../../migrations).
+5. `git log --oneline` on `main` shows one commit per agent pull request; the table below lists them with merge dates.
+6. `aws amplifygen3 app get --app melton-quest` shows the app. This needs access to the owner's AWS account, so judges cannot run it. The Monitor URLs in the `t0-*` deploy files are console links that also need the owner's sign-in.
+
+Judges can run steps 1 to 3 on their own machine to see what the skill is, but they cannot see the owner's install. The proof that it was installed and used here is the saved output, the commit history, and the session extracts.
+
+## What is not here, and what the owner can add
+
+- No screenshots yet. The owner can add, by hand: a screenshot of Kiro showing the `aws-amplify` skill loaded (or `list-installed-skills` in a terminal), and a screenshot of the Amplify console showing the `melton-quest` app and its `preview` and `production` environments. Remove account ids from any screenshot first.
+- The session extracts are from a local log, not a signed record.
+- No production deploy output is saved in this folder at the time of writing. Add it once the production deploy has run.
+
+## How KiroCrew and the Amplify skill were used
 
 - KiroCrew is the tool the owner works in. It runs the Kiro coding agent and can start helper agents for parallel tasks.
 - Specs came first ([`.kiro/specs/melton-quest/`](../../.kiro/specs/melton-quest)). The owner approved each before any build.
-- Every Amplify step was done by the Kiro agent with the `aws-amplify` skill loaded, using the `aws amplifygen3` CLI it describes: create the app, deploy the Next.js front end to Amplify Hosting, create the Postgres backend from `amplify.jsonc`, write and apply migrations (usage counters, pgvector lessons), run the local backend, and read plan limits for the resume runbook ([`docs/resume.md`](../resume.md) cites the skill's `backend-environments.md` reference).
-- Helper agents followed the same rule: the Amplify skill for Amplify steps, and no new service without an entry in the service register ([`docs/architecture.md`](../architecture.md)).
+- Amplify steps were done by the Kiro agent with the `aws-amplify` skill, using the `aws amplifygen3` CLI it describes: create the app, deploy the Next.js front end to Amplify Hosting, create the Postgres backend from `amplify.jsonc`, write and apply migrations, connect integrations, and read plan limits for the resume runbook.
+- Helper agents were told to follow the same rule: the Amplify skill for Amplify steps, and no new service without an entry in the service register ([`docs/architecture.md`](../architecture.md)). The session record in this repo's proof does not show each helper's own skill reads.
 - The agent worked on a branch and opened one pull request per task. CI (lint, content check, tests, build) ran on each. The owner tried finished parts on the live site before accepting them.
 
-## 4. Merged pull requests (agent-built)
+## Merged pull requests (agent-built)
 
 Generated on 2026-12-16 with `gh pr list --state merged --limit 100`. The full history is `git log` on `main`.
 
@@ -63,3 +76,5 @@ Generated on 2026-12-16 with `gh pr list --state merged --limit 100`. The full h
 | #27 | T8.0: live call spike, Plan A (AgentCore + Nova 2.5 Sonic) | 2026-12-15 |
 | #28 | Join up: menu, home tiles, architecture, video script, article outline (T10.1, T10.2) | 2026-12-15 |
 | #29 | T8.2-T8.5: Scam Call Practice page, text mode, debrief and limits | 2026-12-15 |
+| #30 | Final article, video script and video description (T7.1, T7.3) | 2026-12-16 |
+| #31 | Final README, proof index, licences, submission checklist | 2026-12-16 |

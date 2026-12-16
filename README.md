@@ -53,6 +53,12 @@ aws agent-toolkit add-skill --skill-name aws-amplify --agent kiro
 
 Every Amplify step (app creation, deploy, Postgres backend, migrations, local run, limits) was done by the Kiro coding agent following that skill, working inside KiroCrew. The proof is in [`docs/proof/`](docs/proof/README.md): the install output, the Amplify CLI deploy outputs, the installed skill name and version, and the list of pull requests the agent opened.
 
+### Proof of Agent Toolkit
+
+- Skill installed: [`docs/proof/skill-installed.txt`](docs/proof/skill-installed.txt) and [`docs/proof/t0-2-skill-install.txt`](docs/proof/t0-2-skill-install.txt)
+- Skill used: [`docs/proof/amplify-skill-use.md`](docs/proof/amplify-skill-use.md) (pull requests against the skill reference files) and [`docs/proof/agent-session-extracts.md`](docs/proof/agent-session-extracts.md) (dated extracts from the agent's session record)
+- Index and how to verify: [`docs/proof/README.md`](docs/proof/README.md)
+
 ## Run it yourself
 
 You need: Node 24, AWS CLI 2.43 or newer, and Docker (for the local Amplify backend). The steps below were followed from a fresh clone: `npm ci`, lint, content check, tests, build, `aws amplifygen3 local run`, all pages answering, and seeding.

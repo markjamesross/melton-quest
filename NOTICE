@@ -1,0 +1,28 @@
+Melton Quest
+Copyright 2026 the Melton Quest authors.
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party software
+--------------------
+This repository does not copy third-party source code into its own files. It
+uses the open-source libraries listed in package.json and agents/scam-caller/requirements.txt,
+which are installed by npm and pip and keep their own licences. A summary is in
+docs/licences.md. The ones that ask for attribution when distributed are:
+
+- MapLibre GL JS, Copyright MapLibre contributors, BSD-3-Clause.
+  https://github.com/maplibre/maplibre-gl-js
+  The build copies its web worker file (maplibre-gl-worker.mjs) to public/maplibre/
+  unchanged, and it carries its own licence header.
+- Next.js, React, Tailwind CSS: MIT.
+- AWS SDK for JavaScript, Vercel AI SDK, Amplify client libraries, Strands Agents: Apache-2.0.
+- caniuse-lite data: CC BY 4.0, Copyright Alexis Deveria, Browserslist contributors.
+- libvips (through the optional sharp image library): LGPL-3.0-or-later, used as a
+  separate shared library and not modified.
+
+Photographs
+-----------
+Photographs in public/images/ are from Wikimedia Commons under CC0, public domain,
+CC BY and CC BY-SA licences. They are not covered by the Apache-2.0 licence of the
+code. Author, licence and source for each are in docs/images.md, content/images.json
+and the /credits page.

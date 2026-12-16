@@ -15,7 +15,7 @@ export function withPhoneLinks(text: string): ReactNode[] {
     if (NOT_RINGABLE.has(num) || text[at - 1] === "£") continue;
     out.push(text.slice(last, at));
     out.push(
-      <a key={at} href={`tel:${num.replace(/\s/g, "")}`} className="font-semibold underline">
+      <a key={at} href={`tel:${num.replace(/\s/g, "")}`} className="inline-flex min-h-11 items-center font-semibold underline">
         {num}
       </a>,
     );

@@ -145,8 +145,12 @@ You said all parts are Must, so the order only decides what is finished first. P
 4. Atos ethics on the prize: closed.
 
 ## 10. Still to check
-- Test photo upload on a real iPhone and a real Android phone, including large photos.
-- Check Amazon Location Service tile prices and the API key limits in the spike.
+- Test photo upload on a real iPhone and a real Android phone, including large photos. (Open.)
+- Check Amazon Location Service tile prices and the API key limits in the spike. (Open.)
+- Accessibility (T6.1): axe on every page at 1440 and 390 px, Normal and Extra large text, plus a 44 px tap-target check: 0 violations after fixes. Keyboard walkthrough of Pie Shop level 1, Check a Message and the call page done in Chromium. Done, see `docs/qa-report.md`.
+- Signed-out smoke test (T6.5): `scripts/smoke.mjs` run on the preview site. Done. The `/room` server HTML fix needs a redeploy before the script passes fully.
+- Firefox checked. WebKit could not start on the test machine: not tested. (Open.)
+- Still open: a real screen reader pass (VoiceOver, TalkBack), a listen to Read aloud on a real device, colour contrast of the Check a Message, Photo Check and live-call result screens, and the unverified items listed in `docs/qa-report.md`.
 
 ## 11. Scam Call Practice (added 2026-12-15)
 

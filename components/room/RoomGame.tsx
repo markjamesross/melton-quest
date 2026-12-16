@@ -30,12 +30,22 @@ export default function RoomGame({ data }: { data: PuzzlesFile }) {
   }, [openId]);
 
   if (!hydrated) {
-    return <main className="mx-auto max-w-3xl p-6">Loading the room…</main>;
+    // Shown before the page wakes up, and when JavaScript is off, so the page is never blank.
+    return (
+      <div className="mx-auto max-w-3xl space-y-5 p-4 md:p-8">
+        <Photo id="scenes/room" shape="banner" priority />
+        <h1 className="text-3xl font-bold md:text-4xl">{room.title}</h1>
+        <p className="text-xl">{room.intro}</p>
+        <noscript>
+          <p className="text-xl font-semibold">The escape room needs JavaScript switched on in your browser.</p>
+        </noscript>
+      </div>
+    );
   }
 
   if (!progress.started) {
     return (
-      <main className="mx-auto max-w-3xl space-y-5 p-4 md:p-8">
+      <div className="mx-auto max-w-3xl space-y-5 p-4 md:p-8">
         <Photo id="scenes/room" shape="banner" priority />
         <h1 className="text-3xl font-bold md:text-4xl">{room.title}</h1>
         <p className="text-xl">{room.intro}</p>
@@ -48,14 +58,14 @@ export default function RoomGame({ data }: { data: PuzzlesFile }) {
         >
           Start
         </button>
-      </main>
+      </div>
     );
   }
 
   if (progress.finished) {
     const lessons = sorted.filter((p) => p.teachesScam && p.scamLesson);
     return (
-      <main className="mx-auto max-w-3xl space-y-5 p-4 md:p-8">
+      <div className="mx-auto max-w-3xl space-y-5 p-4 md:p-8">
         <h1 className="text-3xl font-bold md:text-4xl">The safe is open!</h1>
         <SafeSvg digits={room.safeCode.split("")} open className="mx-auto w-72 max-w-full" />
         <p className="text-xl">{room.finish}</p>
@@ -80,7 +90,7 @@ export default function RoomGame({ data }: { data: PuzzlesFile }) {
         >
           Play again
         </button>
-      </main>
+      </div>
     );
   }
 
@@ -103,7 +113,7 @@ export default function RoomGame({ data }: { data: PuzzlesFile }) {
   }
 
   return (
-    <main className="mx-auto max-w-4xl space-y-5 p-4 md:p-8">
+    <div className="mx-auto max-w-4xl space-y-5 p-4 md:p-8">
       <h1 className="text-3xl font-bold">{room.title}</h1>
       <p className="text-lg" aria-live="polite">
         {solvedCount} of {sorted.length} puzzles solved. No clock, take your time.
@@ -175,6 +185,6 @@ export default function RoomGame({ data }: { data: PuzzlesFile }) {
           </ul>
         </>
       )}
-    </main>
+    </div>
   );
 }

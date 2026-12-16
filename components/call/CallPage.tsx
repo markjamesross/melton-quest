@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Photo from "@/components/Photo";
+import ReadAloud from "@/components/ReadAloud";
 import Debrief, { type DebriefData } from "./Debrief";
 import Handset from "./Handset";
 import { queueAudio, toBase64, WORKLET } from "./audio";
@@ -61,6 +62,8 @@ export default function CallPage({ calls }: { calls: CallInfo[] }) {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const callRef = useRef<CallInfo | null>(null);
   const finishing = useRef(false);
+  const movedOnce = useRef(false);
+  const wrap = useRef<HTMLDivElement>(null);
   const captionsEnd = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -301,6 +304,21 @@ export default function CallPage({ calls }: { calls: CallInfo[] }) {
     }
   }
 
+  // When the screen changes, the button that was pressed is gone and keyboard focus would fall to the top of the page.
+  // Move it to the new screen's heading instead. Not on the first render.
+  useEffect(() => {
+    if (!movedOnce.current) {
+      movedOnce.current = true;
+      return;
+    }
+    const h = wrap.current?.querySelector<HTMLElement>("section h2, section h1, section[aria-label=\"Your call\"]");
+    if (h) {
+      h.tabIndex = -1;
+      h.classList.add("focus:outline-4", "focus:outline-offset-2", "focus:outline-accent");
+      h.focus();
+    }
+  }, [phase.kind]);
+
   function reset() {
     transcript.current = [];
     setLines([]);
@@ -310,7 +328,7 @@ export default function CallPage({ calls }: { calls: CallInfo[] }) {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div ref={wrap} className="mx-auto max-w-2xl space-y-6">
       <header className="overflow-hidden rounded-2xl border-2 border-border bg-surface">
         <Photo id="scenes/room" shape="banner" className="[&_img]:w-full [&_img]:object-cover" />
         <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-start sm:gap-4">
@@ -320,6 +338,9 @@ export default function CallPage({ calls }: { calls: CallInfo[] }) {
             <p className="mt-2 text-xl">
               Answer a pretend scam call and find out how it feels. Nobody is hurt and nothing is kept.
             </p>
+            <div className="mt-3">
+              <ReadAloud text="Practice scam call. Answer a pretend scam call and find out how it feels. Nobody is hurt and nothing is kept." />
+            </div>
           </div>
         </div>
       </header>

@@ -51,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="border-b-4 border-accent bg-surface">
           <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <Link href="/" className="inline-flex items-center text-3xl font-bold text-accent">
+              <Link href="/" className="inline-flex min-h-11 items-center text-3xl font-bold text-accent">
                 Melton Quest
               </Link>
               <TextSizeControl />
@@ -78,12 +78,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="border-t-4 border-accent bg-surface">
           <div className="mx-auto max-w-5xl px-4 py-6">
             <p>
-              <Link href="/privacy" className="inline-flex items-center font-semibold text-accent underline underline-offset-4">
+              <Link href="/privacy" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
                 Privacy: we keep nothing about you
               </Link>
             </p>
             <p className="mt-2">
-              <Link href="/credits" className="inline-flex items-center font-semibold text-accent underline underline-offset-4">
+              <Link href="/credits" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
                 Photo credits
               </Link>
             </p>

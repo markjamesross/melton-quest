@@ -1,0 +1,354 @@
+[
+ {
+  "file": "00.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/77/Pork_pie_on_plate.jpg",
+  "title": "Pork pie on plate.jpg",
+  "expected": "pork-pie",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pork_pie_on_plate.jpg"
+ },
+ {
+  "file": "01.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/-2021-07-05_Melton_Mowbray_Pork_Pie%2C_Trimingham.JPG/1280px--2021-07-05_Melton_Mowbray_Pork_Pie%2C_Trimingham.JPG",
+  "title": "-2021-07-05 Melton Mowbray Pork Pie, Trimingham.JPG",
+  "expected": "pork-pie",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:-2021-07-05_Melton_Mowbray_Pork_Pie,_Trimingham.JPG"
+ },
+ {
+  "file": "02.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Melton_Mowbray_pork_pie.jpg",
+  "title": "Melton Mowbray pork pie.jpg",
+  "expected": "pork-pie",
+  "licence": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Melton_Mowbray_pork_pie.jpg"
+ },
+ {
+  "file": "03.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/-2021-11-10_Melton_Mowbray_pork_pie%2C_Trimingham%2C_Norfolk.JPG/1280px--2021-11-10_Melton_Mowbray_pork_pie%2C_Trimingham%2C_Norfolk.JPG",
+  "title": "-2021-11-10 Melton Mowbray pork pie, Trimingham, Norfolk.JPG",
+  "expected": "pork-pie",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:-2021-11-10_Melton_Mowbray_pork_pie,_Trimingham,_Norfolk.JPG"
+ },
+ {
+  "file": "04.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/-2021-11-10_Halfed_Melton_Mowbray_pork_pie%2C_Trimingham%2C_Norfolk.JPG/1280px--2021-11-10_Halfed_Melton_Mowbray_pork_pie%2C_Trimingham%2C_Norfolk.JPG",
+  "title": "-2021-11-10 Halfed Melton Mowbray pork pie, Trimingham, Norfolk.JPG",
+  "expected": "pork-pie",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:-2021-11-10_Halfed_Melton_Mowbray_pork_pie,_Trimingham,_Norfolk.JPG"
+ },
+ {
+  "file": "05.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Large_British_Pork_Pie.jpg/1280px-Large_British_Pork_Pie.jpg",
+  "title": "Large British Pork Pie.jpg",
+  "expected": "pork-pie",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Large_British_Pork_Pie.jpg"
+ },
+ {
+  "file": "06.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Large_pork_pie_cut_in_half_on_a_cutting_bord_made_of_wood.jpg/1280px-Large_pork_pie_cut_in_half_on_a_cutting_bord_made_of_wood.jpg",
+  "title": "Large pork pie cut in half on a cutting bord made of wood.jpg",
+  "expected": "pork-pie",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Large_pork_pie_cut_in_half_on_a_cutting_bord_made_of_wood.jpg"
+ },
+ {
+  "file": "07.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/PORK_PIES.jpg/1280px-PORK_PIES.jpg",
+  "title": "PORK PIES.jpg",
+  "expected": "pork-pie",
+  "licence": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:PORK_PIES.jpg"
+ },
+ {
+  "file": "08.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Pork_pie.jpg",
+  "title": "Pork pie.jpg",
+  "expected": "pork-pie",
+  "licence": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Pork_pie.jpg"
+ },
+ {
+  "file": "09.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Pork_Pie.jpg/1280px-Pork_Pie.jpg",
+  "title": "Pork Pie.jpg",
+  "expected": "pork-pie",
+  "licence": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pork_Pie.jpg"
+ },
+ {
+  "file": "10.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b1/2009-01-04_PORK_PIE_1.JPG",
+  "title": "2009-01-04 PORK PIE 1.JPG",
+  "expected": "pork-pie",
+  "licence": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:2009-01-04_PORK_PIE_1.JPG"
+ },
+ {
+  "file": "11.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/-2018-12-26_Raised_Pork_pie%2C_Cromer.jpg/1280px--2018-12-26_Raised_Pork_pie%2C_Cromer.jpg",
+  "title": "-2018-12-26 Raised Pork pie, Cromer.jpg",
+  "expected": "pork-pie",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:-2018-12-26_Raised_Pork_pie,_Cromer.jpg"
+ },
+ {
+  "file": "12.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Blue_Stilton_01.jpg/1280px-Blue_Stilton_01.jpg",
+  "title": "Blue Stilton 01.jpg",
+  "expected": "blue-stilton",
+  "licence": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Blue_Stilton_01.jpg"
+ },
+ {
+  "file": "13.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Blue_Stilton_06.jpg/1280px-Blue_Stilton_06.jpg",
+  "title": "Blue Stilton 06.jpg",
+  "expected": "blue-stilton",
+  "licence": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Blue_Stilton_06.jpg"
+ },
+ {
+  "file": "14.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Blue_Stilton_08.jpg/1280px-Blue_Stilton_08.jpg",
+  "title": "Blue Stilton 08.jpg",
+  "expected": "blue-stilton",
+  "licence": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Blue_Stilton_08.jpg"
+ },
+ {
+  "file": "15.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Colston_Bassett_Stilton_%2814097571835%29.jpg/1280px-Colston_Bassett_Stilton_%2814097571835%29.jpg",
+  "title": "Colston Bassett Stilton (14097571835).jpg",
+  "expected": "blue-stilton",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Colston_Bassett_Stilton_(14097571835).jpg"
+ },
+ {
+  "file": "16.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Stilton_cheese_cut.jpg/1280px-Stilton_cheese_cut.jpg",
+  "title": "Stilton cheese cut.jpg",
+  "expected": "blue-stilton",
+  "licence": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Stilton_cheese_cut.jpg"
+ },
+ {
+  "file": "17.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Stilton_cheese_and_Japanese_crackers_-_Massachusetts.jpg/1280px-Stilton_cheese_and_Japanese_crackers_-_Massachusetts.jpg",
+  "title": "Stilton cheese and Japanese crackers - Massachusetts.jpg",
+  "expected": "blue-stilton",
+  "licence": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Stilton_cheese_and_Japanese_crackers_-_Massachusetts.jpg"
+ },
+ {
+  "file": "18.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/66/RedLeicester.jpg",
+  "title": "RedLeicester.jpg",
+  "expected": "red-leicester",
+  "licence": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:RedLeicester.jpg"
+ },
+ {
+  "file": "19.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/16/Red_Leicester.jpg",
+  "title": "Red Leicester.jpg",
+  "expected": "red-leicester",
+  "licence": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Red_Leicester.jpg"
+ },
+ {
+  "file": "20.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/89/Red_leicester_cheese.jpg",
+  "title": "Red leicester cheese.jpg",
+  "expected": "red-leicester",
+  "licence": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Red_leicester_cheese.jpg"
+ },
+ {
+  "file": "21.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Sparkenhoe_Leicester_%2813910910507%29.jpg/1280px-Sparkenhoe_Leicester_%2813910910507%29.jpg",
+  "title": "Sparkenhoe Leicester (13910910507).jpg",
+  "expected": "red-leicester",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sparkenhoe_Leicester_(13910910507).jpg"
+ },
+ {
+  "file": "22.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/WikiCheese_-_Sparkenhoe_Red_Leicester_02.jpg/1280px-WikiCheese_-_Sparkenhoe_Red_Leicester_02.jpg",
+  "title": "WikiCheese - Sparkenhoe Red Leicester 02.jpg",
+  "expected": "red-leicester",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:WikiCheese_-_Sparkenhoe_Red_Leicester_02.jpg"
+ },
+ {
+  "file": "23.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/-2021-12-28_Cream_crackers%2C_red_Leicester%2C_pickled_shallots_and_red_cabbage%2C_Trimingham%2C_Norfolk_%281%29.JPG/1280px--2021-12-28_Cream_crackers%2C_red_Leicester%2C_pickled_shallots_and_red_cabbage%2C_Trimingham%2C_Norfolk_%281%29.JPG",
+  "title": "-2021-12-28 Cream crackers, red Leicester, pickled shallots and red cabbage, Trimingham, Norfolk (1).JPG",
+  "expected": "red-leicester",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:-2021-12-28_Cream_crackers,_red_Leicester,_pickled_shallots_and_red_cabbage,_Trimingham,_Norfolk_(1).JPG"
+ },
+ {
+  "file": "24.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/12_10_fruit_cake_out_of_pan_%284190976493%29.jpg/1280px-12_10_fruit_cake_out_of_pan_%284190976493%29.jpg",
+  "title": "12 10 fruit cake out of pan (4190976493).jpg",
+  "expected": "melton-hunt-cake",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:12_10_fruit_cake_out_of_pan_(4190976493).jpg"
+ },
+ {
+  "file": "25.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Christmas_cake_%288369363664%29.jpg/1280px-Christmas_cake_%288369363664%29.jpg",
+  "title": "Christmas cake (8369363664).jpg",
+  "expected": "melton-hunt-cake",
+  "licence": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Christmas_cake_(8369363664).jpg"
+ },
+ {
+  "file": "26.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Black_bun_cut_open.jpg/1280px-Black_bun_cut_open.jpg",
+  "title": "Black bun cut open.jpg",
+  "expected": "melton-hunt-cake",
+  "licence": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Black_bun_cut_open.jpg"
+ },
+ {
+  "file": "27.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Traditional_English_Fruitcake.jpg/1280px-Traditional_English_Fruitcake.jpg",
+  "title": "Traditional English Fruitcake.jpg",
+  "expected": "melton-hunt-cake",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Traditional_English_Fruitcake.jpg"
+ },
+ {
+  "file": "28.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Fruitcake_01.jpg/1280px-Fruitcake_01.jpg",
+  "title": "Fruitcake 01.jpg",
+  "expected": "melton-hunt-cake",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Fruitcake_01.jpg"
+ },
+ {
+  "file": "29.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Fruitcake_%282143473688%29.jpg/1280px-Fruitcake_%282143473688%29.jpg",
+  "title": "Fruitcake (2143473688).jpg",
+  "expected": "melton-hunt-cake",
+  "licence": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Fruitcake_(2143473688).jpg"
+ },
+ {
+  "file": "30.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Traditional_fruitcake.jpg/1280px-Traditional_fruitcake.jpg",
+  "title": "Traditional fruitcake.jpg",
+  "expected": "melton-hunt-cake",
+  "licence": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Traditional_fruitcake.jpg"
+ },
+ {
+  "file": "31.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Cornish_pasty.jpg/1280px-Cornish_pasty.jpg",
+  "title": "Cornish pasty.jpg",
+  "expected": "none",
+  "licence": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cornish_pasty.jpg"
+ },
+ {
+  "file": "32.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Cornish_pasty_-_cut.jpeg/1280px-Cornish_pasty_-_cut.jpeg",
+  "title": "Cornish pasty - cut.jpeg",
+  "expected": "none",
+  "licence": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cornish_pasty_-_cut.jpeg"
+ },
+ {
+  "file": "33.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Apple_Pie_%286818460291%29.jpg/1280px-Apple_Pie_%286818460291%29.jpg",
+  "title": "Apple Pie (6818460291).jpg",
+  "expected": "none",
+  "licence": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Apple_Pie_(6818460291).jpg"
+ },
+ {
+  "file": "34.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Apple_Pie_%28baked%29.jpg/1280px-Apple_Pie_%28baked%29.jpg",
+  "title": "Apple Pie (baked).jpg",
+  "expected": "none",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Apple_Pie_(baked).jpg"
+ },
+ {
+  "file": "36.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Pork_and_cherry_picnic_pie.jpg/1280px-Pork_and_cherry_picnic_pie.jpg",
+  "title": "Pork and cherry picnic pie.jpg",
+  "expected": "none",
+  "licence": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pork_and_cherry_picnic_pie.jpg"
+ },
+ {
+  "file": "37.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/bf/White_cheddar_cheese.jpg",
+  "title": "White cheddar cheese.jpg",
+  "expected": "none",
+  "licence": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:White_cheddar_cheese.jpg"
+ },
+ {
+  "file": "38.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/18/Somerset-Cheddar.jpg",
+  "title": "Somerset-Cheddar.jpg",
+  "expected": "none",
+  "licence": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Somerset-Cheddar.jpg"
+ },
+ {
+  "file": "39.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Brie_Cheese_from_The_Verandah.jpg/1280px-Brie_Cheese_from_The_Verandah.jpg",
+  "title": "Brie Cheese from The Verandah.jpg",
+  "expected": "none",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Brie_Cheese_from_The_Verandah.jpg"
+ },
+ {
+  "file": "40.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/A_Brie_Cheese_at_The_Verandah.jpg/1280px-A_Brie_Cheese_at_The_Verandah.jpg",
+  "title": "A Brie Cheese at The Verandah.jpg",
+  "expected": "none",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_Brie_Cheese_at_The_Verandah.jpg"
+ },
+ {
+  "file": "42.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/A_piece_of_Victoria_Sponge_-_T_%40_The_Dials_2024-01-06.jpg/1280px-A_piece_of_Victoria_Sponge_-_T_%40_The_Dials_2024-01-06.jpg",
+  "title": "A piece of Victoria Sponge - T @ The Dials 2024-01-06.jpg",
+  "expected": "none",
+  "licence": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_piece_of_Victoria_Sponge_-_T_@_The_Dials_2024-01-06.jpg"
+ },
+ {
+  "file": "43.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/-2018-12-22_Stilton_cheese_puff_pockets%2C_Trimingham_%282%29.JPG/1280px--2018-12-22_Stilton_cheese_puff_pockets%2C_Trimingham_%282%29.JPG",
+  "title": "-2018-12-22 Stilton cheese puff pockets, Trimingham (2).JPG",
+  "expected": "none",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:-2018-12-22_Stilton_cheese_puff_pockets,_Trimingham_(2).JPG"
+ },
+ {
+  "file": "44.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/02/Roast_beef_sandwich_%28hozinja%29.jpg",
+  "title": "Roast beef sandwich (hozinja).jpg",
+  "expected": "none",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Roast_beef_sandwich_(hozinja).jpg"
+ },
+ {
+  "file": "45.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Melton_Mowbray%2C_St_Mary%27s_church%2C_window_detail_%2845778046302%29.jpg/1280px-Melton_Mowbray%2C_St_Mary%27s_church%2C_window_detail_%2845778046302%29.jpg",
+  "title": "Melton Mowbray, St Mary's church, window detail (45778046302).jpg",
+  "expected": "none",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Melton_Mowbray,_St_Mary's_church,_window_detail_(45778046302).jpg"
+ }
+]

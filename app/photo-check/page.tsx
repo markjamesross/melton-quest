@@ -24,10 +24,19 @@ async function shrink(file: File): Promise<Blob> {
 type State =
   | { kind: "idle" }
   | { kind: "working"; text: string }
+  | { kind: "confirm"; id: FoodId; previewUrl: string | null }
   | { kind: "found"; id: FoodId }
   | { kind: "none" }
   | { kind: "limit" }
   | { kind: "error"; message: string; canRetry: boolean };
+
+// What we ask when we are not sure ("Is this ...?").
+const ASK: Record<FoodId, string> = {
+  "pork-pie": "a pork pie",
+  "blue-stilton": "Blue Stilton cheese",
+  "melton-hunt-cake": "a rich fruit cake (Melton Hunt Cake)",
+  "red-leicester": "Red Leicester cheese",
+};
 
 const buttonClass =
   "inline-flex items-center justify-center rounded-xl px-6 py-3 text-xl font-bold";
@@ -50,6 +59,9 @@ export default function PhotoCheck() {
       } else if (data.food && getCard(data.food)) {
         addCard(data.food as FoodId);
         setState({ kind: "found", id: data.food as FoodId });
+      } else if (data.candidate && getCard(data.candidate)) {
+        // Not sure enough to award it. Ask the player, and show their own photo (it stays in this browser).
+        setState({ kind: "confirm", id: data.candidate as FoodId, previewUrl: URL.createObjectURL(photo) });
       } else {
         setState({ kind: "none" });
       }
@@ -80,12 +92,34 @@ export default function PhotoCheck() {
     setState({ kind: "idle" });
   }
 
+  function confirmYes(id: FoodId) {
+    addCard(id);
+    setState({ kind: "found", id });
+  }
+
+  function confirmNo() {
+    lastPhoto.current = null;
+    setState({ kind: "idle" });
+  }
+
   function retry() {
     if (lastPhoto.current) void send(lastPhoto.current);
     else reset();
   }
 
   const busy = state.kind === "working";
+  const previewUrl = state.kind === "confirm" ? state.previewUrl : null;
+  // Let go of the photo preview when it is no longer shown.
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
+  const confirmRef = useRef<HTMLElement>(null);
+  const asking = state.kind === "confirm";
+  useEffect(() => {
+    if (asking) confirmRef.current?.focus();
+  }, [asking]);
   const found = state.kind === "found" ? getCard(state.id) : undefined;
   const foundRef = useRef<HTMLElement>(null);
   // The buttons are disabled while we look, which drops keyboard focus. Put it on the new card.
@@ -176,6 +210,41 @@ export default function PhotoCheck() {
               </Link>
             </p>
           </div>
+        )}
+        {state.kind === "confirm" && (
+          <section
+            ref={confirmRef}
+            tabIndex={-1}
+            aria-label="Is this the right food?"
+            className="rounded-xl border-2 border-accent bg-surface p-5 focus:outline-4 focus:outline-offset-4 focus:outline-accent"
+          >
+            {state.previewUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={state.previewUrl}
+                alt="The photo you chose"
+                className="mx-auto mb-4 max-h-64 w-auto max-w-full rounded-xl border-2 border-border"
+              />
+            )}
+            <h2 className="text-2xl font-bold">Is this {ASK[state.id]}?</h2>
+            <p className="mt-2">We think it might be, but we are not sure. You tell us.</p>
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+              <button
+                type="button"
+                onClick={() => confirmYes(state.id)}
+                className={`${buttonClass} w-full bg-accent text-accent-text sm:flex-1`}
+              >
+                Yes, that is it
+              </button>
+              <button
+                type="button"
+                onClick={confirmNo}
+                className={`${buttonClass} w-full border-2 border-accent bg-background text-accent sm:flex-1`}
+              >
+                No, try again
+              </button>
+            </div>
+          </section>
         )}
         {state.kind === "none" && (
           <div className="rounded-xl border-2 border-border bg-surface p-5">

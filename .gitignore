@@ -48,3 +48,6 @@ next-env.d.ts
 # python
 __pycache__/
 .pytest_cache/
+
+# Photo Check test photos (downloaded by scripts/photo-eval.mjs)
+/.photo-eval/

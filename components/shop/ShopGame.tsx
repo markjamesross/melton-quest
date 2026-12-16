@@ -77,6 +77,9 @@ export default function ShopGame() {
               arriving.
             </p>
             <p className="mt-3 text-lg">Help June decide which ones are real, and which are scams. Take as long as you like.</p>
+            <div className="mt-3">
+              <ReadAloud text="June runs a little pie shop called Rose and Crust, here in Melton. It is a made-up shop, but the messages are the kind real people get. Help June decide which ones are real, and which are scams. Take as long as you like." />
+            </div>
           </div>
         </div>
 

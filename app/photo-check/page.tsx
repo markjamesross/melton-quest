@@ -1,8 +1,9 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import ErrorMessage from "@/components/ErrorMessage";
 import Photo from "@/components/Photo";
+import ReadAloud from "@/components/ReadAloud";
 import FoodCardView from "@/components/cards/FoodCardView";
 import { CARDS, addCard, getCard } from "@/lib/foods";
 import type { FoodId } from "@/lib/types/cards";
@@ -86,6 +87,11 @@ export default function PhotoCheck() {
 
   const busy = state.kind === "working";
   const found = state.kind === "found" ? getCard(state.id) : undefined;
+  const foundRef = useRef<HTMLElement>(null);
+  // The buttons are disabled while we look, which drops keyboard focus. Put it on the new card.
+  useEffect(() => {
+    if (found) foundRef.current?.focus();
+  }, [found]);
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -93,6 +99,9 @@ export default function PhotoCheck() {
       <p className="mt-3 text-xl">
         Snap a local food and we will say what it is, and give you its collector card.
       </p>
+      <div className="mt-3">
+        <ReadAloud text="Photo Check. Snap a local food and we will say what it is, and give you its collector card." />
+      </div>
 
       <section aria-labelledby="foods-we-know" className="mt-6">
         <h2 id="foods-we-know" className="text-xl font-bold">
@@ -189,7 +198,7 @@ export default function PhotoCheck() {
       )}
 
       {found && (
-        <section aria-label="Your new card" className="mt-8">
+        <section ref={foundRef} tabIndex={-1} aria-label="Your new card" className="mt-8 focus:outline-4 focus:outline-offset-4 focus:outline-accent">
           <h2 className="text-2xl font-bold">You found a card!</h2>
           <p className="mb-4 mt-1">It is now in your collection.</p>
           <FoodCardView card={found} />
@@ -203,7 +212,7 @@ export default function PhotoCheck() {
 
       <p className="mt-8 text-base text-muted">
         This is a fun check, not an official ruling. The photo goes to an AI service in the USA to be looked at, and is
-        not kept. See our <Link className="underline" href="/privacy">privacy page</Link>.
+        not kept. See our <Link className="inline-flex min-h-11 items-center underline" href="/privacy">privacy page</Link>.
       </p>
     </div>
   );

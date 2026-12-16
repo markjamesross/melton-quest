@@ -4,6 +4,8 @@ import type { ImagesFile } from "@/lib/types/images";
 
 export const metadata: Metadata = { title: "Photo credits | Melton Quest" };
 
+const LINK = "inline-flex min-h-11 min-w-11 items-center justify-center underline";
+
 export default function Credits() {
   const list = (images as ImagesFile).images;
   return (
@@ -16,21 +18,20 @@ export default function Credits() {
       </p>
       <ul className="mt-6 space-y-4">
         {list.map((img) => (
-          <li key={img.id} className="flex gap-4 rounded-2xl border border-border bg-surface p-3">
+          <li key={img.id} className="flex min-w-0 gap-4 rounded-2xl border border-border bg-surface p-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={img.src} width={img.width} height={img.height} alt={img.alt} loading="lazy" className="h-24 w-32 shrink-0 rounded-lg object-cover" />
-            <div>
+            <div className="min-w-0 break-words">
               <p className="font-semibold">{img.credit}</p>
-              <p>
+              <p className="flex flex-wrap gap-x-4">
                 {img.licenceUrl ? (
-                  <a className="underline" href={img.licenceUrl}>{img.licence}</a>
+                  <a className={LINK} href={img.licenceUrl}>{img.licence}</a>
                 ) : (
-                  img.licence
+                  <span className="inline-flex min-h-11 items-center">{img.licence}</span>
                 )}
                 {img.sourceUrl ? (
                   <>
-                    {" "}
-                    <a className="underline" href={img.sourceUrl}>Original photo</a>
+                    <a className={LINK} href={img.sourceUrl}>Original photo</a>
                   </>
                 ) : null}
               </p>

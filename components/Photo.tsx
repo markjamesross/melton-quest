@@ -9,6 +9,9 @@ export function getImage(id: string): SiteImage | undefined {
   return byId.get(id);
 }
 
+/** Links are at least 44 px tall and wide so they are easy to tap. */
+const LINK = "inline-flex min-h-11 min-w-11 items-center justify-center underline";
+
 /**
  * Shows a photo from content/images.json with its credit line, as open licences require.
  * Renders nothing if the id is not there yet, so pages can be built before the photos land.
@@ -45,24 +48,21 @@ export default function Photo({
         className={`${sizeClass} w-full rounded-2xl object-cover`}
       />
       <figcaption className="mt-1 text-sm text-muted">
-        {img.credit},{" "}
-        {img.licenceUrl ? (
-          <a className="underline" href={img.licenceUrl}>
-            {img.licence}
-          </a>
-        ) : (
-          img.licence
-        )}
-        {img.sourceUrl ? (
-          <>
-            {" "}
-            (
-            <a className="underline" href={img.sourceUrl}>
-              source
+        <span className="block">{img.credit}</span>
+        <span className="flex flex-wrap gap-x-4">
+          {img.licenceUrl ? (
+            <a className={LINK} href={img.licenceUrl}>
+              {img.licence}
             </a>
-            )
-          </>
-        ) : null}
+          ) : (
+            <span className="inline-flex min-h-11 items-center">{img.licence}</span>
+          )}
+          {img.sourceUrl ? (
+            <a className={LINK} href={img.sourceUrl}>
+              Original photo
+            </a>
+          ) : null}
+        </span>
       </figcaption>
     </figure>
   );

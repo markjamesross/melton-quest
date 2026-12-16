@@ -61,8 +61,8 @@ export default function TrailMap({
           el.setAttribute("aria-label", `Stop ${s.order}: ${s.name}`);
           el.className = "mq-trail-marker";
           Object.assign(el.style, {
-            width: "2.5rem",
-            height: "2.5rem",
+            width: "2.75rem",
+            height: "2.75rem",
             borderRadius: "9999px",
             border: "3px solid #fff",
             color: "#fff",

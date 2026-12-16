@@ -82,7 +82,7 @@ export default function Trail({ stops }: { stops: Stop[] }) {
         ) : null}
       </section>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="lg:sticky lg:top-4 lg:self-start">
           {MAP_AVAILABLE ? (
             <TrailMap

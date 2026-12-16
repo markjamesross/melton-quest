@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import ErrorMessage from "@/components/ErrorMessage";
 import Photo from "@/components/Photo";
@@ -209,7 +209,7 @@ export default function CheckMessage() {
         {state.kind === "limit" && (
           <div className="rounded-xl border-2 border-accent bg-surface p-5">
             <p className="text-xl font-semibold">That is all the message checks for today.</p>
-            <p className="mt-2">Please come back tomorrow. If you are worried now, ring the Age UK Advice Line on <a className="font-semibold underline" href="tel:08006781602">0800 678 1602</a>.</p>
+            <p className="mt-2">Please come back tomorrow. If you are worried now, ring the Age UK Advice Line on <a className="inline-flex min-h-11 items-center font-semibold underline" href="tel:08006781602">0800 678 1602</a>.</p>
           </div>
         )}
         {state.kind === "notMessage" && (
@@ -234,7 +234,7 @@ export default function CheckMessage() {
       <p className="mt-8 text-base text-muted">
         This is a helper, not an official ruling, and it can get things wrong. If you are not sure, do not act on the
         message. The words or photo go to an AI service in the USA to be read, and are not kept. See our{" "}
-        <Link className="underline" href="/privacy">
+        <Link className="inline-flex min-h-11 items-center underline" href="/privacy">
           privacy page
         </Link>
         .
@@ -246,8 +246,13 @@ export default function CheckMessage() {
 function ResultCard({ r, onAgain }: { r: Result; onAgain: () => void }) {
   const v = VERDICTS[r.verdict];
   const help = r.helpIds.map((id) => HELP.get(id)).filter((h): h is HelpEntry => Boolean(h));
+  const ref = useRef<HTMLElement>(null);
+  // The form is disabled while we read the message, which drops keyboard focus. Put it on the answer.
+  useEffect(() => {
+    ref.current?.focus();
+  }, []);
   return (
-    <section aria-label="Our answer" className="mt-6 space-y-6">
+    <section ref={ref} tabIndex={-1} aria-label="Our answer" className="mt-6 space-y-6 focus:outline-4 focus:outline-offset-4 focus:outline-accent">
       <div className={`rounded-2xl border-4 p-5 ${v.box}`}>
         <div className="flex items-center gap-4">
           {v.icon}

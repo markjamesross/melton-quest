@@ -18,13 +18,14 @@ A budget allows at most 5 notifications, so two budgets cover $50 steps up to $5
 | Budget | Filter | Limit | Alerts |
 |---|---|---|---|
 | `melton-quest-app` | Cost allocation tag `project=melton-quest` | $25 | $10, $25 actual |
-| `melton-quest-app-services` | Services: AWS Amplify, Amazon Bedrock, Amazon Location Service | $25 | $10, $25 actual |
+| `melton-quest-app-services` | Services: AWS Amplify, Amazon Bedrock, Amazon Bedrock AgentCore, Amazon Location Service | $25 | $10, $25 actual |
 
 A budget cannot combine a tag filter and a service filter with OR, so there are two. The services budget is the safety net:
 
 - The tag `project` was **Inactive** as a cost allocation tag. It was activated on 2026-12-14 with `aws ce update-cost-allocation-tags-status`. It applies to costs from now on only, and can take up to 24 hours to show in Billing.
 - Amplify Gen 3 (`amplifygen3`) has no tag option, so Amplify app resources probably do not carry the tag. Bedrock and Location costs only carry it if those resources or calls are tagged.
-- The Amplify service name in billing is `AWS Amplify`. Gen 3 has not billed anything yet, so the exact name is unverified. Basic plan Amplify usage is free anyway, so the budget mainly catches Bedrock and Location.
+- The Amplify service name in billing is `AWS Amplify`. Gen 3 has not billed anything yet, so the exact name is unverified. Basic plan Amplify usage is free anyway, so the budget mainly catches Bedrock, AgentCore and Location.
+- `Amazon Bedrock AgentCore` was added to the filter on 2026-12-16. It bills as its own service, separate from `Amazon Bedrock`, and the measured spend below shows live voice calls are the largest cost. Before this, the budget did not count them. At the time of the change the budget showed $8.81 actual (it showed $3.84 without AgentCore). Name, limit, time unit, cost types and both alerts ($10 and $25 actual, by email) are unchanged. The exact string comes from `aws ce get-dimension-values --dimension SERVICE --search-string AgentCore`.
 
 ### Email
 
@@ -99,7 +100,7 @@ Read on 2026-12-16 with `aws budgets describe-budgets` and `aws ce get-cost-and-
 | Budget | Limit | Actual so far this month | Forecast |
 |---|---|---|---|
 | `melton-quest-app` (tag `project=melton-quest`) | $25 | $0.02 | not given yet |
-| `melton-quest-app-services` (Amplify, Bedrock, Location) | $25 | $3.84 | $22.34 |
+| `melton-quest-app-services` (Amplify, Bedrock, Location; read before AgentCore was added to the filter) | $25 | $3.84 | $22.34 |
 
 The forecast is a straight-line guess from building-week usage, not from judging traffic. Neither $10 alert has fired.
 

@@ -1,0 +1,105 @@
+{
+  "title": "Why a trail?",
+  "intro": "Walking is good for us at any age. A place worth walking to can help us get out of the door.",
+  "sourceList": [
+    {
+      "id": "nhs-older-adults",
+      "title": "Physical activity guidelines for older adults",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-older-adults/",
+      "dateRead": "2026-12-16",
+      "used": "Adults aged 65 and over: be active every day, even light activity; 150 minutes of moderate activity a week; strength, balance and flexibility on at least 2 days a week; slow walking is light activity, walking for health is moderate; speak to a GP first if you have not exercised for some time or have medical conditions or concerns."
+    },
+    {
+      "id": "sport-england-2024-25",
+      "title": "England is getting more active but not everyone is benefiting (Active Lives Adult Survey, November 2024 to November 2025)",
+      "publisher": "Sport England",
+      "url": "https://www.sportengland.org/news-and-inspiration/england-getting-more-active-not-everyone-benefiting",
+      "dateRead": "2026-12-16",
+      "used": "64.6% of adults met the Chief Medical Officers' guideline of 150 minutes a week; 44.3% of adults aged 75 and over were active."
+    },
+    {
+      "id": "sport-england-older-adults",
+      "title": "Spotlight on older adults and their relationship with sport and physical activity (Active Lives Adult Survey, November 2016-17)",
+      "publisher": "Sport England",
+      "url": "https://www.sportengland.org/media/13530/spotlight-on-older-adults.pdf",
+      "dateRead": "2026-12-16",
+      "used": "Inactive means less than 30 minutes a week. Over half of all inactive people in England are aged 55 and over."
+    },
+    {
+      "id": "age-uk-walking",
+      "title": "The Age UK Walking Programme",
+      "publisher": "Age UK",
+      "url": "https://www.ageuk.org.uk/our-impact/programmes/improve-physical-activity/the-age-uk-walking-programme/",
+      "dateRead": "2026-12-16",
+      "used": "Walking in a group helped people regain lost confidence and feel safe and supported; self-reported better stamina and mobility. The programme also aimed to ease loneliness and social isolation."
+    },
+    {
+      "id": "gov-walking-for-health",
+      "title": "Ramblers Walking for Health",
+      "publisher": "GOV.UK (case study)",
+      "url": "https://www.gov.uk/government/case-studies/ramblers-walking-for-health",
+      "dateRead": "2026-12-16",
+      "used": "Walkers report better wellbeing, including less social isolation and more social contact. 85% of walkers are over 55."
+    },
+    {
+      "id": "phe-active-ageing",
+      "title": "Active Ageing and the Built Environment (practice briefing, February 2016)",
+      "publisher": "Housing LIN, written for Public Health England",
+      "url": "https://www.housinglin.org.uk/_assets/Resources/Housing/Support_materials/Practice_briefings/HLIN_PracticeBriefing_PHE_ActiveAgeing.pdf",
+      "dateRead": "2026-12-16",
+      "used": "Older people in places where it is easy and enjoyable to go outdoors were twice as likely to reach recommended levels of healthy walking. Those within 10 minutes' walk of an open space were twice as likely too."
+    }
+  ],
+  "points": [
+    {
+      "id": "how-much",
+      "type": "guideline",
+      "title": "How much is enough?",
+      "text": "The NHS says adults aged 65 and over should be active every day, even if it is only light activity. A slow walk counts. Aim for 150 minutes of moderate activity a week. Also do things for strength and balance on at least 2 days a week.",
+      "sources": ["nhs-older-adults"],
+      "verified": true
+    },
+    {
+      "id": "many-do-not",
+      "type": "statistic",
+      "title": "Many of us do not get enough",
+      "text": "Across England, 64.6 in every 100 adults do 150 minutes or more a week. For people aged 75 and over, it is only 44.3 in every 100. That was measured from November 2024 to November 2025. Over half of all inactive adults in England are aged 55 or over. That is from the 2016-17 survey, so it is older.",
+      "sources": ["sport-england-2024-25", "sport-england-older-adults"],
+      "verified": true
+    },
+    {
+      "id": "good-for-us",
+      "type": "benefit",
+      "title": "Walking is good for body and company",
+      "text": "The NHS says being active can lower the risk of heart disease and stroke. People in Age UK walking groups said they got more confident and felt supported. Walkers on a national scheme say they feel less alone.",
+      "sources": ["nhs-older-adults", "age-uk-walking", "gov-walking-for-health"],
+      "verified": true
+    },
+    {
+      "id": "somewhere-to-go",
+      "type": "evidence",
+      "title": "Somewhere to walk to helps",
+      "text": "A Public Health England briefing found that older people with a nice place to go nearby walk more. People within a 10 minute walk of open space were twice as likely to walk enough.",
+      "sources": ["phe-active-ageing"],
+      "verified": true
+    }
+  ],
+  "ours": [
+    {
+      "id": "our-idea",
+      "type": "our-design-idea",
+      "title": "Our idea",
+      "text": "This part is our idea. It is not a research finding. We think a stop with a short story gives you a reason to walk there. Each stop also has a safety tip to help you spot a scam."
+    }
+  ],
+  "safety": {
+    "id": "safety",
+    "type": "safety",
+    "title": "Walk your way",
+    "ours": "Walk at your own pace. Stop and rest whenever you like. If walking is hard, play at home from your chair. That counts as a good day on the trail too.",
+    "official": "The NHS says to speak to a GP first if you have not exercised for some time, or if you have medical conditions or concerns.",
+    "sources": ["nhs-older-adults"],
+    "verified": true
+  }
+}

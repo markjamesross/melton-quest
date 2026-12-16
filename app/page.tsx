@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ReadAloud from "@/components/ReadAloud";
 import Photo, { getImage } from "@/components/Photo";
+import FocusLink from "@/components/FocusLink";
 import WhySection from "@/components/why/WhySection";
 
 const WELCOME =
@@ -45,14 +46,22 @@ const PARTS = [
 export default function Home() {
   return (
     <div>
-      <Photo id="scenes/hero" shape="banner" priority className="mb-6" />
-      <h1 className="text-4xl font-bold">Welcome</h1>
-      <p className="mt-4 max-w-2xl text-xl">{WELCOME}</p>
-      <div className="mt-4">
-        <ReadAloud text={WELCOME} />
+      <Photo id="scenes/hero" shape="banner" priority className="mb-4" />
+      <div className="lg:grid lg:grid-cols-[1fr_auto] lg:items-end lg:gap-x-8">
+        <div>
+          <h1 className="text-4xl font-bold">Welcome</h1>
+          <p className="mt-3 max-w-4xl text-xl">{WELCOME}</p>
+        </div>
+        <div className="mt-3 lg:mt-0">
+          <ReadAloud text={WELCOME} />
+          <p className="mt-2">
+            <FocusLink targetId="why-title" className="text-lg">
+              Why we made this: read more below
+            </FocusLink>
+          </p>
+        </div>
       </div>
-      <WhySection />
-      <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {PARTS.map((p) => {
           const img = "image" in p && p.image ? getImage(p.image) : undefined;
           const art = "art" in p ? p.art : undefined;
@@ -93,6 +102,7 @@ export default function Home() {
           See the food cards you have collected
         </Link>
       </p>
+      <WhySection />
     </div>
   );
 }

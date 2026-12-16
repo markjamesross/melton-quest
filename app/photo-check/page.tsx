@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import ErrorMessage from "@/components/ErrorMessage";
 import Photo from "@/components/Photo";
+import PhotoHelp from "@/components/photo/PhotoHelp";
 import ReadAloud from "@/components/ReadAloud";
 import FoodCardView from "@/components/cards/FoodCardView";
 import { CARDS, addCard, getCard } from "@/lib/foods";
@@ -131,11 +132,14 @@ export default function PhotoCheck() {
     <div className="mx-auto max-w-2xl">
       <h1 className="text-4xl font-bold">Photo Check</h1>
       <p className="mt-3 text-xl">
-        Snap a local food and we will say what it is, and give you its collector card.
+        Snap a local food and we will say what it is, and give you its collector card. This page is made to help you
+        take and send a photo with your phone camera, even if phones feel hard.
       </p>
       <div className="mt-3">
         <ReadAloud text="Photo Check. Snap a local food and we will say what it is, and give you its collector card." />
       </div>
+
+      <PhotoHelp />
 
       <section aria-labelledby="foods-we-know" className="mt-6">
         <h2 id="foods-we-know" className="text-xl font-bold">
@@ -153,7 +157,7 @@ export default function PhotoCheck() {
         </ul>
       </section>
 
-      <section aria-label="Take or choose a photo" className="mt-8 rounded-2xl border-2 border-border bg-surface p-5">
+      <section id="take-photo" aria-label="Take or choose a photo" className="mt-8 rounded-2xl border-2 border-border bg-surface p-5">
         <input
           ref={pickRef}
           type="file"

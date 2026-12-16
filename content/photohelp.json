@@ -1,0 +1,271 @@
+{
+  "why": {
+    "title": "Why this page?",
+    "text": "Lots of people find phones and websites hard. That is not your fault. This page helps you take a photo and send it to us. We go one small step at a time.",
+    "facts": [
+      {
+        "id": "fact-skills",
+        "text": "Age UK found that about 4.7 million people aged 65 and over cannot do all eight basic internet jobs. These include opening a web browser and using device settings.",
+        "sources": [
+          {
+            "title": "More than 1 in 3 over 65s (4.7 million) lack the basic skills to use the internet successfully",
+            "publisher": "Age UK (press release, 2024; skills data from the Lloyds Bank 2023 Consumer Digital Index)",
+            "url": "https://www.ageuk.org.uk/latest-press/articles/2024/more-than-1-in-3-over-65s-4.7-million-lack-the-basic-skills-to-use-the-internet-successfully/"
+          }
+        ],
+        "verified": true
+      },
+      {
+        "id": "fact-offline",
+        "text": "About 1 in 6 people aged 65 and over, around 2.3 million, do not use the internet at all. Almost half of them are aged 75 or more. The figures are for 2021 to 2022.",
+        "sources": [
+          {
+            "title": "More than 1 in 3 over 65s (4.7 million) lack the basic skills to use the internet successfully",
+            "publisher": "Age UK (press release, 2024; Understanding Society Wave 13, 2021 to 2022)",
+            "url": "https://www.ageuk.org.uk/latest-press/articles/2024/more-than-1-in-3-over-65s-4.7-million-lack-the-basic-skills-to-use-the-internet-successfully/"
+          }
+        ],
+        "verified": true
+      },
+      {
+        "id": "fact-smartphone",
+        "text": "Age UK says about 1 in 3 older people, around 4.3 million, do not use a smartphone. Many say weak tech skills stopped them going online.",
+        "sources": [
+          {
+            "title": "Age UK warns 2.4 million digitally excluded older people are at risk of being left behind in an increasingly digital world",
+            "publisher": "Age UK (press release, 2025; uses the latest data available at the time)",
+            "url": "https://www.ageuk.org.uk/latest-press/articles/age-uk-warns-22.4-million-digitally-excluded-older-people-are-at-risk-of-being-left-behind-in-an-increasingly-digital-world/"
+          }
+        ],
+        "verified": true
+      }
+    ]
+  },
+  "intro": {
+    "title": "How to take and send a photo",
+    "text": "Pick your kind of phone. Then follow the numbered steps. Take your time. There is no rush and no timer."
+  },
+  "phones": [
+    {
+      "id": "iphone",
+      "name": "iPhone",
+      "steps": [
+        {
+          "id": "iphone-1",
+          "text": "Press the button below called \"Use my phone camera\". Your camera should open. If your phone shows a list, tap \"Take Photo or Video\".",
+          "sources": [
+            {
+              "title": "Upload and download photos on iCloud.com (the iPhone list says Photo Library, Take Photo or Video, Choose Files)",
+              "publisher": "Apple Support (UK)",
+              "url": "https://support.apple.com/en-gb/guide/icloud/mmb5dbaf376f/icloud"
+            },
+            {
+              "title": "capture attribute (a website can ask the phone to open its camera, but not every browser does it)",
+              "publisher": "MDN Web Docs",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/capture"
+            }
+          ],
+          "verified": false,
+          "note": "The words in the list are confirmed on Apple's iCloud.com page. We have not tested this exact website on a real iPhone."
+        },
+        {
+          "id": "iphone-2",
+          "text": "Point the camera at the food. Wait a moment. The camera sorts out the focus and the light for you.",
+          "sources": [
+            {
+              "title": "Take great photos and videos",
+              "publisher": "Apple Support, iPhone User Guide",
+              "url": "https://support.apple.com/en-in/guide/iphone/iph9bbc8619e/ios"
+            }
+          ],
+          "verified": true
+        },
+        {
+          "id": "iphone-3",
+          "text": "Tap the Shutter button. It is the big round button on the camera screen.",
+          "sources": [
+            {
+              "title": "Take and edit photos on your iPhone, iPad, and iPod touch",
+              "publisher": "Apple Support (UK)",
+              "url": "https://support.apple.com/en-gb/102443"
+            },
+            {
+              "title": "iPhone camera basics",
+              "publisher": "Apple Support, iPhone User Guide",
+              "url": "https://support.apple.com/en-gw/guide/iphone/iph263472f78/ios"
+            }
+          ],
+          "verified": true
+        },
+        {
+          "id": "iphone-4",
+          "text": "Look at your photo. If you like it, tap \"Use Photo\". If not, tap \"Retake\" and try again.",
+          "sources": [
+            {
+              "title": "Take and edit photos on your iPhone, iPad, and iPod touch",
+              "publisher": "Apple Support (UK)",
+              "url": "https://support.apple.com/en-gb/102443"
+            }
+          ],
+          "verified": false,
+          "note": "We could not read an Apple page that names these two buttons. The words are worded from general knowledge."
+        },
+        {
+          "id": "iphone-5",
+          "text": "Wait a few seconds. We will tell you which food we think it is."
+        }
+      ],
+      "alternative": {
+        "title": "Another way: use a photo you already have",
+        "text": "Press \"Take or choose a photo\". A list appears. Tap \"Photo Library\" to pick a photo from your phone. Tap \"Take Photo or Video\" to use the camera. \"Choose Files\" is for photos saved in other places.",
+        "sources": [
+          {
+            "title": "Upload and download photos on iCloud.com",
+            "publisher": "Apple Support (UK)",
+            "url": "https://support.apple.com/en-gb/guide/icloud/mmb5dbaf376f/icloud"
+          }
+        ],
+        "verified": false,
+        "note": "Confirmed on Apple's iCloud.com page. Not tested on this website. Apple writes Choose Files, not Choose File."
+      },
+      "blocked": {
+        "title": "If the camera is blocked on an iPhone",
+        "text": "Your iPhone may have said no to the camera for this website. You can change that.",
+        "steps": [
+          "Open the Settings app on your iPhone.",
+          "Look for Safari. On newer iPhones it is under \"Apps\". On older ones, scroll down to find it.",
+          "Tap Safari, then tap Camera.",
+          "Choose \"Ask\" or \"Allow\".",
+          "Go back to this page and refresh it."
+        ],
+        "verified": false,
+        "note": "We could not read an official Apple page for these exact steps. The menu names change between iPhone software versions, so your screen may look a little different."
+      }
+    },
+    {
+      "id": "android",
+      "name": "Android phone",
+      "steps": [
+        {
+          "id": "android-1",
+          "text": "Press the button below called \"Use my phone camera\". Your Camera app should open. If your phone shows a list, choose \"Camera\".",
+          "sources": [
+            {
+              "title": "capture attribute (a website can ask the phone to open its camera, but not every browser does it)",
+              "publisher": "MDN Web Docs",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/capture"
+            }
+          ],
+          "verified": false,
+          "note": "Not tested on real Android phones. Android phones differ by make and by Android version."
+        },
+        {
+          "id": "android-2",
+          "text": "Point the camera at the food. Wait for it to focus.",
+          "sources": [
+            {
+              "title": "Get started with photos on your Pixel phone or tablet",
+              "publisher": "Google Pixel Camera Help",
+              "url": "https://support.google.com/pixelcamera/answer/2840311?hl=en-GB"
+            }
+          ],
+          "verified": true
+        },
+        {
+          "id": "android-3",
+          "text": "Tap the Shutter button. On a Samsung phone this button is called \"Capture\". It is the big round button on the camera screen.",
+          "sources": [
+            {
+              "title": "Get started with photos on your Pixel phone or tablet",
+              "publisher": "Google Pixel Camera Help",
+              "url": "https://support.google.com/pixelcamera/answer/2840311?hl=en-GB"
+            },
+            {
+              "title": "Capture and edit photos on the Galaxy A15 5G, A25 5G, and A35 5G",
+              "publisher": "Samsung Support",
+              "url": "https://www.samsung.com/us/support/answer/ANS10000748/"
+            }
+          ],
+          "verified": true
+        },
+        {
+          "id": "android-4",
+          "text": "Look at your photo. If you like it, tap the tick, or the button that says \"OK\" or \"Done\". If not, try again.",
+          "sources": [
+            {
+              "title": "Get started with photos on your Pixel phone or tablet",
+              "publisher": "Google Pixel Camera Help",
+              "url": "https://support.google.com/pixelcamera/answer/2840311?hl=en-GB"
+            }
+          ],
+          "verified": false,
+          "note": "The Google and Samsung pages we read do not describe this step. The button name varies by phone."
+        },
+        {
+          "id": "android-5",
+          "text": "Wait a few seconds. We will tell you which food we think it is."
+        }
+      ],
+      "alternative": {
+        "title": "Another way: take the photo first, then pick it",
+        "text": "Open your Camera app and take the photo. Come back to this page. Press \"Take or choose a photo\". Then tap \"Photos\" or \"Gallery\" and tap your picture. Some Android phones show only your saved pictures here, with no camera. That is why this way always works.",
+        "sources": [
+          {
+            "title": "Android 14 camera tile removed from photo picker (a user report, not official advice)",
+            "publisher": "Google Chrome Help Community",
+            "url": "https://support.google.com/chrome/thread/253908853?hl=en"
+          },
+          {
+            "title": "Capture and edit photos on the Galaxy A15 5G, A25 5G, and A35 5G",
+            "publisher": "Samsung Support",
+            "url": "https://www.samsung.com/us/support/answer/ANS10000748/"
+          }
+        ],
+        "verified": false,
+        "note": "The names in the list (Camera, Photos, Files) are from user reports and vary by phone. We could not confirm them in official help."
+      },
+      "blocked": {
+        "title": "If the camera is blocked on an Android phone",
+        "text": "Chrome may have said no to the camera for this website. You can change that.",
+        "steps": [
+          "Open Chrome. Tap the three dots at the top right.",
+          "Tap Settings, then Site settings.",
+          "Tap \"Camera and microphone\", or \"Camera\" on some phones.",
+          "Find this website. Tap it and choose \"Allow while visiting the site\".",
+          "Go back to this page and refresh it."
+        ],
+        "sources": [
+          {
+            "title": "Change site settings permissions (Android phone and tablet)",
+            "publisher": "Google Chrome Help",
+            "url": "https://support.google.com/chrome/answer/114662?hl=en-GB&co=GENIE.Platform%3DAndroid"
+          }
+        ],
+        "verified": false,
+        "note": "Settings, Site settings and the Allow while visiting the site choice are in Google's page. We could not read the exact screens for picking one website, so the last steps are worded generally."
+      }
+    }
+  ],
+  "tips": [
+    { "id": "tip-steady", "title": "Hold the phone steady", "text": "Hold it with both hands. Keep your elbows close to your body." },
+    { "id": "tip-light", "title": "Use good light", "text": "Stand near a window. Daylight is best. A dark photo is hard to read." },
+    { "id": "tip-middle", "title": "Put the food in the middle", "text": "Make the food fill most of the screen." },
+    { "id": "tip-plain", "title": "Use a plain background", "text": "A plain plate or a clear table works best." },
+    { "id": "tip-one", "title": "One food at a time", "text": "Take a photo of one food only. Move other things out of the way." },
+    { "id": "tip-lens", "title": "Wipe the lens", "text": "Wipe the camera lens on the back of the phone with a soft, clean cloth." }
+  ],
+  "trouble": {
+    "title": "Having trouble?",
+    "items": [
+      { "id": "trouble-dark", "title": "The photo is too dark", "text": "Move nearer a window or switch on a light. Then take it again." },
+      { "id": "trouble-wrong", "title": "We named the wrong food", "text": "Say no when we ask. Then take a new photo with the food in the middle." },
+      { "id": "trouble-nothing", "title": "Nothing happens", "text": "Wait a few seconds. Then press the button again. You can also refresh the page and try once more." },
+      { "id": "trouble-help", "title": "Still stuck?", "text": "Ask a family member or a friend to sit with you. It is fine to ask." }
+    ]
+  },
+  "privacy": {
+    "title": "We do not keep your photo",
+    "text": "Your photo is sent to be looked at, and then it is gone. We do not keep it."
+  },
+  "readAloud": "Why this page? Lots of people find phones and websites hard. That is not your fault. This page helps you take a photo and send it to us. We go one small step at a time."
+}

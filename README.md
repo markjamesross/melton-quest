@@ -5,7 +5,7 @@
 Entry for the AWS "Amplify your Ideas" competition. Category: `#social-good`. Licence: Apache-2.0.
 
 - Live app: [https://melton-quest.amplify.app](https://melton-quest.amplify.app)
-- Demo video and article: `https://youtu.be/oVzBqOMtaJU' and `<ARTICLE-URL>` (added at submission)
+- Demo video and article: [https://youtu.be/oVzBqOMtaJU](https://youtu.be/oVzBqOMtaJU) and `<ARTICLE-URL>` (added at submission)
 
 ## Who it is for and why
 

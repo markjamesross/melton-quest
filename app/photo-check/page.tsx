@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import FocusLink from "@/components/FocusLink";
 import ErrorMessage from "@/components/ErrorMessage";
 import Photo from "@/components/Photo";
 import PhotoHelp from "@/components/photo/PhotoHelp";
@@ -139,19 +140,17 @@ export default function PhotoCheck() {
         <ReadAloud text="Photo Check. Snap a local food and we will say what it is, and give you its collector card." />
       </div>
 
-      <PhotoHelp />
-
       <section aria-labelledby="foods-we-know" className="mt-6">
         <h2 id="foods-we-know" className="text-xl font-bold">
           The four foods we know
         </h2>
-        <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <ul className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
           {CARDS.map((c) => (
-            <li key={c.id} className="rounded-xl border-2 border-border bg-surface p-2 text-center">
+            <li key={c.id} className="min-w-0 rounded-xl border-2 border-border bg-surface p-1 text-center sm:p-2">
               <div className="mx-auto max-w-[8rem] [&_figcaption]:hidden [&_img]:aspect-square">
                 <Photo id={`foods/${c.id}`} shape="card" />
               </div>
-              <p className="mt-1 text-base font-semibold leading-snug">{c.name}</p>
+              <p className="mt-1 text-sm font-semibold leading-snug [overflow-wrap:anywhere] sm:text-base">{c.name}</p>
             </li>
           ))}
         </ul>
@@ -196,6 +195,11 @@ export default function PhotoCheck() {
           Use my phone camera
         </button>
         <p className="mt-4 text-base text-muted">Your photo is not kept.</p>
+        <p className="mt-1">
+          <FocusLink targetId="how-to-photo" className="text-lg">
+            Need help taking a photo? See the steps for iPhone and Android
+          </FocusLink>
+        </p>
       </section>
 
       <div className="mt-6" aria-live="polite">
@@ -282,6 +286,8 @@ export default function PhotoCheck() {
           </p>
         </section>
       )}
+
+      <PhotoHelp />
 
       <p className="mt-8 text-base text-muted">
         This is a fun check, not an official ruling. The photo goes to an AI service in the USA to be looked at, and is

@@ -106,32 +106,8 @@ export default function PhotoHelp() {
 
   return (
     <>
-      <p className="mt-4">
-        <a href="#take-photo" className="inline-flex min-h-11 items-center text-lg underline">
-          Skip the help and go to the photo buttons
-        </a>
-      </p>
-
-      <section aria-labelledby="why-this-page" className="mt-4 rounded-2xl border-2 border-accent bg-surface p-5">
-        <h2 id="why-this-page" className="text-2xl font-bold">
-          {help.why.title}
-        </h2>
-        <p className="mt-2 text-xl">{help.why.text}</p>
-        <ul className="mt-3 list-disc space-y-2 pl-6 text-lg">
-          {help.why.facts.map((f) => (
-            <li key={f.id}>
-              {f.text}
-              <Sources sources={f.sources} verified={f.verified} note={f.note} />
-            </li>
-          ))}
-        </ul>
-        <div className="mt-3">
-          <ReadAloud text={help.readAloud} />
-        </div>
-      </section>
-
-      <section aria-labelledby="how-to-photo" className="mt-6 rounded-2xl border-2 border-border bg-surface p-5">
-        <h2 id="how-to-photo" className="text-2xl font-bold">
+      <section aria-labelledby="how-to-photo" className="mt-8 rounded-2xl border-2 border-border bg-surface p-5">
+        <h2 id="how-to-photo" tabIndex={-1} className="scroll-mt-4 text-2xl font-bold focus:outline-4 focus:outline-offset-4 focus:outline-accent">
           {help.intro.title}
         </h2>
         <p className="mt-2 text-xl">{help.intro.text}</p>
@@ -240,6 +216,24 @@ export default function PhotoHelp() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="why-this-page" className="mt-6 rounded-2xl border-2 border-accent bg-surface p-5">
+        <h2 id="why-this-page" className="text-2xl font-bold">
+          {help.why.title}
+        </h2>
+        <p className="mt-2 text-xl">{help.why.text}</p>
+        <ul className="mt-3 list-disc space-y-2 pl-6 text-lg">
+          {help.why.facts.map((f) => (
+            <li key={f.id}>
+              {f.text}
+              <Sources sources={f.sources} verified={f.verified} note={f.note} />
+            </li>
+          ))}
+        </ul>
+        <div className="mt-3">
+          <ReadAloud text={help.readAloud} />
+        </div>
       </section>
     </>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FocusLink from "@/components/FocusLink";
 import Photo from "@/components/Photo";
 import Trail from "@/components/trail/Trail";
 import WhyWalk from "@/components/trail/WhyWalk";
@@ -28,13 +29,20 @@ export default function Page() {
             You can walk it for real, or play at home from your chair. There is
             no hurry and no timer.
           </p>
+          <p className="mt-1">
+            <FocusLink targetId="why-trail-heading" className="text-lg">
+              Why a trail? Read more below
+            </FocusLink>
+          </p>
         </div>
-        <Photo id="scenes/trail" shape="banner" priority />
+        <div className="hidden md:block">
+          <Photo id="scenes/trail" shape="banner" priority />
+        </div>
       </header>
-      <WhyWalk routeText={routeText} />
       <div className="mt-8">
         <Trail stops={stops} />
       </div>
+      <WhyWalk routeText={routeText} />
     </div>
   );
 }

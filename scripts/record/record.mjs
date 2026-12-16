@@ -194,7 +194,7 @@ async function clip(name, opts, body) {
   const webm = await video.path();
   const mp4 = path.join(OUT, `${name}.mp4`);
   const ss = Math.max(0, startAt / 1000 - 0.15).toFixed(2);
-  const r = spawnSync(FFMPEG, ["-y", "-ss", ss, "-i", webm, "-t", "25", "-an", "-vf", "fps=30,format=yuv420p",
+  const r = spawnSync(FFMPEG, ["-y", "-ss", ss, "-i", webm, "-t", String(opts.max ?? 25), "-an", "-vf", "fps=30,format=yuv420p",
     "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-movflags", "+faststart", mp4], { encoding: "utf8" });
   if (r.status !== 0) {
     console.error(r.stderr.slice(-500));
@@ -263,7 +263,7 @@ await clip("03-check-a-message", {}, async (page, pilot, ready) => {
   await sleep(1000);
 });
 
-await clip("04-practice-call-typed", {}, async (page, pilot, ready) => {
+await clip("04-practice-call-typed", { max: 50 }, async (page, pilot, ready) => {
   await open(page, "/call");
   ready();
   await sleep(1400);
@@ -299,16 +299,14 @@ await clip("05-pie-trail", {}, async (page, pilot, ready) => {
   ready();
   await sleep(1500);
   await pilot.click(page.getByRole("button", { name: /^Stop 1:/ }), { hold: 1200 });
-  // At 1440x810 the map column is sticky and taller than the screen, so the
-  // stop's story (with "I'm here") only comes into view at the foot of the page.
-  await pilot.glide(600, 500, 400);
-  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }));
+  // The chosen stop's detail (story, "I'm here") shows directly under the map.
+  const detail = page.getByRole("region", { name: "Stop details" });
+  await detail.waitFor({ timeout: 10000 });
   await sleep(1800);
-  await pilot.hover(page.getByText(/^Stop 1: The Swan Porch/).first(), 1800);
+  await pilot.hover(detail.getByText(/Swan Porch/).first(), 1500);
   await pilot.click(page.getByRole("button", { name: "I'm here" }), { hold: 900 });
   await page.getByText(/Safety tip/).first().waitFor({ timeout: 15000 });
-  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }));
-  await sleep(1200);
+  await sleep(1500);
   await pilot.hover(page.getByText(/Safety tip/).first(), 2500);
 });
 
@@ -341,7 +339,11 @@ await clip("07-photo-check", { saveState: true }, async (page, pilot, ready) => 
   await sleep(500);
   const [chooser] = await Promise.all([page.waitForEvent("filechooser"), pilot.click(btn, { hold: 300 })]);
   await chooser.setFiles(photo);
-  await page.getByText("You found a card!").waitFor({ timeout: 60000 });
+  // New confirm step: "Is this a pork pie?" Yes / No.
+  await page.getByRole("button", { name: "Yes, that is it" }).waitFor({ timeout: 60000 });
+  await sleep(2500);
+  await pilot.click(page.getByRole("button", { name: "Yes, that is it" }), { hold: 800 });
+  await page.getByText("You found a card!").waitFor({ timeout: 30000 });
   await sleep(1500);
   await pilot.scroll(520, 240);
   await sleep(1500);
@@ -357,6 +359,7 @@ if (!ONLY || ONLY.includes("08-my-cards-compare")) {
   const page = await ctx.newPage();
   await open(page, "/photo-check");
   await page.locator("input[type=file]").first().setInputFiles(photo);
+  await page.getByRole("button", { name: "Yes, that is it" }).click({ timeout: 60000 }).catch(() => {});
   await page.getByText("You found a card!").waitFor({ timeout: 60000 }).catch(() => console.error("stilton card not found"));
   await ctx.storageState({ path: STATE });
   await browser.close();

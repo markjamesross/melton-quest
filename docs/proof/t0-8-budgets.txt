@@ -84,3 +84,19 @@ EMAIL
 ACTUAL	GREATER_THAN	ABSOLUTE_VALUE	10.0
 ACTUAL	GREATER_THAN	ABSOLUTE_VALUE	25.0
 EMAIL
+
+# 2026-12-16: add AgentCore to melton-quest-app-services (account id and email removed)
+$ aws ce get-dimension-values --dimension SERVICE --time-period Start=2026-12-01,End=2026-12-17 --search-string AgentCore --query 'DimensionValues[].Value'
+[ "Amazon Bedrock AgentCore" ]
+$ aws budgets update-budget --account-id ACCOUNT_ID --new-budget file://nb.json
+(CostFilters.Service now: AWS Amplify, Amazon Bedrock, Amazon Bedrock AgentCore, Amazon Location Service; all other fields as before)
+$ aws budgets describe-budget --account-id ACCOUNT_ID --budget-name melton-quest-app-services
+BudgetLimit 25.0 USD, TimeUnit MONTHLY, BudgetType COST
+CostFilters.Service: AWS Amplify | Amazon Bedrock | Amazon Bedrock AgentCore | Amazon Location Service
+CostTypes: IncludeTax true, IncludeSubscription true, UseBlended false, IncludeRefund false, IncludeCredit false, IncludeUpfront true, IncludeRecurring true, IncludeOtherSubscription true, IncludeSupport true, IncludeDiscount true, UseAmortized false
+CalculatedSpend.ActualSpend 8.805 USD
+$ aws budgets describe-notifications-for-budget --account-id ACCOUNT_ID --budget-name melton-quest-app-services
+ACTUAL GREATER_THAN ABSOLUTE_VALUE 10.0 (state OK)
+ACTUAL GREATER_THAN ABSOLUTE_VALUE 25.0 (state OK)
+$ aws budgets describe-subscribers-for-notification (threshold 10)
+EMAIL (address removed)

@@ -18,9 +18,9 @@ Melton Quest lets people practise in a safe place. Nothing is real: there is no 
 | Part | What it does |
 |---|---|
 | **The Pie Shop: Spot the Scam** (`/shop`) | June's shop inbox. Read messages and decide: real, or a scam? Each answer comes with the clues to look for and a one-line rule. There are 29 messages. |
-| **Pie Trail** (`/trail`) | A walk through six real Melton Mowbray places on a map. Each stop has a short local story, a photo and one scam lesson. |
+| **Pie Trail** (`/trail`) | A walk through six real Melton Mowbray places on a map. Each stop has a short local story, a photo and one scam lesson, shown under the map when you pick a stop. |
 | **Escape Room** (`/room`) | Six puzzles in an old shop room. Spot the fake email address, the odd link or the pushy request to open the door. |
-| **Photo Check** (`/photo-check`) | Take or upload a photo of a food from Melton's "Rural Capital of Food" range. An AI model says what it sees and, if it matches, you collect a Top Trumps style card (`/cards`) that you can compare with others. |
+| **Photo Check** (`/photo-check`) | Take or upload a photo of a food from Melton's "Rural Capital of Food" range (pork pie, Blue Stilton, Red Leicester or fruit cake). An AI model says what it sees. If it is sure, you collect a Top Trumps style card (`/cards`). If it is not sure, the page shows your photo and asks "Is this a pork pie?" with "Yes, that is it" and "No, try again". The model misses some foods: in our test of 44 photos, 6 of 31 food photos still got "We could not match that photo" (see [`docs/model-test.md`](docs/model-test.md)). The photo is not stored. |
 | **Check a Message** (`/check`) | Paste or photograph a message you got. The app says what looks wrong, what to do next and which Pie Shop lesson matches best. Nothing is kept. |
 | **Practice Call** (`/call`) | A made-up caller rings you. Talk to it (voice) or type. It pushes, you practise saying no, and you get a gentle debrief at the end. A call lasts at most three minutes. |
 
@@ -119,8 +119,9 @@ Summary from [`docs/costs.md`](docs/costs.md), where the sources, prices and ass
 - Amplify Basic plan: $0. A paused-on-limit resource is a risk we plan for in [`docs/resume.md`](docs/resume.md).
 - Map tiles: about $0.04 per 1,000 tiles. A guess of 2,000 map views during judging is about $2.40 (not yet measured on a bill).
 - Practice Call: about $0.02 for a measured 3-minute voice call, about $0.055 for a busy one. With the 20 calls a day cap, about $13 to $34 a month at full use, usually less because typed calls are cheaper.
-- Bedrock Nova 2 Lite for Photo Check, Check a Message and debriefs: fractions of a cent per use. The daily caps bound the total.
-- AWS Budgets alert on the account in $50 steps and on the app at $10 and $25.
+- Bedrock Nova 2 Lite: about $0.001 for a debrief (estimate). The cost of one Photo Check or Check a Message is not measured yet. The daily caps bound the total.
+- First measured spend, 1 to 16 December, whole personal account, gross of credits: Bedrock $3.83, Bedrock AgentCore $4.97, Location under $0.01. Mostly building and testing. The services budget now includes Bedrock AgentCore (it showed $8.81 when the change was made).
+- AWS Budgets alert on the account in $50 steps and on the app at $10 and $25 (one budget by tag, one by service: Amplify, Bedrock, Bedrock AgentCore, Location).
 
 ## Content sources and verification
 

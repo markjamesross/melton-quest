@@ -19,10 +19,10 @@ export default function WhyWalk({ routeText }: { routeText: string }) {
   return (
     <section
       aria-labelledby="why-trail-heading"
-      className="mt-6 rounded-2xl border-2 border-border bg-surface p-4 md:p-6"
+      className="mt-10 rounded-2xl border-2 border-border bg-surface p-4 md:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="why-trail-heading" className="text-3xl font-bold">
+        <h2 id="why-trail-heading" tabIndex={-1} className="scroll-mt-4 text-3xl font-bold focus:outline-4 focus:outline-offset-4 focus:outline-accent">
           {walk.title}
         </h2>
         <ReadAloud text={spoken} />

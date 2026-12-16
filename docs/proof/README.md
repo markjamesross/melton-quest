@@ -31,7 +31,7 @@ Judges can run steps 1 to 3 on their own machine to see what the skill is, but t
 
 - No screenshots yet. The owner can add, by hand: a screenshot of Kiro showing the `aws-amplify` skill loaded (or `list-installed-skills` in a terminal), and a screenshot of the Amplify console showing the `melton-quest` app and its `preview` and `production` environments. Remove account ids from any screenshot first.
 - The session extracts are from a local log, not a signed record.
-- No production deploy output is saved in this folder at the time of writing. Add it once the production deploy has run.
+- The app has been deployed to production (2026-12-16, smoke test passed, live at https://melton-quest.amplify.app). No production deploy output is saved in this folder yet. Add it if wanted, with account ids removed.
 
 ## How KiroCrew and the Amplify skill were used
 

@@ -9,7 +9,8 @@ Deadline: 2027-01-15 23:59 PT (2027-01-16 07:59 UK). Internal deadline: 2027-01-
 | RULE-01 | AWS Agent Toolkit with the Amplify skill installed and used to build the app | [`proof/README.md`](proof/README.md), [`proof/t0-2-skill-install.txt`](proof/t0-2-skill-install.txt), Amplify CLI outputs in `proof/` | Agent | |
 | RULE-02a | Web app with an Amplify front end (Amplify Hosting) | `amplify.jsonc`, [`architecture.md`](architecture.md), `proof/t0-*-deploy*.txt` | Agent | |
 | RULE-02b | Built on the Amplify free tier (Basic plan) | Plan screenshot or `aws amplifygen3 app get --app melton-quest` output (sanitised), [`costs.md`](costs.md) | Lead | |
-| RULE-02c | Live and publicly reachable, signed out, by judges and the AI scorer. Production deployed and reachable until judging ends | Live URL: `<LIVE-APP-URL>`. Resume runbook: [`resume.md`](resume.md) | Lead | |
+| RULE-02c | Live and publicly reachable, signed out, by judges and the AI scorer. Production deployed and reachable until judging ends | Live URL: [https://melton-quest.amplify.app](https://melton-quest.amplify.app). Resume runbook: [`resume.md`](resume.md) | Lead | Done: production deploy 2026-12-16, smoke test passed |
+| PROD-1 | Production environment set up with least privilege | Role `melton-quest-production-amplify` (least privilege, full role-permissions mode). Integrations `mq_ai`, `mq_embed`, `mq_call`. 29 lessons seeded. Database lint warnings are intended: the tables are server-only, with no client grants. See [`architecture.md`](architecture.md) and [`call-spike.md`](call-spike.md) | Lead | Done: production deploy 2026-12-16, smoke test passed |
 | RULE-02d | Not paused by a free-plan limit during judging | Check with the commands in [`resume.md`](resume.md) before submitting and weekly after | Lead | |
 | RULE-03 | One category tag: `#social-good` | Builder Center project tag | **OWNER** | |
 | RULE-04 | Public GitHub repo with the app code and a README | https://github.com/markjamesross/melton-quest, [`../README.md`](../README.md) | Lead | |
@@ -34,7 +35,7 @@ Deadline: 2027-01-15 23:59 PT (2027-01-16 07:59 UK). Internal deadline: 2027-01-
 
 ## Before submitting
 
-- Replace `<LIVE-APP-URL>`, `<VIDEO-URL>` and `<ARTICLE-URL>` in the README and in this file.
+- Replace `<VIDEO-URL>` and `<ARTICLE-URL>` in the README and in this file (the live app URL is already in).
 - Visit the live app signed out on a phone and a laptop: home, Pie Shop, Trail, Escape Room, Photo Check, Check a Message, Practice Call.
 - Run `npm run lint`, `npm run check:content`, `npm test` and `npm run build` on `main`, and check CI is green.
 - Re-run the secret and privacy scan (see the PR description of the final README change for the method).

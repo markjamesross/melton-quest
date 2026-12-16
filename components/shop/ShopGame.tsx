@@ -69,7 +69,7 @@ export default function ShopGame() {
           <Photo id="scenes/shop" shape="banner" className="px-4 pt-4" priority />
           <div className="p-5 sm:p-8">
             <h1 ref={headingRef} tabIndex={-1} className="text-4xl font-bold">
-              Phish Pie Shop
+              The Pie Shop: Spot the Scam
             </h1>
             <p className="mt-3 text-lg">
               June runs a little pie shop called Rose &amp; Crust, here in Melton. It is a made-up shop, but the

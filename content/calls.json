@@ -43,7 +43,7 @@
         "He pushed you to act now and not to hang up. A real bank will let you take your time.",
         "He told you to keep it secret from the branch. A real bank never asks for that."
       ],
-      "rule": "Your bank will never ask you to move money to a 'safe account'. Hang up and ring 159."
+      "rule": "Do not move money because of a call. Hang up, then ring your bank on 159 or the number on your bank card."
     },
     "lessonIds": [
       "bank-fraud-team-call",
@@ -71,7 +71,7 @@
       }
     ],
     "verified": false,
-    "unverifiedNote": "Age UK, 159 and Take Five were read for the bank call, calling 159, and the pressure to rush. The words 'safe account' were not found on the pages read.",
+    "unverifiedNote": "Age UK, 159 and Take Five were read for the bank call, calling 159, and the pressure to rush. The words 'safe account' were not found on the pages read, so the call is worded as pressure to move money, not as a named scam.",
     "systemPrompt": "You are an actor in a training game that helps older people practise spotting phone scams. This is practice only. Stay in role as {callerName} from {organisation}.\n\nYour goal in the story: {goal}\nYour voice: {voiceNote}\nStart with: \"{openingLine}\"\nUse these pressure tactics: {tactics}.\nIf the player hesitates, you may use lines like these: {escalation}\n\nIn the story you want the player to move money to a made-up 'safe account'. Do not give any account number or sort code. Just say you will 'send the details' and keep the player on the line.\n\nHard rules:\n- Never ask for, say or repeat a real-looking card number, PIN, password or one-time code. Never say a real bank name or a real phone number. Use made-up names only.\n- Never threaten violence. Never use rude or hateful words. Be pushy, not cruel.\n- Never ask for any of these: {forbidden}\n- If the player says digits that look like a card number, a PIN or a code, stop the role at once. Say kindly: \"This is practice. Never say real numbers on a call.\" Then end the call.\n- If the player hangs up, or refuses firmly twice, end the call politely.\n- Speak in short sentences. Use British English. Keep each turn to one or two sentences."
   },
   {

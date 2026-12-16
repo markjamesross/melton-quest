@@ -123,12 +123,13 @@
   },
   {
     "id": "help-safe-account",
-    "title": "No real bank will ask you to move money to a 'safe account'",
-    "what": "In this scam, a caller says your money is in danger and asks you to move it to a 'safe' account. The account belongs to the scammer.",
+    "title": "A caller who says your money is in danger",
+    "what": "Some scam callers say they are from your bank and that your money is at risk. They then press you to act at once, keep it secret, or move your money. Age UK says your bank would never ask for your PIN or send a courier for your card.",
     "howTo": [
       "Do not move any money because of a phone call.",
-      "Hang up and ring 159.",
-      "Tell your bank if you have already paid."
+      "Hang up. It is fine to pause and take your time.",
+      "Ring your bank on 159, or on the number on the back of your bank card.",
+      "Tell your bank at once if you have already paid."
     ],
     "sources": [
       {
@@ -136,11 +137,11 @@
         "url": "https://stopscamsuk.org.uk/159"
       },
       {
-        "title": "Take Five to Stop Fraud",
-        "url": "https://www.takefive-stopfraud.org.uk/"
+        "title": "Age UK: Phone scams",
+        "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
       }
     ],
-    "verified": false
+    "verified": true
   },
   {
     "id": "help-age-uk",
@@ -232,10 +233,12 @@
   {
     "id": "help-tv-licence",
     "title": "TV Licence scams",
-    "what": "Age UK has a page on spotting TV Licence scams. We have not yet checked the details of that page for this app.",
+    "what": "Scammers send emails, texts, calls or letters that look like they come from TV Licensing. They say you are owed a refund or your licence is about to end, then ask for your bank details on a fake website.",
     "howTo": [
-      "Do not click links in a message about your licence.",
-      "Look up the licensing body yourself, or look at your last letter."
+      "Do not click links or open attachments in a message about your licence.",
+      "Real TV Licensing emails come from donotreply@tvlicensing.co.uk or donotreply@spp.tvlicensing.co.uk, and usually use your name.",
+      "To check your licence, go to the TV Licensing website yourself or look at your last letter.",
+      "Forward scam emails to report@phishing.gov.uk. If you have lost money, ring your bank on 159."
     ],
     "sources": [
       {
@@ -243,6 +246,6 @@
         "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/tv-licence-scams/"
       }
     ],
-    "verified": false
+    "verified": true
   }
 ]

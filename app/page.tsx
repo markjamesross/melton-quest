@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ReadAloud from "@/components/ReadAloud";
 import Photo, { getImage } from "@/components/Photo";
+import WhySection from "@/components/why/WhySection";
 
 const WELCOME =
   "Welcome to Melton Quest. This is a friendly game about spotting scams. It is set in Melton Mowbray, the Rural Capital of Food. There is no sign-in and no rush. Pick any part to begin.";
@@ -50,7 +51,8 @@ export default function Home() {
       <div className="mt-4">
         <ReadAloud text={WELCOME} />
       </div>
-      <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <WhySection />
+      <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {PARTS.map((p) => {
           const img = "image" in p && p.image ? getImage(p.image) : undefined;
           const art = "art" in p ? p.art : undefined;

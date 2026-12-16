@@ -1,0 +1,195 @@
+{
+  "type": "why",
+  "dateRead": "2026-12-16",
+  "intro": {
+    "title": "Why Melton Quest exists",
+    "text": "Scammers phone, text, write and knock on doors. Melton Quest is a safe place to practise, in plain words, at your own pace."
+  },
+  "facts": [
+    {
+      "id": "ons-size",
+      "home": true,
+      "text": "A national crime survey estimates about 4.2 million fraud cases in England and Wales in the year to March 2025. That is 31% more than the year before.",
+      "sources": [
+        {
+          "title": "Fraud and computer misuse in England and Wales: year ending March 2025",
+          "publisher": "Office for National Statistics",
+          "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/articles/natureoffraudandcomputermisuseinenglandandwales/yearendingmarch2025"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "ons-phone",
+      "home": true,
+      "text": "In most fraud cases (79%) the crook and the victim have no contact at all. When they do, the first contact is most often a phone call (39%). Online is next (32%). Email is 13%, in person is 9% and text is 4%.",
+      "sources": [
+        {
+          "title": "Fraud and computer misuse in England and Wales: year ending March 2025",
+          "publisher": "Office for National Statistics",
+          "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/articles/natureoffraudandcomputermisuseinenglandandwales/yearendingmarch2025"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "ons-feelings",
+      "home": false,
+      "text": "Fraud hurts more than money. In 13% of fraud cases, the victim felt shame, embarrassment or blamed themselves.",
+      "sources": [
+        {
+          "title": "Fraud and computer misuse in England and Wales: year ending March 2025",
+          "publisher": "Office for National Statistics",
+          "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/articles/natureoffraudandcomputermisuseinenglandandwales/yearendingmarch2025"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "ia-targeted",
+      "home": true,
+      "text": "In a 2024 Independent Age report, nearly 3 in 5 people over 65 said a scammer had targeted them. 17% had fallen victim. The report gives an average loss of about £4,000.",
+      "sources": [
+        {
+          "title": "The hidden cost of scams",
+          "publisher": "Independent Age",
+          "url": "https://www.independentage.org/policy-and-research/research-reports/hidden-cost-of-scams"
+        },
+        {
+          "title": "The hidden cost of scams (full report, PDF, October 2024)",
+          "publisher": "Independent Age",
+          "url": "https://www.independentage.org/sites/default/files/2024-10/The_hidden_cost_of_scams_1.pdf"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "ia-confidence",
+      "home": true,
+      "text": "In the same report, 74% of people over 65 felt sure they could spot a scam. But 55% could not tell whether a text was real or a scam.",
+      "sources": [
+        {
+          "title": "The hidden cost of scams (full report, PDF, October 2024)",
+          "publisher": "Independent Age",
+          "url": "https://www.independentage.org/sites/default/files/2024-10/The_hidden_cost_of_scams_1.pdf"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "ia-isolation",
+      "home": true,
+      "text": "Independent Age says older people who live in isolation may be more open to scams. They may have nobody to talk to about the risks. Trouble with digital tools can also lower confidence.",
+      "sources": [
+        {
+          "title": "The hidden cost of scams (full report, PDF, October 2024)",
+          "publisher": "Independent Age",
+          "url": "https://www.independentage.org/sites/default/files/2024-10/The_hidden_cost_of_scams_1.pdf"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "ageuk-phone",
+      "home": true,
+      "text": "Age UK lists phone scams where the caller says they are from your bank, the police or your council. Some ask you to hand your bank card to a courier. Scammers can also copy a real phone number.",
+      "sources": [
+        {
+          "title": "Phone scams: dealing with cold and nuisance calls",
+          "publisher": "Age UK",
+          "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "ca-trusted",
+      "home": false,
+      "text": "Citizens Advice says scammers can pretend to be from a group you trust, such as your bank. If a call is unexpected, hang up and wait 5 minutes. Then ring back on a number from the official website or your statement.",
+      "sources": [
+        {
+          "title": "Check if something might be a scam",
+          "publisher": "Citizens Advice",
+          "url": "https://www.citizensadvice.org.uk/consumer/scams/check-if-something-might-be-a-scam/"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "ageuk-door",
+      "home": false,
+      "text": "Age UK says doorstep scammers commonly target older people. They can seem polite and friendly. Some pretend to be police, bank staff, or from the gas or electric firm.",
+      "sources": [
+        {
+          "title": "Doorstep scams",
+          "publisher": "Age UK",
+          "url": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/doorstep-scams/"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "nts-priority",
+      "home": false,
+      "text": "National Trading Standards lists doorstep crime and cold calling among its priority areas. It also lists scams that are sent to many people at once.",
+      "sources": [
+        {
+          "title": "Work areas",
+          "publisher": "National Trading Standards",
+          "url": "https://www.nationaltradingstandards.uk/work-areas/"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "ageuk-2019",
+      "home": false,
+      "text": "In 2019, Age UK studied a crime survey from 2017 to 2018. It found 8% of people aged 65 and over reported being a fraud victim in a year. That was over 800,000 people. This figure is old.",
+      "sources": [
+        {
+          "title": "Older person becomes victim of fraud every 40 seconds",
+          "publisher": "Age UK",
+          "url": "https://www.ageuk.org.uk/latest-press/articles/2019/july/older-person-becomes-fraud-victim-every-40-seconds/"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "ageuk-alone",
+      "home": false,
+      "text": "The same Age UK work found that older people who lived alone were more likely to report being a victim. It also says scams can bring shame, worry and loss of independence.",
+      "sources": [
+        {
+          "title": "Older person becomes victim of fraud every 40 seconds",
+          "publisher": "Age UK",
+          "url": "https://www.ageuk.org.uk/latest-press/articles/2019/july/older-person-becomes-fraud-victim-every-40-seconds/"
+        }
+      ],
+      "verified": true
+    }
+  ],
+  "ourIdea": {
+    "title": "Our idea, not a proven fact",
+    "text": "Scammers pretend to be a bank, the council or the police. We think a person who knows their town very well can still be caught out. A caller who sounds local or official can fool anyone. The sources above do not measure this. It is why we use real Melton places: people learn best from what they know."
+  },
+  "game": [
+    { "name": "Pie Shop", "text": "Read messages and decide if each one is real or a scam." },
+    { "name": "Check a Message", "text": "Paste in a text or email and get a kind second opinion." },
+    { "name": "Practice Call", "text": "Try a pretend scam phone call. The caller is a computer." },
+    { "name": "Pie Trail", "text": "Walk round Melton and learn one safety tip at each stop." },
+    { "name": "Escape Room", "text": "Solve puzzles using what you know and what you have learned." },
+    { "name": "Photo Check", "text": "Snap a pork pie or some Stilton to win a food card." }
+  ],
+  "maker": {
+    "title": "Who made this, and why",
+    "text": "Melton Quest was built for June, the maker's mum, who lives in Melton Mowbray. It was made for the AWS Amplify your Ideas Competition."
+  },
+  "honesty": {
+    "title": "An honest note",
+    "text": "We have not yet measured whether it helps people. The facts above show why the problem matters. They do not show that this game fixes it."
+  },
+  "notSupported": {
+    "title": "What the sources do not say",
+    "text": "None of our sources say that people who know their area well are caught out more, or less, than others. None say older people are targeted because they are at home by the phone. We do not claim either."
+  }
+}

@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { generateText } from "ai";
-import { FOOD_IDS, MIN_CONFIDENCE, PHOTO_PROMPT, model, type PhotoFood } from "@/lib/ai";
+import { PHOTO_PROMPT, model } from "@/lib/ai";
+import { decide } from "@/lib/photoDecide";
 import { allow } from "@/lib/limits";
 
 const MAX_BYTES = 2 * 1024 * 1024;
@@ -31,7 +32,7 @@ export async function POST(req: Request) {
   try {
     const { text } = await generateText({
       model,
-      maxOutputTokens: 60,
+      maxOutputTokens: 100,
       temperature: 0,
       messages: [
         {
@@ -43,19 +44,8 @@ export async function POST(req: Request) {
         },
       ],
     });
-    // Ignore any text around the JSON. Anything unexpected counts as "none".
-    let parsed: { food?: unknown; confidence?: unknown } = {};
-    try {
-      const match = text.match(/\{[\s\S]*\}/);
-      parsed = match ? JSON.parse(match[0]) : {};
-    } catch {
-      parsed = {};
-    }
-    const confidence =
-      typeof parsed.confidence === "number" && parsed.confidence >= 0 && parsed.confidence <= 1 ? parsed.confidence : 0;
-    const named = (FOOD_IDS as readonly unknown[]).includes(parsed.food) ? (parsed.food as PhotoFood) : "none";
-    const food: PhotoFood = confidence < MIN_CONFIDENCE ? "none" : named;
-    return Response.json({ food, confidence });
+    // food: award now. candidate: ask the player "Is this a ...?". Anything unexpected counts as "none".
+    return Response.json(decide(text));
   } catch (e) {
     console.error("photo-check failed", e instanceof Error ? e.name : "error");
     return Response.json({ error: "model", message: "Sorry, the photo check is not working. Please try again." }, { status: 502 });

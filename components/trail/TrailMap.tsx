@@ -131,7 +131,7 @@ export default function TrailMap({
       ref={box}
       role="region"
       aria-label="Map of the six trail stops in Melton Mowbray. The list of stops has the same information."
-      className="h-[22rem] w-full overflow-hidden rounded-2xl border-2 border-border lg:h-[32rem]"
+      className="h-80 w-full overflow-hidden rounded-2xl border-2 border-border lg:h-[60vh] lg:min-h-80"
     />
   );
 }

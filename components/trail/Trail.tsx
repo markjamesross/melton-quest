@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Photo from "@/components/Photo";
 import ReadAloud from "@/components/ReadAloud";
 import type { Stop } from "@/lib/types/stops";
@@ -25,6 +25,7 @@ export default function Trail({ stops }: { stops: Stop[] }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [check, setCheck] = useState<Check>({ state: "idle" });
   const detailRef = useRef<HTMLElement>(null);
+  const [pick, setPick] = useState(0);
 
   const selected = ordered.find((s) => s.id === selectedId) ?? null;
   const done = unlocked.length;
@@ -34,11 +35,19 @@ export default function Trail({ stops }: { stops: Stop[] }) {
   function select(id: string) {
     setSelectedId(id);
     setCheck({ state: "idle" });
-    requestAnimationFrame(() => {
-      detailRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      detailRef.current?.focus({ preventScroll: true });
-    });
+    setPick((n) => n + 1);
   }
+
+  // After the chosen stop has rendered: bring its details into view and move focus to its heading.
+  useEffect(() => {
+    if (pick === 0) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    detailRef.current?.scrollIntoView({
+      block: "start",
+      behavior: calm ? "auto" : "smooth",
+    });
+    document.getElementById("stop-detail-heading")?.focus({ preventScroll: true });
+  }, [pick]);
 
   function checkLocation(stop: Stop) {
     if (!("geolocation" in navigator)) {
@@ -83,7 +92,7 @@ export default function Trail({ stops }: { stops: Stop[] }) {
       </section>
 
       <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <div className="lg:sticky lg:top-4 lg:self-start">
+        <div>
           {MAP_AVAILABLE ? (
             <TrailMap
               stops={ordered}
@@ -102,10 +111,9 @@ export default function Trail({ stops }: { stops: Stop[] }) {
           </p>
           <section
             ref={detailRef}
-            tabIndex={-1}
             aria-live="polite"
             aria-label="Stop details"
-            className="mt-6 rounded-2xl border-2 border-accent bg-surface p-4 focus:outline-4 focus:outline-offset-2 focus:outline-accent"
+            className="mt-4 scroll-mt-4 rounded-2xl border-2 border-accent bg-surface p-4"
           >
             {selected ? (
               <StopDetail
@@ -200,10 +208,27 @@ function StopDetail({
   check: Check;
   onCheck: () => void;
 }) {
+  const lessonRef = useRef<HTMLHeadingElement>(null);
+  const wasUnlocked = useRef(isUnlocked);
+  useEffect(() => {
+    if (isUnlocked && !wasUnlocked.current) {
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      lessonRef.current?.scrollIntoView({
+        block: "nearest",
+        behavior: calm ? "auto" : "smooth",
+      });
+      lessonRef.current?.focus({ preventScroll: true });
+    }
+    wasUnlocked.current = isUnlocked;
+  }, [isUnlocked]);
   const lessonText = `${stop.lesson.title}. ${stop.lesson.text} ${stop.lesson.comparison} Remember: ${stop.lesson.rule}`;
   return (
     <div>
-      <h2 className="text-2xl font-bold">
+      <h2
+        id="stop-detail-heading"
+        tabIndex={-1}
+        className="text-2xl font-bold focus:outline-4 focus:outline-offset-2 focus:outline-accent"
+      >
         Stop {stop.order}: {stop.name}
       </h2>
       <p className="mt-3 text-lg leading-relaxed">{stop.story}</p>
@@ -259,7 +284,12 @@ function StopDetail({
           aria-labelledby={`lesson-${stop.id}`}
           className="mt-5 rounded-2xl border-2 border-accent bg-background p-4"
         >
-          <h3 id={`lesson-${stop.id}`} className="text-xl font-bold">
+          <h3
+            id={`lesson-${stop.id}`}
+            ref={lessonRef}
+            tabIndex={-1}
+            className="scroll-mt-4 text-xl font-bold focus:outline-4 focus:outline-offset-2 focus:outline-accent"
+          >
             Safety tip: {stop.lesson.title}
           </h3>
           <p className="mt-2 text-lg leading-relaxed">{stop.lesson.text}</p>

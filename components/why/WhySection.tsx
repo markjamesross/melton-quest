@@ -29,7 +29,7 @@ export default function WhySection() {
       aria-labelledby="why-title"
       className="mt-10 rounded-2xl border-2 border-border bg-surface p-5 sm:p-8"
     >
-      <h2 id="why-title" className="text-3xl font-bold">
+      <h2 id="why-title" tabIndex={-1} className="text-3xl font-bold focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
         {why.intro.title}
       </h2>
       <p className="mt-3 max-w-2xl text-xl">{why.intro.text}</p>
